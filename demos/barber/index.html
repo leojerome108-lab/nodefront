@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Northbound Barber Co. (example site)</title>
+<title>Northbound Barber Co. (example site by Nodefront)</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Example barbershop website built by Nodefront. Northbound Barber Co. is a made-up business.">
+<meta name="theme-color" content="#18243f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318243f'/%3E%3Cpath d='M9 6h4v20H9zM19 6h4v20h-4z' fill='%23c8102e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,36 +15,83 @@
 /* Example site. Idea: the price board is the hero. Big Shoulders (a typeface drawn for Chicago) on white tile, navy and barber-pole red. */
 :root{--navy:#18243f;--red:#c8102e;--blue:#2a5ea8;--tile:#f7f7f5;--grout:#e6e6e2;--mute:#5d6577}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 "Public Sans",system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:.005em}
 a{color:var(--blue)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
 .demo{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:8px 12px}
 .demo a{color:#fff;font-weight:700}
 .pole{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px)}
+@media(prefers-reduced-motion:no-preference){.pole{background-size:79px 8px;animation:spin 3s linear infinite}@keyframes spin{to{background-position:79px 0}}}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,36px)}
 .logo{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;text-decoration:none;color:var(--navy)}
+.hdr-r{display:flex;align-items:center;gap:16px}
+.open{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+.open::before{content:"";width:9px;height:9px;border-radius:50%;background:#9aa0a6}
+.open.yes{color:#0b6b2e}.open.yes::before{background:#18a34a;box-shadow:0 0 0 3px rgba(24,163,74,.2)}
 .call{font-weight:700;text-decoration:none;color:var(--navy)}
 .hero{background:var(--tile);background-image:linear-gradient(var(--grout) 1px,transparent 1px),linear-gradient(90deg,var(--grout) 1px,transparent 1px);background-size:56px 28px;border-top:1px solid var(--grout);border-bottom:1px solid var(--grout)}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px);align-items:center}
 h1{font-size:clamp(60px,10vw,120px)}
 .sub{font-size:19px;color:var(--mute);margin:18px 0 24px;max-width:40ch}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn:hover{background:#a50d26}
 .btn.alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);margin-left:8px}
+.btn.alt:hover{background:var(--navy);color:#fff}
+.btn:disabled{background:#c9cdd6;cursor:not-allowed}
 .board{background:#fff;border:3px solid var(--navy);border-radius:4px;padding:22px 24px;box-shadow:8px 8px 0 var(--navy)}
 .board h2{font-size:34px;margin-bottom:10px}
 .row{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-weight:600}
 .row .dots{flex:1;border-bottom:2px dotted #b9bfcb;transform:translateY(-4px)}
 .row b{font-family:"Big Shoulders Display";font-weight:700;font-size:24px}
 .row small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-weight:600;font-size:15px;padding:0;list-style:none}
+.facts li::before{content:"✓ ";color:var(--red)}
 section{padding:clamp(52px,8vw,88px) 0}
 section h2{font-size:clamp(40px,6vw,60px);margin-bottom:18px}
 .chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:24px}
-.chair .ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#dfe4ee,#c3cbdb);display:grid;place-items:end start;padding:14px;color:var(--navy);font-weight:600;font-size:14px}
+.chair .ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#dfe4ee,#c3cbdb);display:grid;place-items:end start;padding:14px;color:var(--navy);font-weight:600;font-size:14px;position:relative;overflow:hidden}
+.chair .ph svg{position:absolute;inset:18% 22% auto;width:56%;opacity:.35}
 .chair h3{font-size:30px;margin-top:12px}
 .chair p{margin:2px 0 0;color:var(--mute)}
+/* booking widget */
+.booker{margin-top:36px;border:3px solid var(--navy);border-radius:8px;box-shadow:8px 8px 0 var(--navy);background:#fff;overflow:hidden}
+.bk-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:14px 20px}
+.bk-h h3{font-size:30px}
+.bk-steps{display:flex;gap:6px;font-size:13px;font-weight:700}
+.bk-steps span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15)}
+.bk-steps span.on{background:var(--red)}
+.bk-b{padding:20px}
+.bk-b fieldset{border:0;padding:0;margin:0 0 18px}
+.bk-b legend{font-weight:700;margin-bottom:10px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt label{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 12px;border:2px solid var(--grout);border-radius:8px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.3}
+.opt label small{font-weight:400;color:var(--mute);font-size:13px}
+.opt input:checked+label{border-color:var(--red);background:#fff4f6}
+.opt input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+.opt input:disabled+label{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.times .opt label{align-items:center;min-height:44px}
+.bk-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--grout);padding:14px 20px;background:var(--tile)}
+.bk-sum{font-weight:600;font-size:15px}
+.done-msg{text-align:center;padding:30px 20px}
+.done-msg h3{font-size:40px;margin-bottom:8px}
+.bk-b input[type=text],.bk-b input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:8px;border:2px solid var(--grout)}
+.bk-b input[type=text]:focus,.bk-b input[type=tel]:focus{border-color:var(--navy);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,5vw,56px)}
+details{border-bottom:2px solid var(--grout);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--mute)}
 .info{background:var(--navy);color:#fff}
 .info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px}
 .info h2{font-size:44px}
@@ -49,25 +99,33 @@ section h2{font-size:clamp(40px,6vw,60px);margin-bottom:18px}
 table{border-collapse:collapse;width:100%;max-width:340px}
 td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}td:last-child{text-align:right}
 .today td{font-weight:700;color:#ffd7dd}
+.owner{background:var(--tile);border-top:1px solid var(--grout)}
+.owner .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.owner p{margin:0;color:var(--mute);max-width:60ch}
 footer{padding:24px 0;font-size:14px;color:var(--mute)}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}
-.sticky a{flex:1;justify-content:center}
-@media(max-width:760px){.call{display:none}.hero .wrap{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}.btn.alt{margin-left:0;margin-top:10px}}
+.sticky a{flex:1;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(max-width:760px){.call,.open{display:none}.hero .wrap,.faq{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}.btn.alt{margin-left:0;margin-top:10px}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="demo">Example site made by <a href="../../">Nodefront</a> Northbound Barber Co. is not a real business.</div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo">Example site made by <a href="../../">Nodefront</a>. Northbound Barber Co. is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <div class="pole" aria-hidden="true"></div>
-<header><div class="wrap"><a class="logo" href="#">Northbound Barber Co.</a><a class="call" href="tel:+13125550142">(312) 555-0142</a></div></header>
+<header><div class="wrap"><a class="logo" href="#main">Northbound Barber Co.</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+13125550142">(312) 555-0142</a></div></div></header>
 
-<main>
+<main id="main">
 <div class="hero"><div class="wrap">
   <div>
     <h1>Clean cuts on Lincoln Ave.</h1>
     <p class="sub">Three chairs, walk-ins welcome, and appointments when you'd rather not wait. Kids, beards and hot-towel shaves too.</p>
     <a class="btn" href="#book">Book a chair</a><a class="btn alt" href="#visit">Hours &amp; directions</a>
+    <ul class="facts"><li>Walk-ins welcome</li><li>Card or cash</li><li>Kids' cuts</li></ul>
   </div>
-  <div class="board" aria-label="Price list">
+  <div class="board" role="region" aria-label="Price list">
     <h2>Prices</h2>
     <div class="row"><span>Haircut<small>Wash, cut, style</small></span><span class="dots"></span><b>$32</b></div>
     <div class="row"><span>Skin fade</span><span class="dots"></span><b>$36</b></div>
@@ -82,23 +140,146 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
   <h2>Pick your barber</h2>
   <p>Book online with whoever you like, or just walk in.</p>
   <div class="chairs">
-    <article class="chair"><div class="ph">Photo of Marcus</div><h3>Marcus</h3><p>Fades and tapers. Tue–Sat.</p></article>
-    <article class="chair"><div class="ph">Photo of Dee</div><h3>Dee</h3><p>Scissor cuts and longer styles. Wed–Sun.</p></article>
-    <article class="chair"><div class="ph">Photo of Tony</div><h3>Tony</h3><p>Beards and hot-towel shaves. Thu–Sun.</p></article>
+    <article class="chair"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5" fill="#18243f"/><path d="M2 24c0-6 4.5-9 10-9s10 3 10 9z" fill="#18243f"/></svg>Photo of Marcus</div><h3>Marcus</h3><p>Fades and tapers. Tue–Sat.</p></article>
+    <article class="chair"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5" fill="#18243f"/><path d="M2 24c0-6 4.5-9 10-9s10 3 10 9z" fill="#18243f"/></svg>Photo of Dee</div><h3>Dee</h3><p>Scissor cuts and longer styles. Wed–Sun.</p></article>
+    <article class="chair"><div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5" fill="#18243f"/><path d="M2 24c0-6 4.5-9 10-9s10 3 10 9z" fill="#18243f"/></svg>Photo of Tony</div><h3>Tony</h3><p>Beards and hot-towel shaves. Thu–Sun.</p></article>
   </div>
-  <p style="margin-top:28px"><a class="btn" href="#" onclick="alert('On a real site this opens the shop\'s booking page (like Square or Booksy).');return false;">Book online</a></p>
+
+  <div class="booker" id="booker">
+    <div class="bk-h"><h3>Book online</h3><div class="bk-steps" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span></div></div>
+    <form id="bk" novalidate>
+      <div class="bk-b" id="step1">
+        <fieldset><legend>1. What are you getting?</legend><div class="opts" id="svcOpts"></div></fieldset>
+        <fieldset><legend>Who would you like?</legend><div class="opts" id="barbOpts"></div></fieldset>
+      </div>
+      <div class="bk-b" id="step2" hidden>
+        <fieldset><legend>2. Pick a day</legend><div class="opts" id="dayOpts"></div></fieldset>
+        <fieldset class="times"><legend>Open times</legend><div class="opts" id="timeOpts"></div></fieldset>
+      </div>
+      <div class="bk-b" id="step3" hidden>
+        <p style="margin-top:0"><b>3. Your details</b></p>
+        <div class="two"><div><label for="bkName">Name</label><input type="text" id="bkName" autocomplete="name"></div><div><label for="bkPhone">Phone (for a reminder text)</label><input type="tel" id="bkPhone" autocomplete="tel"></div></div>
+      </div>
+      <div class="bk-b done-msg" id="step4" hidden tabindex="-1"><h3>You're booked!</h3><p id="doneTxt"></p><p class="note" style="color:var(--mute);font-size:14px">This is an example site, so no real appointment was made.</p><button class="btn alt" type="button" id="again">Book another</button></div>
+      <div class="bk-f" id="bkFoot"><span class="bk-sum" id="bkSum" aria-live="polite">Pick a service to start.</span><span><button class="btn alt" type="button" id="back" hidden>Back</button> <button class="btn" type="button" id="next" disabled>Next</button></span></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="faq-s" style="background:var(--tile);border-top:1px solid var(--grout)"><div class="wrap faq">
+  <div><h2>Good to know</h2><p>Questions people ask at the front desk.</p></div>
+  <div>
+    <details><summary>How long is the wait for a walk-in?</summary><p>Usually 15 to 30 minutes on weekdays and longer on Saturday mornings. Call or text and we'll tell you how busy it is right now.</p></details>
+    <details><summary>What if I need to cancel?</summary><p>Cancel or move your appointment from the link in your reminder text. Please give us a couple of hours' notice so someone else can grab the chair.</p></details>
+    <details><summary>Do you take cards?</summary><p>Yes. Card, Apple Pay, Google Pay and cash.</p></details>
+    <details><summary>Do you cut kids' hair?</summary><p>Yes, kids 12 and under are $24. Weekday afternoons are the calmest time to bring them.</p></details>
+  </div>
 </div></section>
 
 <section class="info" id="visit"><div class="wrap">
-  <div><h2>Hours</h2><table id="hours"><tbody>
+  <div><h2>Hours</h2><table id="hours"><caption class="sr" style="position:absolute;left:-999px">Opening hours</caption><tbody>
     <tr data-d="2"><td>Tuesday</td><td>10–7</td></tr><tr data-d="3"><td>Wednesday</td><td>10–7</td></tr><tr data-d="4"><td>Thursday</td><td>10–8</td></tr><tr data-d="5"><td>Friday</td><td>9–8</td></tr><tr data-d="6"><td>Saturday</td><td>8–5</td></tr><tr data-d="0"><td>Sunday</td><td>10–3</td></tr><tr data-d="1"><td>Monday</td><td>Closed</td></tr>
   </tbody></table></div>
-  <div><h2>Visit</h2><p>4321 N Lincoln Ave<br>Chicago, IL 60618</p><p>Street parking on Lincoln. Two blocks from the Western Brown Line stop.</p><p><a href="#" onclick="return false;">Get directions</a></p></div>
+  <div><h2>Visit</h2><p>4321 N Lincoln Ave<br>Chicago, IL 60618</p><p>Street parking on Lincoln. Two blocks from the Western Brown Line stop.</p><p><a href="#visit" id="dirs">Get directions</a></p></div>
   <div><h2>Call</h2><p><a href="tel:+13125550142">(312) 555-0142</a></p><p>Questions about wait times? Call or text and we'll tell you how busy it is.</p></div>
 </div></section>
+
+<section class="owner"><div class="wrap">
+  <p><b style="color:var(--navy)">For shop owners:</b> sites like this can come with a simple dashboard showing bookings, busy hours and how many people called from the site.</p>
+  <a class="btn alt" href="dashboard/" style="margin:0">See the sample dashboard</a>
+</div></section>
 </main>
-<footer><div class="wrap">Northbound Barber Co. is an example business. Address and phone are made up.</div></footer>
-<div class="sticky"><a class="btn" href="tel:+13125550142">Call</a><a class="btn" href="#book" style="background:var(--navy)">Book</a></div>
-<script>const t=document.querySelector(`#hours tr[data-d="${new Date().getDay()}"]`); if(t){t.classList.add("today");t.cells[0].textContent+=" (today)";}</script>
+<footer><div class="wrap">Northbound Barber Co. is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff and prices are made up.</div></footer>
+<div class="sticky"><a class="btn" href="tel:+13125550142">Call</a><a class="btn" href="#booker" style="background:var(--navy)">Book</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2800);};
+const HOURS={0:[10,15],2:[10,19],3:[10,19],4:[10,20],5:[9,20],6:[8,17]};
+// today's row + open-now badge
+const now=new Date(), dow=now.getDay();
+const t=document.querySelector(`#hours tr[data-d="${dow}"]`); if(t){t.classList.add("today");t.cells[0].textContent+=" (today)";}
+const fmtH=h=>(h%12||12)+(h<12?" am":" pm");
+const hh=now.getHours()+now.getMinutes()/60, o=HOURS[dow];
+const badge=$("openNow");
+if(o&&hh>=o[0]&&hh<o[1]){badge.textContent="Open now · until "+fmtH(o[1]);badge.classList.add("yes");}
+else{let d=dow,k=0;do{d=(d+1)%7;k++;}while(!HOURS[d]);const sameDay=o&&hh<o[0];badge.textContent="Closed · opens "+(sameDay?fmtH(o[0]):(k===1?"tomorrow ":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d]+" ")+fmtH(HOURS[d][0]));}
+$("dirs").addEventListener("click",e=>{e.preventDefault();toast("Example site: on a real site this opens Google Maps directions.");});
+
+// ---- booking widget (demo: nothing is sent anywhere) ----
+const SVC=[["Haircut",32,30],["Skin fade",36,45],["Cut + beard",45,60],["Beard trim",20,20],["Hot-towel shave",38,45],["Kids cut",24,30]];
+const WORKS={Marcus:[2,3,4,5,6],Dee:[3,4,5,6,0],Tony:[4,5,6,0]};
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const st={svc:null,barb:"Anyone",day:null,time:null,step:1};
+function opt(host,name,val,label,sub,checked,disabled){
+  const w=document.createElement("div");w.className="opt";
+  const id=name+"-"+String(val).replace(/\W/g,"");
+  w.innerHTML=`<input type="radio" name="${name}" id="${id}"><label for="${id}"></label>`;
+  const inp=w.firstChild,lab=w.lastChild;inp.value=val;inp.checked=!!checked;inp.disabled=!!disabled;
+  lab.append(label);if(sub){const s=document.createElement("small");s.textContent=sub;lab.append(s);}
+  host.append(w);return inp;
+}
+SVC.forEach((s,i)=>opt($("svcOpts"),"svc",i,s[0],"$"+s[1]+" · "+s[2]+" min"));
+["Anyone","Marcus","Dee","Tony"].forEach(b=>opt($("barbOpts"),"barb",b,b,b==="Anyone"?"First open chair":WORKS[b].map(d=>DN[d]).join(" ").replace(/(\w+) .* (\w+)$/,"$1–$2"),b==="Anyone"));
+function seeded(n){let x=Math.sin(n)*10000;return x-Math.floor(x);}
+function slotsFor(date){
+  const d=date.getDay(),h=HOURS[d];if(!h)return[];
+  const out=[];for(let m=h[0]*60;m<h[1]*60-30;m+=30){
+    const crew=st.barb==="Anyone"?Object.keys(WORKS).filter(b=>WORKS[b].includes(d)):[st.barb];
+    const free=crew.length&&crew.some(b=>WORKS[b].includes(d)&&seeded(date.getDate()*97+m+b.length*13)>.55);
+    const past=date.toDateString()===now.toDateString()&&m<=now.getHours()*60+now.getMinutes()+30;
+    out.push({m,free:free&&!past});
+  }return out;
+}
+function buildDays(){
+  const host=$("dayOpts");host.replaceChildren();let added=0,first=null;
+  for(let k=0;added<6&&k<14;k++){
+    const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()+k);
+    const works=HOURS[d.getDay()]&&(st.barb==="Anyone"||WORKS[st.barb].includes(d.getDay()));
+    if(!works)continue;
+    const n=slotsFor(d).filter(s=>s.free).length;
+    const inp=opt(host,"day",d.toISOString().slice(0,10),(k===0?"Today":k===1?"Tomorrow":DN[d.getDay()])+", "+MN[d.getMonth()]+" "+d.getDate(),n?n+" open times":"Fully booked",false,!n);
+    inp._d=d;added++;if(n&&!first)first=inp;
+  }
+  if(first&&!st.day){first.checked=true;st.day=first._d;}
+  buildTimes();
+}
+function buildTimes(){
+  const host=$("timeOpts");host.replaceChildren();if(!st.day)return;
+  slotsFor(st.day).forEach(s=>{const h=Math.floor(s.m/60),mm=s.m%60;opt(host,"time",s.m,(h%12||12)+":"+String(mm).padStart(2,"0")+(h<12?" am":" pm"),null,st.time===s.m,!s.free);});
+}
+const fmtM=m=>{const h=Math.floor(m/60);return (h%12||12)+":"+String(m%60).padStart(2,"0")+(h<12?" am":" pm");};
+function summary(){
+  const parts=[];if(st.svc!=null)parts.push(SVC[st.svc][0]+" ($"+SVC[st.svc][1]+")");parts.push("with "+st.barb);
+  if(st.day&&st.step>1)parts.push(DN[st.day.getDay()]+" "+MN[st.day.getMonth()]+" "+st.day.getDate()+(st.time!=null?" at "+fmtM(st.time):""));
+  $("bkSum").textContent=st.svc==null?"Pick a service to start.":parts.join(" · ");
+  const ok=st.step===1?st.svc!=null:st.step===2?st.time!=null:true;
+  $("next").disabled=!ok;$("next").textContent=st.step===3?"Confirm booking":"Next";$("back").hidden=st.step===1;
+  document.querySelectorAll(".bk-steps span").forEach((s,i)=>s.classList.toggle("on",i<st.step));
+}
+function go(n){
+  st.step=n;[1,2,3,4].forEach(i=>$("step"+i).hidden=i!==n);$("bkFoot").hidden=n===4;
+  if(n===2)buildDays();
+  summary();
+  const target=n===4?$("step4"):$("step"+n).querySelector("input:not([disabled])");if(target)target.focus({preventScroll:true});
+}
+$("bk").addEventListener("change",e=>{
+  const i=e.target;if(i.name==="svc")st.svc=+i.value;
+  if(i.name==="barb"){st.barb=i.value;st.day=null;st.time=null;}
+  if(i.name==="day"){st.day=i._d;st.time=null;buildTimes();}
+  if(i.name==="time")st.time=+i.value;
+  summary();
+});
+$("next").addEventListener("click",()=>{
+  if(st.step<3)return go(st.step+1);
+  const nm=$("bkName").value.trim(),ph=$("bkPhone").value.trim();
+  if(!nm||!ph){$("bkSum").textContent="Add your name and phone so we can text a reminder.";(nm?$("bkPhone"):$("bkName")).focus();return;}
+  $("doneTxt").textContent=`${nm.split(" ")[0]}, you're set for a ${SVC[st.svc][0].toLowerCase()} with ${st.barb==="Anyone"?"the first open barber":st.barb} on ${DN[st.day.getDay()]}, ${MN[st.day.getMonth()]} ${st.day.getDate()} at ${fmtM(st.time)}. A reminder text would go to ${ph} before your appointment.`;
+  go(4);
+});
+$("back").addEventListener("click",()=>go(st.step-1));
+$("again").addEventListener("click",()=>{Object.assign(st,{svc:null,barb:"Anyone",day:null,time:null});$("bk").reset();document.querySelector('input[name=barb][value="Anyone"]').checked=true;go(1);});
+summary();
+</script>
 </body>
 </html>

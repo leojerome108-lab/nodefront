@@ -3,18 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ravenswood Lawn &amp; Snow (example site)</title>
+<title>Ravenswood Lawn &amp; Snow (example site by Nodefront)</title>
+<meta name="description" content="Example lawn care and snow removal website built by Nodefront. Ravenswood Lawn &amp; Snow is a made-up business.">
+<meta name="theme-color" content="#2f6b2f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b2f'/%3E%3Cpath d='M6 24c4-10 6-14 10-16 4 2 6 6 10 16z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: one business, two seasons. A summer/winter switch swaps the services and the palette. */
-:root{--bg:#f4f8ef;--ink:#16261a;--main:#2f6b2f;--main-dk:#24542a;--pop:#f28c28;--soft:#e1ecd6;--mute:#56665a}
-body.winter{--bg:#f1f6fb;--ink:#12233a;--main:#1f4f86;--main-dk:#173d69;--pop:#e2442f;--soft:#dbe8f5;--mute:#55647a}
+:root{--bg:#f4f8ef;--ink:#16261a;--main:#2f6b2f;--main-dk:#24542a;--pop:#f28c28;--pop-ink:#16261a;--soft:#e1ecd6;--mute:#56665a}
+body.winter{--bg:#f1f6fb;--ink:#12233a;--main:#1f4f86;--main-dk:#173d69;--pop:#c8321e;--pop-ink:#fff;--soft:#dbe8f5;--mute:#55647a}
 *{box-sizing:border-box}
 body{margin:0;font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;color:var(--ink);background:var(--bg);transition:background .4s,color .4s}
 h1,h2,h3{font-variation-settings:"opsz" 96;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
+a{color:var(--main)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 .demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 12px}.demo a{color:#fff;font-weight:700}
@@ -27,7 +31,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .switch button[aria-pressed="true"]{background:var(--main);color:#fff}
 h1{font-size:clamp(48px,8.5vw,104px);max-width:13ch}
 .sub{font-size:20px;color:var(--mute);margin:18px 0 26px;max-width:48ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--pop);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--pop);color:var(--pop-ink);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);margin-left:8px}
 section{padding:clamp(48px,7vw,80px) 0}
 section h2{font-size:clamp(36px,5vw,54px);margin-bottom:22px}
@@ -48,14 +52,39 @@ input:focus,select:focus,textarea:focus{border-color:var(--main);outline:none}
 #qMsg{font-weight:700;min-height:1.5em;color:var(--main)}
 footer{padding:24px 0;font-size:14px;color:var(--mute)}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}.sticky a{flex:1}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
+.btn:hover{filter:brightness(.92)}
+.est{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,4vw,40px);align-items:center}
+.est fieldset{border:0;margin:0 0 16px;padding:0}
+.est legend{font-weight:800;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px;cursor:pointer;position:relative}
+.pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pills label:has(input:checked){background:var(--main);color:#fff}
+.pills label:has(input:focus-visible){outline:3px solid var(--pop);outline-offset:2px}
+.price-out{background:var(--soft);border-radius:14px;padding:22px;text-align:center}
+.price-out .big{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1;font-variation-settings:"opsz" 96;color:var(--main)}
+.price-out p{margin:8px 0 14px;color:var(--mute);font-size:15px}
+.faqs{max-width:760px}
+details{border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:14px 0}
+summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--pop);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--mute)}
+.owner{border-top:2px solid var(--soft)}
+.owner .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.owner p{margin:0;color:var(--mute);max-width:60ch}
+@media(max-width:760px){.est{grid-template-columns:1fr}}
 @media(max-width:760px){.call{display:none}.quote,form{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}.btn.alt{margin:10px 0 0}}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
 </style>
 </head>
 <body>
-<div class="demo">Example site made by <a href="../../">Nodefront</a> Ravenswood Lawn &amp; Snow is not a real business.</div>
-<header><div class="wrap"><a class="logo" href="#">Ravenswood Lawn &amp; Snow</a><a class="call" href="tel:+17735550187">(773) 555-0187</a></div></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo">Example site made by <a href="../../">Nodefront</a>. Ravenswood Lawn &amp; Snow is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
+<header><div class="wrap"><a class="logo" href="#main">Ravenswood Lawn &amp; Snow</a><a class="call" href="tel:+17735550187">(773) 555-0187</a></div></header>
+<main id="main">
 <div class="hero"><div class="wrap">
   <div class="switch" role="group" aria-label="Season"><button type="button" data-s="summer" aria-pressed="true">Summer</button><button type="button" data-s="winter" aria-pressed="false">Winter</button></div>
   <h1 id="headline">Your yard, handled all season.</h1>
@@ -66,6 +95,18 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 <section id="services"><div class="wrap">
   <h2 id="svcTitle">Summer services</h2>
   <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="estimate" style="padding-top:0"><div class="wrap">
+  <h2>Ballpark price in 10 seconds</h2>
+  <div class="est">
+    <div id="estForm">
+      <fieldset><legend id="eL1">How big is the yard?</legend><div class="pills" id="eA"></div></fieldset>
+      <fieldset><legend id="eL2">How often?</legend><div class="pills" id="eB"></div></fieldset>
+      <fieldset style="margin:0"><legend>Add-ons</legend><div class="pills" id="eC"></div></fieldset>
+    </div>
+    <div class="price-out" aria-live="polite"><div class="muted" id="eUnit" style="font-weight:700">Estimated per visit</div><div class="big" id="ePrice">$45</div><p id="eNote">A real quote confirms the price. Example prices only.</p><a class="btn" href="#quote" id="eGo">Get my exact quote</a></div>
+  </div>
 </div></section>
 
 <section class="area"><div class="wrap">
@@ -85,9 +126,22 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
     <div class="full"><button class="btn" type="submit">Request my quote</button><div id="qMsg" role="status"></div></div>
   </form>
 </div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="faqs">
+  <h2>Questions</h2>
+  <details><summary>Do I need to be home?</summary><p>No. Most jobs only need access to the yard or walks. We text when we arrive and when we're done, with a photo.</p></details>
+  <details><summary>When do snow crews come out?</summary><p>Seasonal plans trigger at 2 inches. Crews start around 5 am so walks are clear before work and school.</p></details>
+  <details><summary>How do I pay?</summary><p>We text or email an invoice after each visit, or once a month for weekly mowing. Card or bank transfer.</p></details>
+  <details><summary>Are you insured?</summary><p>On a real site, this is where the business would list its insurance and any city licenses.</p></details>
+</div></div></section>
+
+<section class="owner"><div class="wrap">
+  <p><b style="color:var(--ink)">For business owners:</b> sites like this can come with a simple dashboard: quote requests, win rate, crew routes and seasonal revenue in one place.</p>
+  <a class="btn alt" href="dashboard/" style="margin:0">See the sample dashboard</a>
+</div></section>
 </main>
 <footer><div class="wrap">Ravenswood Lawn &amp; Snow is an example business. Phone number and prices are made up.</div></footer>
-<div class="sticky"><a class="btn" href="tel:+17735550187">Call</a><a class="btn" href="#quote" style="background:var(--main)">Quote</a></div>
+<div class="sticky"><a class="btn" href="tel:+17735550187">Call</a><a class="btn" href="#quote" style="background:var(--main);color:#fff">Quote</a></div>
 <script>
 const S={
   summer:{h:"Your yard, handled all season.",s:"Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.",t:"Summer services",
@@ -105,7 +159,34 @@ function set(k){
 }
 document.querySelector(".switch").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) set(b.dataset.s);});
 set([11,0,1,2].includes(new Date().getMonth())?"winter":"summer");
-$("qForm").addEventListener("submit",e=>{e.preventDefault(); $("qMsg").textContent=($("qName").value&&$("qPhone").value)?"Thanks! On a real site, this request would go straight to the owner's phone.":"Add your name and phone so we can send your quote.";});
+$("qForm").addEventListener("submit",e=>{e.preventDefault();
+  if(!$("qName").value.trim()||!$("qPhone").value.trim()){$("qMsg").textContent="Add your name and phone so we can send your quote.";($("qName").value.trim()?$("qPhone"):$("qName")).focus();return;}
+  $("qMsg").textContent="Thanks, "+$("qName").value.trim().split(" ")[0]+"! On a real site, this request would go straight to the owner's phone (example only, nothing was sent).";$("qForm").reset();set(cur);});
+
+// ---- instant estimate (example prices) ----
+const E={
+  summer:{l1:"How big is the yard?",l2:"How often?",unit:"Estimated per visit",
+    A:[["Small (city lot)",45],["Medium (double lot)",60],["Large or corner lot",80]],
+    B:[["Weekly",1],["Every 2 weeks",1.25],["One time",1.6]],
+    C:[["Edge and trim beds",10],["Bag clippings",8],["Weed control",15]]},
+  winter:{l1:"What needs clearing?",l2:"How often?",unit:"Estimated per season",
+    A:[["Front walk + steps",350],["Front + back walks",480],["Storefront",620]],
+    B:[["Every snowfall (2 in+)",1],["Only big storms (4 in+)",.7]],
+    C:[["Salting included",90],["Gangway",60],["Car pad or garage apron",120]]}
+};
+let cur="summer";
+function pills(host,name,list,type){host.replaceChildren();list.forEach(([l],i)=>{const lb=document.createElement("label");const inp=document.createElement("input");inp.type=type;inp.name=name;inp.value=i;if(type==="radio"&&i===0)inp.checked=true;lb.append(inp,l);host.append(lb);});}
+function est(){
+  const d=E[cur],a=+document.querySelector("input[name=eA]:checked").value,b=+document.querySelector("input[name=eB]:checked").value;
+  let p=d.A[a][1]*d.B[b][1];document.querySelectorAll("input[name=eC]:checked").forEach(c=>p+=d.C[+c.value][1]);
+  const lo=Math.round(p*.95/5)*5,hi=Math.round(p*1.15/5)*5;
+  $("ePrice").textContent="$"+lo+"–$"+hi;$("eUnit").textContent=d.unit;
+  $("eGo").onclick=()=>{$("qNote").value="Estimate tool: "+d.A[a][0]+", "+d.B[b][0]+" ($"+lo+"–$"+hi+")";};
+}
+function buildEst(k){cur=k;const d=E[k];$("eL1").textContent=d.l1;$("eL2").textContent=d.l2;pills($("eA"),"eA",d.A,"radio");pills($("eB"),"eB",d.B,"radio");pills($("eC"),"eC",d.C,"checkbox");est();}
+$("estForm").addEventListener("change",est);
+const _set=set; set=k=>{_set(k);buildEst(k);};
+set(document.body.classList.contains("winter")?"winter":"summer");
 </script>
 </body>
 </html>
