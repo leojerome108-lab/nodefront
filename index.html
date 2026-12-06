@@ -91,6 +91,8 @@ section.band{padding:clamp(56px,8vw,96px) 0}
 /* demos */
 .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:28px}
 .demo{background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--stone-dk)}
+.swipe{display:none;font-size:14px;color:var(--mute);margin:10px 0 0}
+@media(max-width:700px){.demos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:22px -18px 0;padding:0 18px 10px;scrollbar-width:thin}.demo{flex:0 0 86%;scroll-snap-align:center}.swipe{display:block}}
 .frame{position:relative;height:300px;overflow:hidden;background:#f3f3f1;border-bottom:1px solid var(--stone-dk)}
 .frame iframe{position:absolute;top:0;left:0;width:1280px;height:1020px;border:0;transform:scale(.36);transform-origin:0 0;pointer-events:none}
 .demo .meta{padding:18px 20px 22px}
@@ -274,6 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <h2>Example sites</h2>
     <p>Three sample sites for made-up Chicago businesses, so you can see what yours could look like. Open them on your phone too. Features like booking connect to the tools you already use, such as Square, Booksy or Calendly.</p>
+    <p class="swipe" aria-hidden="true">Swipe to see all three &rarr;</p>
     <div class="demos">
       <article class="demo">
         <div class="frame" inert><iframe src="demos/barber/" title="Preview of the Northbound Barber Co. example site" loading="lazy" tabindex="-1"></iframe></div>
