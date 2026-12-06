@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northbound Barber Co. (example site)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Example site. Idea: the price board is the hero. Big Shoulders (a typeface drawn for Chicago) on white tile, navy and barber-pole red. */
+:root{--navy:#18243f;--red:#c8102e;--blue:#2a5ea8;--tile:#f7f7f5;--grout:#e6e6e2;--mute:#5d6577}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Public Sans",system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:.005em}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.demo{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:8px 12px}
+.demo a{color:#fff;font-weight:700}
+.pole{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,36px)}
+.logo{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;text-decoration:none;color:var(--navy)}
+.call{font-weight:700;text-decoration:none;color:var(--navy)}
+.hero{background:var(--tile);background-image:linear-gradient(var(--grout) 1px,transparent 1px),linear-gradient(90deg,var(--grout) 1px,transparent 1px);background-size:56px 28px;border-top:1px solid var(--grout);border-bottom:1px solid var(--grout)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px);align-items:center}
+h1{font-size:clamp(60px,10vw,120px)}
+.sub{font-size:19px;color:var(--mute);margin:18px 0 24px;max-width:40ch}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px}
+.btn:hover{background:#a50d26}
+.btn.alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);margin-left:8px}
+.board{background:#fff;border:3px solid var(--navy);border-radius:4px;padding:22px 24px;box-shadow:8px 8px 0 var(--navy)}
+.board h2{font-size:34px;margin-bottom:10px}
+.row{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-weight:600}
+.row .dots{flex:1;border-bottom:2px dotted #b9bfcb;transform:translateY(-4px)}
+.row b{font-family:"Big Shoulders Display";font-weight:700;font-size:24px}
+.row small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+section{padding:clamp(52px,8vw,88px) 0}
+section h2{font-size:clamp(40px,6vw,60px);margin-bottom:18px}
+.chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:24px}
+.chair .ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#dfe4ee,#c3cbdb);display:grid;place-items:end start;padding:14px;color:var(--navy);font-weight:600;font-size:14px}
+.chair h3{font-size:30px;margin-top:12px}
+.chair p{margin:2px 0 0;color:var(--mute)}
+.info{background:var(--navy);color:#fff}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px}
+.info h2{font-size:44px}
+.info a{color:#fff}
+table{border-collapse:collapse;width:100%;max-width:340px}
+td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}td:last-child{text-align:right}
+.today td{font-weight:700;color:#ffd7dd}
+footer{padding:24px 0;font-size:14px;color:var(--mute)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}
+.sticky a{flex:1;justify-content:center}
+@media(max-width:760px){.call{display:none}.hero .wrap{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}.btn.alt{margin-left:0;margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="demo">Example site made by <a href="../../">Nodefront</a> Northbound Barber Co. is not a real business.</div>
+<div class="pole" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="#">Northbound Barber Co.</a><a class="call" href="tel:+13125550142">(312) 555-0142</a></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Clean cuts on Lincoln Ave.</h1>
+    <p class="sub">Three chairs, walk-ins welcome, and appointments when you'd rather not wait. Kids, beards and hot-towel shaves too.</p>
+    <a class="btn" href="#book">Book a chair</a><a class="btn alt" href="#visit">Hours &amp; directions</a>
+  </div>
+  <div class="board" aria-label="Price list">
+    <h2>Prices</h2>
+    <div class="row"><span>Haircut<small>Wash, cut, style</small></span><span class="dots"></span><b>$32</b></div>
+    <div class="row"><span>Skin fade</span><span class="dots"></span><b>$36</b></div>
+    <div class="row"><span>Cut + beard</span><span class="dots"></span><b>$45</b></div>
+    <div class="row"><span>Beard trim<small>Line-up and shape</small></span><span class="dots"></span><b>$20</b></div>
+    <div class="row"><span>Hot-towel shave</span><span class="dots"></span><b>$38</b></div>
+    <div class="row"><span>Kids (12 and under)</span><span class="dots"></span><b>$24</b></div>
+  </div>
+</div></div>
+
+<section id="book"><div class="wrap">
+  <h2>Pick your barber</h2>
+  <p>Book online with whoever you like, or just walk in.</p>
+  <div class="chairs">
+    <article class="chair"><div class="ph">Photo of Marcus</div><h3>Marcus</h3><p>Fades and tapers. Tue–Sat.</p></article>
+    <article class="chair"><div class="ph">Photo of Dee</div><h3>Dee</h3><p>Scissor cuts and longer styles. Wed–Sun.</p></article>
+    <article class="chair"><div class="ph">Photo of Tony</div><h3>Tony</h3><p>Beards and hot-towel shaves. Thu–Sun.</p></article>
+  </div>
+  <p style="margin-top:28px"><a class="btn" href="#" onclick="alert('On a real site this opens the shop\'s booking page (like Square or Booksy).');return false;">Book online</a></p>
+</div></section>
+
+<section class="info" id="visit"><div class="wrap">
+  <div><h2>Hours</h2><table id="hours"><tbody>
+    <tr data-d="2"><td>Tuesday</td><td>10–7</td></tr><tr data-d="3"><td>Wednesday</td><td>10–7</td></tr><tr data-d="4"><td>Thursday</td><td>10–8</td></tr><tr data-d="5"><td>Friday</td><td>9–8</td></tr><tr data-d="6"><td>Saturday</td><td>8–5</td></tr><tr data-d="0"><td>Sunday</td><td>10–3</td></tr><tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+  </tbody></table></div>
+  <div><h2>Visit</h2><p>4321 N Lincoln Ave<br>Chicago, IL 60618</p><p>Street parking on Lincoln. Two blocks from the Western Brown Line stop.</p><p><a href="#" onclick="return false;">Get directions</a></p></div>
+  <div><h2>Call</h2><p><a href="tel:+13125550142">(312) 555-0142</a></p><p>Questions about wait times? Call or text and we'll tell you how busy it is.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">Northbound Barber Co. is an example business. Address and phone are made up.</div></footer>
+<div class="sticky"><a class="btn" href="tel:+13125550142">Call</a><a class="btn" href="#book" style="background:var(--navy)">Book</a></div>
+<script>const t=document.querySelector(`#hours tr[data-d="${new Date().getDay()}"]`); if(t){t.classList.add("today");t.cells[0].textContent+=" (today)";}</script>
+</body>
+</html>
