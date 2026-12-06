@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner dashboard (sample data) · Torque &amp; Tread Auto Care example</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example owner dashboard for a made-up auto repair shop, built by Nodefront. All numbers are sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffc21a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/dash.css">
+<style>
+/* Dark "shop floor" theme on top of the shared kit. Every number, name and car here is sample data. */
+:root{color-scheme:dark;--surface:#1b1e23;--plane:#121417;--ink:#eef0f3;--ink2:#9aa3ad;--grid:#2c3138;--axis:#3a404a;--ring:rgba(255,255,255,.07);
+  --s1:#ffc21a;--s2:#5ab0ff;--s3:#3ddc84;--good:#3ddc84;--bad:#ff6b78;--warn:#ffc21a;--accent:#ffc21a;--accent-ink:#121417;--mono:"JetBrains Mono",ui-monospace,monospace}
+body{background:#121417}
+.sample{background:#ffc21a;color:#121417;border:0}.sample a{color:#121417}
+.haz{height:8px;background:repeating-linear-gradient(-45deg,#ffc21a 0 12px,#121417 12px 24px)}
+.who .logo{background:#ffc21a;color:#121417;font-family:"Chakra Petch",sans-serif}
+.who h1{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.seg button[aria-pressed="true"],.tview[aria-pressed="true"]{background:#ffc21a;color:#121417;border-color:#ffc21a}
+.seg button:hover:not([aria-pressed="true"]){background:#23272e}
+.back{background:#1b1e23;color:var(--ink)}
+.tabs button{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.card-h h2{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.stat .value{font-family:var(--mono)}
+#tip{background:#23272e;color:var(--ink)}
+.chip{background:#23272e}.chip.ok{background:rgba(61,220,132,.14)}.chip.wait{background:rgba(255,194,26,.14);color:#ffc21a}.chip.alert{background:rgba(255,107,120,.14)}.chip.info{background:rgba(90,176,255,.14);color:#5ab0ff}
+.toast{background:#eef0f3;color:#121417}
+.btn-sm.ghost{background:#23272e;color:var(--ink)}
+table.data th,table.data td{border-color:#2c3138}
+.mono{font-family:var(--mono)}
+/* bay board */
+.board{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.bay{background:#16191d;border:1px solid #2c3138;border-radius:12px;padding:10px;min-height:230px;display:flex;flex-direction:column;gap:8px}
+.bay .bh{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--mono);color:var(--ink2);letter-spacing:.06em}
+.bay .lift{height:6px;border-radius:3px;background:#2c3138;position:relative;overflow:hidden}
+.bay .lift i{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#ffc21a 0 6px,transparent 6px 12px);opacity:.6;animation:mv 1.2s linear infinite}
+@keyframes mv{to{background-position:24px 0}}
+.car{background:#23272e;border-radius:10px;padding:10px;border-left:4px solid var(--c,#5ab0ff)}
+.car h3{font-size:14px;margin:0}
+.car p{margin:2px 0 0;font-size:12px;color:var(--ink2)}
+.car .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px}
+.car .timer{font:700 13px var(--mono)}
+.car .timer.over{color:#ff6b78}
+.car .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.car .acts button{font:600 12px inherit;border:1px solid #3a404a;background:#1b1e23;color:var(--ink);border-radius:7px;padding:5px 8px;min-height:30px}
+.car .acts button:hover{border-color:#ffc21a}
+.empty-bay{flex:1;display:grid;place-items:center;color:#5d6570;font:700 12px var(--mono);border:2px dashed #2c3138;border-radius:10px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.list{display:grid;gap:8px}
+.li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;background:#16191d;border:1px solid #2c3138;border-radius:10px}
+.li b{font-size:14px}.li small{color:var(--ink2);grid-column:1}
+.li .r{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-items:center}
+.eta{font:700 12px var(--mono);padding:3px 7px;border-radius:5px;background:#23272e}
+.tl{position:relative;padding-left:18px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#2c3138}
+.tl .ev{position:relative;padding:6px 0 10px}
+.tl .ev::before{content:"";position:absolute;left:-17px;top:11px;width:10px;height:10px;border-radius:50%;background:#3a404a;border:2px solid #121417}
+.tl .ev.done::before{background:#3ddc84}.tl .ev.next::before{background:#ffc21a;box-shadow:0 0 0 4px rgba(255,194,26,.2)}
+.tl .t{font:700 12px var(--mono);color:var(--ink2)}
+.tl .ev.done{opacity:.55}
+.gaugebox{display:flex;align-items:center;gap:16px}
+.gaugebox svg{width:120px;flex:none}
+</style>
+</head>
+<body>
+<header><div class="sample" role="note"><b>Sample dashboard.</b> Torque &amp; Tread Auto Care is a made-up business and every car, name and number here is sample data. It shows the kind of owner view <a href="../../../">Nodefront</a> can set up.</div><div class="haz" aria-hidden="true"></div></header>
+
+<main class="app">
+  <div class="top">
+    <div class="who"><div class="logo" aria-hidden="true">TT</div><div><h1>Torque &amp; Tread</h1><p id="asof">Owner dashboard</p></div></div>
+    <div class="filters">
+      <div class="seg" id="range" role="group" aria-label="Date range" style="visibility:hidden"><button type="button" data-v="7" aria-pressed="false">7 days</button><button type="button" data-v="30" aria-pressed="true">30 days</button><button type="button" data-v="90" aria-pressed="false">90 days</button></div>
+      <a class="back" href="../">← Example site</a>
+      <a class="back" href="../../../">Nodefront home</a>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Shop floor</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Money</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Customers &amp; website</button>
+  </div>
+
+  <div role="tabpanel" id="p1" aria-labelledby="t1">
+    <div class="grid" id="kpi"></div>
+    <section class="card" style="margin-top:16px">
+      <div class="card-h"><div><h2>Bay board · live</h2><p>Every lift, what's on it and how long it's been there. Tap "Next step" to move a car along; the customer's tracker updates too.</p></div><span class="chip info" id="clock">--:--</span></div>
+      <div class="board" id="board"></div>
+    </section>
+    <div class="lanes">
+      <section class="card"><div class="card-h"><div><h2>Waiting on customer approval</h2><p>Estimates sent to phones, with photos</p></div></div><div class="list" id="approvals"></div></section>
+      <section class="card"><div class="card-h"><div><h2>Parts on order</h2><p>Arriving today from suppliers</p></div></div><div class="list" id="parts"></div></section>
+      <section class="card"><div class="card-h"><div><h2>Today's drop-offs</h2><p>Booked on the website or by phone</p></div></div><div class="tl" id="today"></div></section>
+      <section class="card"><div class="card-h"><div><h2>Ready for pickup</h2><p>Customer has been texted</p></div></div><div class="list" id="ready"></div></section>
+    </div>
+  </div>
+
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="grid" id="g2"></div></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="grid" id="g3"></div></div>
+  <p class="foot">Sample data for a made-up shop. On a real setup this could pull from the shop's management software and the website.</p>
+</main>
+<script src="../../assets/dash.js"></script>
+<script>
+const {h,money,num,pct,rng}=Dash, R=rng(4417), C={y:"#ffc21a",b:"#5ab0ff",g:"#3ddc84",o:"#ff7a45",m:"#b48cff"};
+const now=new Date(); document.getElementById("asof").textContent="Owner dashboard · "+now.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+const fmtT=d=>d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+const ago=m=>new Date(Date.now()-m*60000);
+
+// ---------- shop floor ----------
+const ST=["Inspecting","Waiting approval","Repairing","Road test","Ready"];
+const STC={Inspecting:"#5ab0ff","Waiting approval":"#ffc21a",Repairing:"#ff7a45","Road test":"#b48cff",Ready:"#3ddc84"};
+let cars=[
+  {bay:1,car:"2015 Honda CR-V",job:"Front brakes",tech:"M. Ortiz",st:"Waiting approval",since:ago(52),est:60,tk:"TT-1042"},
+  {bay:2,car:"2018 Ford F-150",job:"Struts + alignment",tech:"D. Kim",st:"Repairing",since:ago(118),est:150,tk:"TT-1039"},
+  {bay:3,car:"2012 Ford Escape",job:"Battery + coolant",tech:"A. Russo",st:"Repairing",since:ago(24),est:45,tk:"TT-1043"},
+  {bay:4,car:"2019 Toyota Camry",job:"Oil + wipers",tech:"J. Patel",st:"Road test",since:ago(9),est:20,tk:"TT-1044"},
+  {bay:5,car:null}];
+function stamp(){document.getElementById("clock").textContent="Updated "+fmtT(new Date());}
+function board(){
+  const b=document.getElementById("board");b.replaceChildren();
+  cars.forEach(c=>{const bay=h("div",{class:"bay"},b);const bh=h("div",{class:"bh"},bay);h("span",{},bh,"BAY "+c.bay);
+    if(!c.car){h("span",{class:"chip ok"},bh,"Open");h("div",{class:"empty-bay"},bay,"LIFT DOWN · OPEN");return;}
+    h("span",{class:"mono"},bh,c.tk);const lift=h("div",{class:"lift"},bay);if(c.st==="Repairing")h("i",{},lift);
+    const card=h("div",{class:"car"},bay);card.style.setProperty("--c",STC[c.st]);
+    h("h3",{},card,c.car);h("p",{},card,c.job+" · "+c.tech);
+    const row=h("div",{class:"row"},card);const chip=h("span",{class:"chip"},row,c.st);chip.style.color=STC[c.st];
+    const mins=Math.round((Date.now()-c.since)/60000);h("span",{class:"timer"+(mins>c.est?" over":""),title:"Time on this step vs. book time"},row,`${Math.floor(mins/60)}:${String(mins%60).padStart(2,"0")}`);
+    const acts=h("div",{class:"acts"},card);
+    const nx=h("button",{type:"button"},acts,c.st==="Ready"?"Picked up":"Next step →");
+    nx.onclick=()=>{const i=ST.indexOf(c.st);if(i===ST.length-1){Object.assign(c,{car:null});Dash.toast("Bay "+c.bay+" is open. On a real setup the next drop-off gets assigned.");}else{c.st=ST[i+1];c.since=new Date();Dash.toast(c.car+": "+c.st+". The customer's tracker updated.");}board();kpis();};
+    const tx=h("button",{type:"button"},acts,"Text owner");tx.onclick=()=>Dash.toast("Sample only: a text would go to the "+c.car+" owner.");
+  });stamp();}
+function kpis(){const k=document.getElementById("kpi");k.replaceChildren();
+  const inShop=cars.filter(c=>c.car).length+5, wait=cars.filter(c=>c.st==="Waiting approval"&&c.car).length+1;
+  Dash.stat(k,{label:"Cars in the shop",value:String(inShop),cls:"span3"});
+  Dash.stat(k,{label:"Waiting on approval",value:String(wait),cls:"span3"});
+  Dash.stat(k,{label:"Bays open",value:cars.filter(c=>!c.car).length+" of 5",cls:"span3"});
+  Dash.stat(k,{label:"Booked today",value:money(4180),delta:.12,vs:"vs a usual "+now.toLocaleDateString("en-US",{weekday:"long"}),cls:"span3"});}
+function lists(){
+  const A=[["2016 Subaru Outback","Rear pads + rotors · sent 38 min ago","$389"],["2011 Chevy Malibu","Thermostat + coolant flush · sent 1 hr ago","$309"]];
+  document.getElementById("approvals").innerHTML=A.map(a=>`<div class="li"><b>${a[0]}</b><small>${a[1]}</small><div class="r"><span class="mono">${a[2]}</span><button class="btn-sm ghost" type="button" data-n="${a[0]}">Nudge</button></div></div>`).join("");
+  document.getElementById("approvals").onclick=e=>{const b=e.target.closest("button");if(b)Dash.toast("Sample only: a reminder text would go to the "+b.dataset.n+" owner.");};
+  const P=[["Strut assemblies (2)","for TT-1039 · Parts Depot","10:40 AM","ok"],["Brake pads, ceramic","for TT-1042 · Parts supplier","11:15 AM","wait"],["Thermostat 82°C","for TT-1046 · Dealer","2:30 PM","wait"]];
+  document.getElementById("parts").innerHTML=P.map(p=>`<div class="li"><b>${p[0]}</b><small>${p[1]}</small><div class="r"><span class="chip ${p[3]}">${p[3]==="ok"?"Delivered":"On the way"}</span><span class="eta">${p[2]}</span></div></div>`).join("");
+  const T=[["7:30 AM","2019 Toyota Camry · oil + wipers","done"],["8:00 AM","2015 Honda CR-V · brakes squeal","done"],["9:00 AM","2012 Ford Escape · won't start cold","done"],["12:00 PM","2020 Kia Soul · winter check ($49)","next"],["1:00 PM","2014 Jeep Cherokee · check engine light",""],["3:00 PM","2017 Nissan Rogue · tire swap",""]];
+  document.getElementById("today").innerHTML=T.map(t=>`<div class="ev ${t[2]}"><div class="t">${t[0]}${t[2]==="next"?" · NEXT":""}</div><div>${t[1]}</div></div>`).join("");
+  const Rd=[["2013 Mazda 3","Pads + rotors · paid $389","Texted 9:52 AM"],["2021 Honda Civic","Synthetic oil change · paid $79","Texted 10:20 AM"]];
+  document.getElementById("ready").innerHTML=Rd.map(r=>`<div class="li"><b>${r[0]}</b><small>${r[1]}</small><div class="r"><span class="chip ok">${r[2]}</span></div></div>`).join("");}
+board();kpis();lists();setInterval(board,30000);
+
+// ---------- money ----------
+const DAYS=[];for(let i=89;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const dow=d.getDay();if(dow===0){DAYS.push({d,closed:true,cars:0,rev:0});continue;}
+  const sat=dow===6,cars=Math.round((sat?6:11)*(1+.25*(1-i/89))*(.75+R()*.5));const avg=380+R()*140+(1-i/89)*40;
+  const cat={Brakes:.27,Tires:.16,"Oil & fluids":.13,Suspension:.17,Electrical:.12,Diagnostics:.06,Other:.09};
+  DAYS.push({d,cars,rev:cars*avg,cat,appr:.62+R()*.22+(1-i/89)*.06,web:Math.round(cars*(.28+R()*.2)+(1-i/89)*2)});}
+let P=30;
+function bucket(p){const sl=DAYS.slice(-p);if(p<=30)return sl.map(x=>({label:p===7?x.d.toLocaleDateString("en-US",{weekday:"short"}):(x.d.getMonth()+1)+"/"+x.d.getDate(),days:[x]}));
+  const out=[];for(let i=0;i<sl.length;i+=7){const w=sl.slice(i,i+7);out.push({label:(w[0].d.getMonth()+1)+"/"+w[0].d.getDate(),days:w});}return out;}
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+function money2(){const g=document.getElementById("g2");g.replaceChildren();const cur=DAYS.slice(-P),prev=DAYS.slice(-2*P,-P).length?DAYS.slice(-2*P,-P):cur;
+  const rev=sum(cur,x=>x.rev),prv=sum(prev,x=>x.rev),cars=sum(cur,x=>x.cars),pc=sum(prev,x=>x.cars);
+  const open=cur.filter(x=>!x.closed),apr=sum(open,x=>x.appr)/open.length,papr=sum(prev.filter(x=>!x.closed),x=>x.appr)/prev.filter(x=>!x.closed).length;
+  const B=bucket(P);
+  Dash.stat(g,{label:"Revenue",value:money(rev),delta:rev/prv-1,trend:B.map(b=>sum(b.days,x=>x.rev)),color:C.y});
+  Dash.stat(g,{label:"Cars serviced",value:num(cars),delta:cars/pc-1,trend:B.map(b=>sum(b.days,x=>x.cars)),color:C.y});
+  Dash.stat(g,{label:"Average ticket",value:money(rev/cars),delta:(rev/cars)/(prv/pc)-1,color:C.y});
+  Dash.stat(g,{label:"Recommended work approved",value:pct(apr),delta:apr-papr,vs:"points vs previous",color:C.y});
+  Dash.card(g,{title:"Revenue",sub:P===90?"Per week":"Per day · closed Sundays",cls:"span8",
+    draw:b=>{const o={labels:B.map(x=>x.label),series:[{name:"Revenue",color:C.y,values:B.map(x=>sum(x.days,d=>d.rev))}],fmt:v=>money(v)};return P===90?Dash.line(b,o):Dash.columns(b,o);},
+    table:()=>({head:["Period","Revenue","Cars"],rows:B.map(x=>[x.label,money(sum(x.days,d=>d.rev)),num(sum(x.days,d=>d.cars))])})});
+  const cats=Object.keys(cur.find(x=>x.cat).cat),cv=cats.map(c=>({label:c,value:sum(open,x=>x.rev*x.cat[c])}));
+  Dash.card(g,{title:"Where the money comes from",sub:"Revenue by job type",cls:"span4",draw:b=>Dash.hbars(b,{items:cv,color:C.y,fmt:v=>money(v)}),table:()=>({head:["Job type","Revenue"],rows:cv.map(x=>[x.label,money(x.value)])})});
+  const parts=rev*.41,labor=rev*.52,fees=rev*.07;
+  Dash.card(g,{title:"Parts vs labor",sub:"Labor is where the margin is",cls:"span6",draw:b=>Dash.segbar(b,{parts:[{label:"Labor",value:labor,color:C.y},{label:"Parts",value:parts,color:C.b},{label:"Shop fees",value:fees,color:"#6b7480"}],fmt:v=>money(v)}),
+    legend:[{label:"Labor",color:C.y},{label:"Parts",color:C.b},{label:"Shop fees",color:"#6b7480"}],table:()=>({head:["Part","Amount"],rows:[["Labor",money(labor)],["Parts",money(parts)],["Shop fees",money(fees)]]})});
+  const tech=[["M. Ortiz",1.18],["D. Kim",1.06],["A. Russo",.94],["J. Patel",.88]];
+  Dash.card(g,{title:"Billed hours per tech",sub:"Billed hours ÷ hours on the clock (over 100% means beating book time)",cls:"span6",draw:b=>Dash.hbars(b,{items:tech.map(t=>({label:t[0],value:t[1],color:t[1]>=1?C.g:C.b})),fmt:v=>pct(v)}),table:()=>({head:["Tech","Efficiency"],rows:tech.map(t=>[t[0],pct(t[1])])})});
+}
+Dash.segmented(document.getElementById("range"),v=>{P=+v;money2();});money2();
+
+// ---------- customers & website ----------
+(function(){const g=document.getElementById("g3");const last=DAYS.slice(-30);
+  Dash.stat(g,{label:"Website visits",value:num(2140),delta:.18,trend:[52,58,61,70,66,74,80,77,85,92],color:C.b});
+  Dash.stat(g,{label:"Drop-offs booked online",value:num(sum(last,x=>x.web||0)),delta:.24,color:C.b});
+  Dash.stat(g,{label:"Taps to call",value:num(186),delta:.07,color:C.b});
+  Dash.stat(g,{label:"Estimates approved by phone",value:"71%",delta:.09,vs:"vs calling the customer",color:C.b});
+  const W=[];for(let i=11;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i*7);W.push({label:(d.getMonth()+1)+"/"+d.getDate(),v:Math.round(14+(11-i)*1.6+R()*6)});}
+  Dash.card(g,{title:"Bookings from the website",sub:"Per week, last 12 weeks",cls:"span7",draw:b=>Dash.line(b,{labels:W.map(x=>x.label),series:[{name:"Bookings",color:C.b,values:W.map(x=>x.v)}]}),table:()=>({head:["Week of","Bookings"],rows:W.map(x=>[x.label,num(x.v)])})});
+  const N=[["Grinding when braking",142],["Squeal on cold mornings",118],["Clunk over bumps",97],["Check engine light",88],["Slow start in the cold",131],["Heat blows cold",64]];
+  Dash.card(g,{title:"What people asked the noise checker",sub:"Last 30 days · each one is a lead",cls:"span5",draw:b=>Dash.hbars(b,{items:N.map(n=>({label:n[0],value:n[1]})),color:C.b}),table:()=>({head:["Symptom","Checks"],rows:N.map(n=>[n[0],num(n[1])])})});
+  const rem=Dash.card(g,{title:"Service reminders due",sub:"Customers due for an oil change or winter check. One tap sends a friendly text.",cls:"span12",draw:b=>{
+    const L=[["Sample customer A","2016 Subaru Outback","Oil change · 5,200 mi since last"],["Sample customer B","2014 Jeep Cherokee","Winter check · last done Oct 2025"],["Sample customer C","2019 Hyundai Elantra","Tire swap · snow tires in storage"],["Sample customer D","2011 Honda Accord","Battery is 5 years old"]];
+    const l=h("div",{class:"list"},b);L.forEach(x=>{const li=h("div",{class:"li"},l);h("b",{},li,x[0]+" · "+x[1]);h("small",{},li,x[2]);const r=h("div",{class:"r"},li);const bt=h("button",{class:"btn-sm",type:"button"},r,"Send reminder");bt.onclick=()=>{bt.textContent="Sent ✓";bt.disabled=true;Dash.toast("Sample only: no text was sent.");};});}});
+})();
+
+// The date range only matters on the Money tab.
+Dash.tabs(document.querySelector(".tabs"));
+const rangeEl=document.getElementById("range"),moneyPanel=document.getElementById("p2");
+const syncRange=()=>{rangeEl.style.visibility=moneyPanel.hidden?"hidden":"";};
+new MutationObserver(syncRange).observe(moneyPanel,{attributes:true,attributeFilter:["hidden"]});syncRange();
+</script>
+</body>
+</html>
