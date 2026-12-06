@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner dashboard (sample data) · Northbound Barber Co. example</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example owner dashboard for a made-up barbershop, built by Nodefront. All numbers are sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318243f'/%3E%3Cpath d='M9 6h4v20H9zM19 6h4v20h-4z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/dash.css">
+<style>
+:root{--accent:#2a5ea8}
+.who .logo{background:#18243f}
+.sched-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px}
+@media(max-width:900px){.sched-wrap{grid-template-columns:1fr}}
+.sched{display:grid;grid-auto-rows:40px;column-gap:6px;position:relative;font-size:12px}
+.sched .tm{color:var(--ink2);font-variant-numeric:tabular-nums;border-top:1px solid var(--grid);padding-top:2px}
+.sched .ch{font-weight:700;font-size:13px;padding-bottom:6px;align-self:end}
+.sched .slot{border-top:1px solid var(--grid)}
+.appt{margin:2px 0;border-radius:6px;padding:3px 8px;text-align:left;border:0;font-size:12px;line-height:1.25;overflow:hidden;display:flex;flex-direction:column;gap:1px;min-height:0}
+.appt b{font-size:12.5px}
+.appt.done{background:#eef0f3;color:#5f6368}
+.appt.now{background:#2a5ea8;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #2a5ea8}
+.appt.booked{background:#e8f1fd;color:#0e3d7e}
+.appt.open{background:repeating-linear-gradient(135deg,#fff 0 6px,#f4f5f7 6px 12px);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--grid);justify-content:center}
+.appt.off{background:transparent;color:#a6abb3;border:1px dashed var(--grid);justify-content:center;font-style:italic}
+.appt[aria-pressed="true"]{outline:3px solid #18243f;outline-offset:1px}
+.nowline{position:absolute;left:0;right:0;height:0;border-top:2px solid #c8102e;pointer-events:none;z-index:2}
+.nowline span{position:absolute;left:0;top:-10px;background:#c8102e;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 14px;font-size:14px}
+.detail dt{color:var(--ink2)}
+.detail dd{margin:0;font-weight:600}
+.detail .acts{display:flex;flex-wrap:wrap;gap:8px}
+.wl li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--grid);font-size:14px}
+.wl{list-style:none;margin:0;padding:0}
+.summary-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="sample" role="note"><b>Sample dashboard.</b> Northbound Barber Co. is a made-up business and every number here is sample data. It shows the kind of owner view <a href="../../../">Nodefront</a> can set up.</div>
+
+<div class="app">
+  <div class="top">
+    <div class="who"><div class="logo" aria-hidden="true">NB</div><div><h1>Northbound Barber Co.</h1><p id="asof">Owner dashboard</p></div></div>
+    <div class="filters">
+      <div class="seg" id="range" role="group" aria-label="Date range"><button type="button" data-v="7" aria-pressed="false">7 days</button><button type="button" data-v="30" aria-pressed="true">30 days</button><button type="button" data-v="90" aria-pressed="false">90 days</button></div>
+      <a class="back" href="../">← Example site</a>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Today's chairs</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Website</button>
+  </div>
+
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="grid" id="g1"></div></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <div class="sched-wrap">
+      <section class="card"><div class="card-h"><div><h2 id="schedTitle">Today</h2><p id="schedSub"></p></div></div><div class="summary-row" id="schedSum"></div><div class="sched" id="sched"></div></section>
+      <div style="display:grid;gap:16px;align-content:start">
+        <section class="card detail" id="detail" aria-live="polite"><div class="card-h"><div><h2>Appointment</h2><p>Pick an appointment on the left.</p></div></div></section>
+        <section class="card"><div class="card-h"><div><h2>Waitlist</h2><p>Walk-ins who asked for a text when a chair opens</p></div></div><ul class="wl" id="wl"></ul></section>
+      </div>
+    </div>
+  </div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="grid" id="g3"></div></div>
+
+  <p class="foot">Sample data for a made-up shop. On a real site, numbers like these would come from the booking tool (Square, Booksy and so on) and Google's free site stats. <a href="../">Back to the example site</a> · <a href="../../../">Nodefront home</a></p>
+</div>
+
+<script src="../../assets/dash.js"></script>
+<script>
+const {money,num,pct,h}=Dash;
+const C={s1:"#257de0",s2:"#f47230",s3:"#00b894",s4:"#f2a600",s5:"#ee7fac",accent:"#2a5ea8"};
+const R=Dash.rng(1847);
+
+// ---- made-up sample data: 180 days of appointments ----
+const HOURS={0:[10,15],2:[10,19],3:[10,19],4:[10,20],5:[9,20],6:[8,17]}; // Mon (1) closed
+const DOW_W={0:.62,2:.7,3:.76,4:.92,5:1.12,6:1.34};
+const SVC=[["Haircut",32,.34,1],["Skin fade",36,.24,1],["Cut + beard",45,.16,2],["Beard trim",20,.1,1],["Hot-towel shave",38,.06,2],["Kids cut",24,.1,1]];
+const WORKS={Marcus:[2,3,4,5,6],Dee:[3,4,5,6,0],Tony:[4,5,6,0]};
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const pick=w=>{let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){if((r-=w[i])<0)return i;}return w.length-1;};
+const today=new Date(); today.setHours(0,0,0,0);
+const days=[];
+for(let k=179;k>=0;k--){
+  const d=new Date(today); d.setDate(d.getDate()-k);
+  const dow=d.getDay(), t=(179-k)/179, hrs=HOURS[dow];
+  const day={date:d,label:MN[d.getMonth()]+" "+d.getDate(),dow,appts:[],visits:0,calls:0,dirs:0,bookClicks:0,priceViews:0,noShows:0};
+  if(hrs){
+    const n=Math.round(22*DOW_W[dow]*(1+.32*t)*(.85+R()*.3));
+    const crew=Object.keys(WORKS).filter(b=>WORKS[b].includes(dow));
+    const span=hrs[1]-hrs[0];
+    for(let i=0;i<n;i++){
+      const s=pick(SVC.map(x=>x[2]));
+      const hr=hrs[0]+pick(Array.from({length:span},(_,j)=>{const hh=hrs[0]+j;return .55+(hh>=16&&hh<19?.75:0)+(hh>=11&&hh<14?.35:0)+(dow===6&&hh<12?.3:0);}));
+      const online=R()<.36+.22*t;
+      day.appts.push({svc:s,price:SVC[s][1],barber:crew[Math.floor(R()*crew.length)],hour:hr,online});
+    }
+    day.noShows=Math.round(day.appts.filter(a=>a.online).length*(.07-.04*t)*(R()*1.6));
+  }
+  day.visits=Math.round((hrs?58:30)*(1+.45*t)*(.8+R()*.4));
+  day.priceViews=Math.round(day.visits*(.52+R()*.08));
+  day.bookClicks=Math.round(day.visits*(.15+R()*.05));
+  day.calls=Math.round(day.visits*(.055+R()*.03));
+  day.dirs=Math.round(day.visits*(.07+R()*.03));
+  days.push(day);
+}
+const sum=(arr,f)=>arr.reduce((a,x)=>a+f(x),0);
+const rev=d=>sum(d.appts,a=>a.price), cnt=d=>d.appts.length, onl=d=>d.appts.filter(a=>a.online).length;
+
+function buckets(slice,p){
+  if(p<=30) return slice.map(d=>({label:p===7?DN[d.dow]+" "+d.date.getDate():d.label,days:[d]}));
+  const out=[]; for(let i=0;i<slice.length;i+=7){const g=slice.slice(i,i+7);out.push({label:"Wk of "+g[0].label,days:g});} return out;
+}
+const trend12=(slice,f)=>{const n=12,out=[];for(let i=0;i<n;i++){const a=Math.floor(i*slice.length/n),b=Math.floor((i+1)*slice.length/n);out.push(sum(slice.slice(a,Math.max(b,a+1)),f));}return out;};
+const ch=(c,p)=>p?(c-p)/p:0;
+
+let P=30;
+function render(){
+  const cur=days.slice(-P), prev=days.slice(-2*P,-P), B=buckets(cur,P);
+  document.getElementById("asof").textContent=`Owner dashboard · ${cur[0].label} – ${cur[cur.length-1].label}`;
+  // ---------- Overview ----------
+  const g1=document.getElementById("g1"); g1.replaceChildren();
+  const rv=sum(cur,rev), rp=sum(prev,rev), ap=sum(cur,cnt), app=sum(prev,cnt);
+  const os=sum(cur,onl)/ap, osp=sum(prev,onl)/app, ns=sum(cur,d=>d.noShows)/Math.max(1,sum(cur,onl)), nsp=sum(prev,d=>d.noShows)/Math.max(1,sum(prev,onl));
+  Dash.stat(g1,{label:"Revenue",value:money(rv),delta:ch(rv,rp),trend:trend12(cur,rev),color:C.accent});
+  Dash.stat(g1,{label:"Appointments",value:num(ap),delta:ch(ap,app),trend:trend12(cur,cnt),color:C.accent});
+  Dash.stat(g1,{label:"Booked online",value:pct(os),delta:ch(os,osp),trend:trend12(cur,onl),color:C.accent});
+  Dash.stat(g1,{label:"No-show rate",value:pct(ns,1),delta:ch(ns,nsp),goodWhenUp:false,trend:trend12(cur,d=>d.noShows),color:C.accent});
+
+  Dash.card(g1,{title:"Revenue",sub:P===90?"Per week":"Per day · closed Mondays",cls:"span8",
+    draw:b=>{const o={labels:B.map(x=>x.label),series:[{name:"Revenue",color:C.accent,values:B.map(x=>sum(x.days,rev))}],fmt:v=>money(v)};return P===90?Dash.line(b,o):Dash.columns(b,o);},
+    table:()=>({head:["Period","Revenue","Appointments"],rows:B.map(x=>[x.label,money(sum(x.days,rev)),num(sum(x.days,cnt))])})});
+
+  const byB={}; cur.forEach(d=>d.appts.forEach(a=>byB[a.barber]=(byB[a.barber]||0)+a.price));
+  const bp=[["Marcus",C.s1],["Dee",C.s2],["Tony",C.s3]].map(([l,c])=>({label:l,value:byB[l]||0,color:c}));
+  Dash.card(g1,{title:"Revenue by barber",sub:"Share of the period's total",cls:"span4",
+    draw:b=>{Dash.segbar(b,{parts:bp,fmt:money});const hb=Dash.h("div",{style:"margin-top:16px"},b);Dash.hbars(hb,{items:bp.map(p=>({label:p.label,value:p.value,color:p.color})),fmt:money});
+      const at=Dash.h("div",{style:"margin-top:18px"},b);Dash.h("div",{class:"muted",style:"font-size:13px;margin-bottom:8px"},at,"Average ticket");
+      Dash.hbars(at,{items:bp.map(p=>{const n=cur.reduce((a,d)=>a+d.appts.filter(x=>x.barber===p.label).length,0);return {label:p.label,value:n?p.value/n:0,color:p.color,note:n+" appointments"};}),fmt:v=>money(v,2)});},
+    table:()=>({head:["Barber","Revenue","Share"],rows:bp.map(p=>[p.label,money(p.value),pct(p.value/rv)])})});
+
+  Dash.card(g1,{title:"Appointments: online vs walk-in",sub:P===90?"Per week":"Per day",cls:"span7",
+    legend:[{label:"Booked online",color:C.s1},{label:"Walk-in or phone",color:C.s2}],
+    draw:b=>Dash.columns(b,{labels:B.map(x=>x.label),series:[{name:"Booked online",color:C.s1,values:B.map(x=>sum(x.days,onl))},{name:"Walk-in or phone",color:C.s2,values:B.map(x=>sum(x.days,d=>cnt(d)-onl(d)))}]}),
+    table:()=>({head:["Period","Online","Walk-in or phone","Total"],rows:B.map(x=>[x.label,num(sum(x.days,onl)),num(sum(x.days,d=>cnt(d)-onl(d))),num(sum(x.days,cnt))])})});
+
+  const sv=SVC.map((s,i)=>({label:s[0],value:sum(cur,d=>d.appts.filter(a=>a.svc===i).length),note:"at "+money(s[1])}));
+  Dash.card(g1,{title:"Most-booked services",sub:"Appointments in this period",cls:"span5",
+    draw:b=>Dash.hbars(b,{items:sv,color:C.accent}),
+    table:()=>({head:["Service","Appointments","Revenue"],rows:[...sv].sort((a,b)=>b.value-a.value).map(s=>[s.label,num(s.value),money(s.value*SVC.find(x=>x[0]===s.label)[1])])})});
+
+  const order=[2,3,4,5,6,0], hrsCols=[];for(let hh=8;hh<20;hh++)hrsCols.push(hh);
+  const hv=order.map(dw=>hrsCols.map(hh=>sum(cur,d=>d.dow===dw?d.appts.filter(a=>a.hour===hh).length:0)));
+  const hl=hh=>(hh%12||12)+(hh<12?"a":"p");
+  Dash.card(g1,{title:"Busiest hours",sub:"Appointments by day and starting hour · closed Mondays",cls:"span12",
+    draw:b=>Dash.heat(b,{rows:order.map(d=>DN[d]),cols:hrsCols.map(hl),values:hv,unit:"Appointments"}),
+    table:()=>({head:["Day",...hrsCols.map(hl)],rows:order.map((d,i)=>[DN[d],...hv[i].map(num)])})});
+
+  // ---------- Website ----------
+  const g3=document.getElementById("g3"); g3.replaceChildren();
+  const v=sum(cur,d=>d.visits), vp=sum(prev,d=>d.visits), cl=sum(cur,d=>d.calls), clp=sum(prev,d=>d.calls), dr=sum(cur,d=>d.dirs), drp=sum(prev,d=>d.dirs), bk=sum(cur,onl), bkp=sum(prev,onl);
+  Dash.stat(g3,{label:"Site visits",value:num(v),delta:ch(v,vp),trend:trend12(cur,d=>d.visits),color:C.accent});
+  Dash.stat(g3,{label:"Calls from the site",value:num(cl),delta:ch(cl,clp),trend:trend12(cur,d=>d.calls),color:C.accent});
+  Dash.stat(g3,{label:"Direction requests",value:num(dr),delta:ch(dr,drp),trend:trend12(cur,d=>d.dirs),color:C.accent});
+  Dash.stat(g3,{label:"Visits that booked",value:pct(bk/v,1),delta:ch(bk/v,bkp/vp),trend:trend12(cur,onl),color:C.accent});
+  Dash.card(g3,{title:"Site visits",sub:P===90?"Per week":"Per day",cls:"span8",
+    draw:b=>Dash.line(b,{labels:B.map(x=>x.label),series:[{name:"Visits",color:C.accent,values:B.map(x=>sum(x.days,d=>d.visits))}]}),
+    table:()=>({head:["Period","Visits","Calls","Directions"],rows:B.map(x=>[x.label,num(sum(x.days,d=>d.visits)),num(sum(x.days,d=>d.calls)),num(sum(x.days,d=>d.dirs))])})});
+  const fun=[{label:"Visited the site",value:v},{label:"Looked at prices",value:sum(cur,d=>d.priceViews)},{label:"Tapped Book",value:sum(cur,d=>d.bookClicks)},{label:"Booked online",value:bk}];
+  Dash.card(g3,{title:"From visit to booking",sub:"How many visitors reach each step",cls:"span4",
+    draw:b=>Dash.hbars(b,{items:fun.map((f,i)=>({...f,note:i?pct(f.value/v,1)+" of visitors":"Everyone"})),color:C.accent,sort:false}),
+    table:()=>({head:["Step","People","Of visitors"],rows:fun.map(f=>[f.label,num(f.value),pct(f.value/v,1)])})});
+  const src=[["Google search",.44,C.s1],["Google Maps",.24,C.s2],["Instagram",.14,C.s3],["Typed it in",.12,C.s4],["Other",.06,C.s5]].map(([l,s,c])=>({label:l,value:Math.round(v*s),color:c}));
+  Dash.card(g3,{title:"Where visitors came from",cls:"span6",legend:src.map(s=>({label:s.label,color:s.color})),
+    draw:b=>Dash.segbar(b,{parts:src,darkText:[C.s4]}),
+    table:()=>({head:["Source","Visits","Share"],rows:src.map(s=>[s.label,num(s.value),pct(s.value/v)])})});
+  const q=[["barber near me",.31],["lincoln square barber",.22],["skin fade chicago",.14],["hot towel shave chicago",.09],["kids haircut north center",.07],["northbound barber",.17]].map(([l,s])=>({label:l,value:Math.round(v*s*.9)}));
+  Dash.card(g3,{title:"Google searches that found the site",sub:"Clicks from Google search results",cls:"span6",
+    draw:b=>Dash.hbars(b,{items:q,color:C.s1}),
+    table:()=>({head:["Search","Clicks"],rows:[...q].sort((a,b)=>b.value-a.value).map(x=>[x.label,num(x.value)])})});
+}
+
+// ---------- Today's chairs ----------
+function schedule(){
+  const now=new Date(); let day=new Date(now); day.setHours(0,0,0,0); let note="";
+  const mins=now.getHours()*60+now.getMinutes();
+  if(!HOURS[day.getDay()]||mins>=HOURS[day.getDay()][1]*60){ do{day.setDate(day.getDate()+1);}while(!HOURS[day.getDay()]); note="The shop is closed right now, so this shows the next open day."; }
+  const isToday=day.toDateString()===now.toDateString();
+  const [o,c]=HOURS[day.getDay()], slots=(c-o)*2, crew=Object.keys(WORKS).filter(b=>WORKS[b].includes(day.getDay()));
+  const r=Dash.rng(day.getFullYear()*1000+day.getMonth()*40+day.getDate());
+  const FIRST=["Andre","Ben","Carlos","Danny","Eli","Frank","Gabe","Hector","Isaac","Jamal","Kevin","Luis","Mike","Nate","Omar","Pat","Ray","Sam","Theo","Vince","Will","Xavier","Yusuf","Zach"];
+  const cols={};
+  crew.forEach(b=>{
+    const list=[]; let s=0;
+    while(s<slots){
+      const svc=Math.floor(r()*SVC.length), len=Math.min(SVC[svc][3],slots-s);
+      const startMin=o*60+s*30;
+      const busy=r()<(isToday&&startMin<mins?.85:.68);
+      if(busy){list.push({b,s,len,svc,name:FIRST[Math.floor(r()*FIRST.length)]+" "+String.fromCharCode(65+Math.floor(r()*26))+".",online:r()<.55,reminder:r()<.8,first:r()<.18});s+=len;}
+      else{list.push({b,s,len:1,open:true});s+=1;}
+    }
+    cols[b]=list;
+  });
+  const fmtT=m=>{const hh=Math.floor(m/60),mm=m%60;return (hh%12||12)+":"+String(mm).padStart(2,"0")+(hh<12?" am":" pm");};
+  const status=a=>{if(a.open)return "open";const st=o*60+a.s*30,en=st+a.len*30;if(!isToday)return "booked";return en<=mins?"done":st<=mins?"now":"booked";};
+  document.getElementById("schedTitle").textContent=(isToday?"Today, ":"")+DN[day.getDay()]+" "+MN[day.getMonth()]+" "+day.getDate();
+  document.getElementById("schedSub").textContent=(note?note+" ":"")+`Open ${fmtT(o*60)} – ${fmtT(c*60)} · ${crew.join(", ")} working`;
+  const all=crew.flatMap(b=>cols[b]), appts=all.filter(a=>!a.open);
+  const sumEl=document.getElementById("schedSum"); sumEl.replaceChildren();
+  const chip=(cls,t)=>h("span",{class:"chip "+cls},sumEl,t);
+  chip("info",appts.length+" appointments"); chip("ok",money(sum(appts,a=>SVC[a.svc][1]))+" booked");
+  chip("wait",all.filter(a=>a.open&&status(a)==="open"&&(!isToday||o*60+a.s*30>mins)).length+" open slots left");
+  chip("",appts.filter(a=>a.online).length+" booked online");
+  const g=document.getElementById("sched"); g.replaceChildren();
+  g.style.gridTemplateColumns=`52px repeat(${crew.length},minmax(0,1fr))`;
+  h("div",{style:"grid-row:1;grid-column:1"},g);
+  crew.forEach((b,i)=>h("div",{class:"ch",style:`grid-row:1;grid-column:${i+2}`},g,b));
+  for(let s=0;s<slots;s++){h("div",{class:"tm",style:`grid-row:${s+2};grid-column:1`},g,s%2?"":fmtT(o*60+s*30).replace(":00",""));crew.forEach((b,i)=>h("div",{class:"slot",style:`grid-row:${s+2};grid-column:${i+2}`},g));}
+  let selected=null;
+  crew.forEach((b,i)=>cols[b].forEach(a=>{
+    const st=status(a), past=isToday&&o*60+a.s*30+30<=mins;
+    const el=h("button",{type:"button",class:"appt "+(a.open?(past?"off":"open"):st),style:`grid-row:${a.s+2}/span ${a.len};grid-column:${i+2}`,"aria-pressed":"false"},g);
+    if(a.open){el.textContent=past?"No booking":"Open · "+fmtT(o*60+a.s*30);el.setAttribute("aria-label",(past?"No booking":"Open slot")+" with "+b+" at "+fmtT(o*60+a.s*30));}
+    else{h("b",{},el,a.name);h("span",{},el,SVC[a.svc][0]+(a.len>1?" · "+fmtT(o*60+a.s*30):""));el.setAttribute("aria-label",`${fmtT(o*60+a.s*30)} ${a.name}, ${SVC[a.svc][0]} with ${b}, ${st==="done"?"done":st==="now"?"in the chair now":"booked"}`);}
+    el.addEventListener("click",()=>{if(selected)selected.setAttribute("aria-pressed","false");el.setAttribute("aria-pressed","true");selected=el;showDetail(a,st,past);});
+  }));
+  if(isToday&&mins>=o*60&&mins<c*60){
+    requestAnimationFrame(()=>{const first=g.querySelector(".tm");if(!first)return;const top=first.offsetTop+(mins-o*60)/30*40;const nl=h("div",{class:"nowline",style:`top:${top}px`},g);h("span",{},nl,"Now "+fmtT(mins));});
+  }
+  function showDetail(a,st,past){
+    const d=document.getElementById("detail"); d.replaceChildren();
+    const hd=h("div",{class:"card-h"},d),t=h("div",{},hd);
+    const time=fmtT(o*60+a.s*30)+" – "+fmtT(o*60+(a.s+a.len)*30);
+    if(a.open){
+      h("h2",{},t,past?"No booking":"Open slot");h("p",{},t,time+" with "+a.b);
+      if(!past){const acts=h("div",{class:"acts"},d);const bt=h("button",{class:"btn-sm",type:"button"},acts,"Text the waitlist");bt.addEventListener("click",()=>Dash.toast("Demo only: on a real setup this texts the first person on the waitlist."));}
+      return;
+    }
+    h("h2",{},t,a.name);h("p",{},t,time);
+    const dl=h("dl",{},d);
+    const row=(k,v)=>{h("dt",{},dl,k);h("dd",{},dl,v);};
+    row("Service",SVC[a.svc][0]+" · "+money(SVC[a.svc][1]));row("Barber",a.b);row("Booked",a.online?"Online through the site":"Phone or walk-in");
+    row("Reminder text",a.reminder?"Sent the day before":"Not sent yet");row("Client",a.first?"First visit":"Returning");
+    row("Status",st==="done"?"Done":st==="now"?"In the chair":"Booked");
+    const acts=h("div",{class:"acts"},d);
+    [["Send reminder","Demo only: on a real setup this sends a reminder text."],["Mark no-show","Demo only: this would free the slot and note the no-show."]].forEach(([l,m],i)=>{const bt=h("button",{class:"btn-sm"+(i?" ghost":""),type:"button"},acts,l);bt.addEventListener("click",()=>Dash.toast(m));});
+  }
+  const wl=document.getElementById("wl"); wl.replaceChildren();
+  const r2=Dash.rng(day.getDate()*31+7);
+  for(let i=0;i<4;i++){const li=h("li",{},wl);h("span",{},li,FIRST[Math.floor(r2()*FIRST.length)]+" "+String.fromCharCode(65+Math.floor(r2()*26))+". · "+SVC[Math.floor(r2()*4)][0]);h("span",{class:"chip wait"},li,(10+i*12+Math.floor(r2()*8))+" min wait");}
+}
+
+Dash.segmented(document.getElementById("range"),v=>{P=+v;render();});
+Dash.tabs(document.querySelector(".tabs"));
+render(); schedule();
+</script>
+</body>
+</html>

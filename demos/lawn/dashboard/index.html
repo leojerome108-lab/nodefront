@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner dashboard (sample data) · Ravenswood Lawn &amp; Snow example</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example owner dashboard for a made-up lawn and snow company, built by Nodefront. All numbers are sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b2f'/%3E%3Cpath d='M6 24c4-10 6-14 10-16 4 2 6 6 10 16z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/dash.css">
+<style>
+:root{--accent:#2f6b2f}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--plane);border-radius:10px;padding:10px;min-height:200px}
+.col h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}
+.col h3 span{background:#fff;border-radius:999px;padding:1px 9px;font-size:12px;box-shadow:0 0 0 1px var(--ring)}
+.qc{background:#fff;border-radius:8px;padding:10px 12px;box-shadow:0 0 0 1px var(--ring);margin-bottom:8px;font-size:13px;transition:transform .15s}
+.qc.new-in{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+.qc .n{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.qc .m{color:var(--ink2);margin:2px 0 8px}
+.qc .f{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.map-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.map-wrap{grid-template-columns:1fr}}
+.map svg{width:100%;height:auto;display:block;border-radius:10px;background:#f7f8f5}
+.stops{list-style:none;margin:0;padding:0;font-size:14px}
+.stops li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}
+.stops .no{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.prog{height:8px;border-radius:999px;background:#e3ece0;overflow:hidden;margin:6px 0 2px}
+.prog i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.crew-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.crew-h:first-child{margin-top:0}
+.storm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.storm div{background:var(--plane);border-radius:8px;padding:8px 10px}
+.storm b{display:block;font-size:20px}
+.storm span{font-size:12px;color:var(--ink2)}
+.seasonal-note{font-size:13px;color:var(--ink2);margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="sample" role="note"><b>Sample dashboard.</b> Ravenswood Lawn &amp; Snow is a made-up business and every number, name and address here is sample data. It shows the kind of owner view <a href="../../../">Nodefront</a> can set up.</div>
+
+<div class="app">
+  <div class="top">
+    <div class="who"><div class="logo" aria-hidden="true">RL</div><div><h1>Ravenswood Lawn &amp; Snow</h1><p id="asof">Owner dashboard</p></div></div>
+    <div class="filters">
+      <div class="seg" id="range" role="group" aria-label="Date range"><button type="button" data-v="30" aria-pressed="false">30 days</button><button type="button" data-v="90" aria-pressed="true">90 days</button><button type="button" data-v="365" aria-pressed="false">12 months</button></div>
+      <a class="back" href="../">← Example site</a>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Quote requests</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Today's routes</button>
+  </div>
+
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="grid" id="g1"></div></div>
+
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <section class="card">
+      <div class="card-h"><div><h2>Quote pipeline</h2><p>Requests from the website's quote form, phone and texts. Move a card along as the job progresses.</p></div><button class="btn-sm" id="sim" type="button">Simulate a new request</button></div>
+      <div class="kan" id="kan"></div>
+    </section>
+  </div>
+
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <div class="map-wrap">
+      <section class="card map"><div class="card-h"><div><h2 id="mapTitle">Today's routes</h2><p id="mapSub"></p></div><div class="seg" id="season" role="group" aria-label="Season"><button type="button" data-v="summer" aria-pressed="false">Summer</button><button type="button" data-v="winter" aria-pressed="false">Winter</button></div></div><div id="map"></div><div class="legend" id="mapLegend"></div></section>
+      <section class="card" id="crews"></section>
+    </div>
+  </div>
+
+  <p class="foot">Sample data for a made-up company. On a real site, quote requests from the website land here automatically, and job numbers would come from the owner's scheduling or invoicing tool. <a href="../">Back to the example site</a> · <a href="../../../">Nodefront home</a></p>
+</div>
+
+<script src="../../assets/dash.js"></script>
+<script>
+const {money,num,pct,h,s}=Dash;
+const C={lawn:"#008a17",snow:"#257de0",s1:"#257de0",s2:"#f47230",s3:"#00b894",s4:"#f2a600",s5:"#ee7fac",accent:"#2f6b2f"};
+const R=Dash.rng(60640);
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const HOODS=["Ravenswood","Lincoln Square","North Center","Andersonville","Uptown","Roscoe Village","Albany Park","Edgewater"];
+const HOOD_W=[.24,.2,.14,.11,.09,.08,.07,.07];
+const SRC=[["Google search",.38],["Website quote form",.27],["Neighbor referral",.17],["Yard sign",.1],["Nextdoor",.08]];
+const LAWN=[["Weekly mowing",45],["Spring/fall cleanup",210],["Gutter cleaning",140],["Mulch and planting",320]];
+const SNOW=[["Seasonal snow plan",420],["One-time clearing",75],["Salting",25],["Storefront service",180]];
+const FIRST=["Ana","Brian","Carla","Dev","Erin","Faisal","Grace","Hugo","Irene","Jon","Kate","Leon","Maya","Nick","Olga","Paul","Rosa","Sean","Tara","Victor","Wen","Yara"];
+const pick=w=>{let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){if((r-=w[i])<0)return i;}return w.length-1;};
+const today=new Date(); today.setHours(0,0,0,0);
+const isWinterMonth=m=>m===11||m<=2;
+
+// ---- made-up sample data: two years of days ----
+const days=[];
+for(let k=729;k>=0;k--){
+  const d=new Date(today); d.setDate(d.getDate()-k);
+  const m=d.getMonth(), dow=d.getDay(), t=(729-k)/729, g=1+.3*t, winter=isWinterMonth(m);
+  const day={date:d,m,lawnRev:0,snowRev:0,jobs:0,reqs:[],storm:0};
+  if(!winter&&dow!==0){
+    const peak=m>=4&&m<=8?1:.6;
+    const mows=Math.round(16*peak*g*(.85+R()*.3)); day.jobs+=mows; day.lawnRev+=mows*45;
+    if(m===3||m===4||m===9||m===10){const c=Math.round(R()*3*g);day.jobs+=c;day.lawnRev+=c*(150+R()*120);}
+    if(R()<.25){day.jobs++;day.lawnRev+=140;}
+  }
+  if(winter||m===10&&d.getDate()>20||m===3&&d.getDate()<10){
+    if(R()<.16){day.storm=Math.round(1+R()*6);const props=Math.round((28+R()*14)*g);day.jobs+=props;day.snowRev+=props*(day.storm>3?85:62);}
+    if(winter&&R()<.35){const s2=Math.round(R()*6);day.jobs+=s2;day.snowRev+=s2*25;}
+  }
+  if(winter&&d.getDate()===1) day.snowRev+=Math.round(34*g)*420/4; // seasonal plans billed monthly
+  const seasonBoost=(m===3||m===10)?1.8:(m===2||m===9)?1.3:winter?.8:1;
+  const nreq=Math.round((2.2*seasonBoost+(day.storm?3:0))*g*(.6+R()*.8));
+  for(let i=0;i<nreq;i++){
+    const list=winter?SNOW:LAWN, sv=Math.floor(R()*4);
+    const resp=Math.round((winter?55:85)*(1-.4*t)*(.4+R()*1.4));
+    day.reqs.push({hood:HOODS[pick(HOOD_W)],svc:list[sv][0],val:list[sv][1],src:pick(SRC.map(x=>x[1])),resp,won:R()<.52+.12*t,winter});
+  }
+  day.lawnRev=Math.round(day.lawnRev); day.snowRev=Math.round(day.snowRev);
+  days.push(day);
+}
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const ch=(c,p)=>p?(c-p)/p:0;
+const reqs=sl=>sl.flatMap(d=>d.reqs);
+function buckets(sl,P){
+  if(P===30) return sl.map(d=>({label:MN[d.m]+" "+d.date.getDate(),days:[d]}));
+  if(P===90){const o=[];for(let i=0;i<sl.length;i+=7){const g=sl.slice(i,i+7);o.push({label:MN[g[0].m]+" "+g[0].date.getDate(),days:g});}return o;}
+  const o=[];sl.forEach(d=>{const k=d.date.getFullYear()+"-"+d.m;let b=o[o.length-1];if(!b||b.k!==k){b={k,label:MN[d.m],days:[]};o.push(b);}b.days.push(d);});return o;
+}
+const trend12=(sl,f)=>{const o=[];for(let i=0;i<12;i++){const a=Math.floor(i*sl.length/12),b=Math.floor((i+1)*sl.length/12);o.push(sum(sl.slice(a,Math.max(b,a+1)),f));}return o;};
+
+let P=90;
+function render(){
+  const cur=days.slice(-P), prev=days.slice(-2*P,-P), B=buckets(cur,P), rq=reqs(cur), rqp=reqs(prev);
+  document.getElementById("asof").textContent=`Owner dashboard · ${MN[cur[0].m]} ${cur[0].date.getDate()} – ${MN[cur[cur.length-1].m]} ${cur[cur.length-1].date.getDate()}`;
+  const g1=document.getElementById("g1"); g1.replaceChildren();
+  const rev=d=>d.lawnRev+d.snowRev, rv=sum(cur,rev), rp=sum(prev,rev);
+  const win=rq.filter(r=>r.won).length/Math.max(1,rq.length), winp=rqp.filter(r=>r.won).length/Math.max(1,rqp.length);
+  const med=a=>{const v=a.map(r=>r.resp).sort((x,y)=>x-y);return v.length?v[Math.floor(v.length/2)]:0;};
+  const rt=med(rq), rtp=med(rqp);
+  Dash.stat(g1,{label:"Revenue",value:money(rv),delta:ch(rv,rp),trend:trend12(cur,rev),color:C.accent});
+  Dash.stat(g1,{label:"Quote requests",value:num(rq.length),delta:ch(rq.length,rqp.length),trend:trend12(cur,d=>d.reqs.length),color:C.accent});
+  Dash.stat(g1,{label:"Quotes won",value:pct(win),delta:ch(win,winp),trend:trend12(cur,d=>d.reqs.filter(r=>r.won).length),color:C.accent});
+  Dash.stat(g1,{label:"Typical reply time",value:rt+" min",delta:ch(rt,rtp),goodWhenUp:false,trend:trend12(cur,d=>d.reqs.length?sum(d.reqs,r=>r.resp)/d.reqs.length:0),color:C.accent});
+
+  const unit=P===30?"Per day":P===90?"Per week":"Per month";
+  Dash.card(g1,{title:"Revenue: lawn vs snow",sub:unit,cls:"span8",legend:[{label:"Lawn and yard",color:C.lawn},{label:"Snow and ice",color:C.snow}],
+    draw:b=>Dash.columns(b,{labels:B.map(x=>x.label),series:[{name:"Lawn and yard",color:C.lawn,values:B.map(x=>sum(x.days,d=>d.lawnRev))},{name:"Snow and ice",color:C.snow,values:B.map(x=>sum(x.days,d=>d.snowRev))}],fmt:v=>money(v),height:240}),
+    table:()=>({head:["Period","Lawn","Snow","Total"],rows:B.map(x=>[x.label,money(sum(x.days,d=>d.lawnRev)),money(sum(x.days,d=>d.snowRev)),money(sum(x.days,rev))])})});
+
+  const src=SRC.map(([l],i)=>({label:l,value:rq.filter(r=>r.src===i).length,color:[C.s1,C.s2,C.s3,C.s4,C.s5][i]}));
+  Dash.card(g1,{title:"Where requests came from",sub:"Share of quote requests",cls:"span4",
+    draw:b=>{Dash.segbar(b,{parts:src,darkText:[C.s4]});const w=Dash.h("div",{style:"margin-top:16px"},b);Dash.hbars(w,{items:src,sort:false});},
+    table:()=>({head:["Source","Requests","Share"],rows:src.map(x=>[x.label,num(x.value),pct(x.value/Math.max(1,rq.length))])})});
+
+  const hoods=HOODS.map(n=>({label:n,value:rq.filter(r=>r.hood===n).length}));
+  Dash.card(g1,{title:"Requests by neighborhood",cls:"span6",draw:b=>Dash.hbars(b,{items:hoods,color:C.accent}),
+    table:()=>({head:["Neighborhood","Requests","Won"],rows:[...hoods].sort((a,b)=>b.value-a.value).map(x=>[x.label,num(x.value),num(rq.filter(r=>r.hood===x.label&&r.won).length)])})});
+
+  const svcs=[...LAWN,...SNOW].map(([n])=>{const a=rq.filter(r=>r.svc===n);return {label:n,value:a.length?a.filter(r=>r.won).length/a.length:0,n:a.length};}).filter(x=>x.n>=8);
+  Dash.card(g1,{title:"Win rate by service",sub:"Share of quotes that became jobs",cls:"span6",
+    draw:b=>Dash.hbars(b,{items:svcs.map(x=>({...x,note:x.n+" quotes"})),color:C.accent,fmt:v=>pct(v)}),
+    table:()=>({head:["Service","Quotes","Won"],rows:svcs.map(x=>[x.label,num(x.n),pct(x.value)])})});
+
+  const storms=cur.filter(d=>d.storm);
+  if(storms.length){
+    Dash.card(g1,{title:"Snowfalls cleared",sub:"Inches of snow on each day the crews went out",cls:"span12",
+      draw:b=>Dash.columns(b,{labels:storms.map(d=>MN[d.m]+" "+d.date.getDate()),series:[{name:"Snow (inches)",color:C.snow,values:storms.map(d=>d.storm)}],height:180,fmt:v=>v+" in"}),
+      table:()=>({head:["Date","Snow","Revenue"],rows:storms.map(d=>[MN[d.m]+" "+d.date.getDate(),d.storm+" in",money(d.snowRev)])})});
+  }
+}
+
+// ---------- Quote pipeline ----------
+const STAGES=["New","Quoted","Scheduled","Done"];
+const r3=Dash.rng(today.getDate()*97+today.getMonth());
+const winterNow=isWinterMonth(today.getMonth());
+const mkCard=stage=>{const list=winterNow?SNOW:LAWN, sv=list[Math.floor(r3()*4)];return {id:Math.random().toString(36).slice(2),stage,name:FIRST[Math.floor(r3()*FIRST.length)]+" "+String.fromCharCode(65+Math.floor(r3()*26))+".",hood:HOODS[Math.floor(r3()*HOODS.length)],svc:sv[0],price:Math.round(sv[1]*(.85+r3()*.4)/5)*5,age:stage===0?Math.floor(5+r3()*170):Math.floor(1+r3()*6),src:SRC[Math.floor(r3()*SRC.length)][0]};};
+let Q=[...Array(4)].map(()=>mkCard(0)).concat([...Array(5)].map(()=>mkCard(1)),[...Array(4)].map(()=>mkCard(2)),[...Array(3)].map(()=>mkCard(3)));
+function kanban(flash){
+  const k=document.getElementById("kan"); k.replaceChildren();
+  STAGES.forEach((st,i)=>{
+    const col=h("div",{class:"col",role:"region","aria-label":st},k), cards=Q.filter(q=>q.stage===i);
+    const hd=h("h3",{},col,st+" "); h("span",{},hd,String(cards.length));
+    if(i===3) h("div",{class:"muted",style:"font-size:12px;margin:-6px 4px 8px"},col,"This week · "+money(sum(cards,c=>c.price)));
+    cards.forEach(q=>{
+      const c=h("article",{class:"qc"+(q.id===flash?" new-in":"")},col);
+      const n=h("div",{class:"n"},c); h("span",{},n,q.name); h("span",{},n,money(q.price));
+      h("div",{class:"m"},c,q.svc+" · "+q.hood);
+      const f=h("div",{class:"f"},c);
+      const chip=[["alert",q.age<60?q.age+" min ago":Math.round(q.age/60)+" hr ago"],["wait","Quote sent "+q.age+"d ago"],["info","Booked"],["ok","Paid"]][i];
+      h("span",{class:"chip "+chip[0]},f,chip[1]);
+      if(i<3){const b=h("button",{type:"button",class:"btn-sm"+(i?" ghost":""),"aria-label":["Send quote","Mark booked","Mark done"][i]+" for "+q.name},f,["Send quote","Booked","Done"][i]+" →");
+        b.addEventListener("click",()=>{q.stage++;q.age=0;kanban(q.id);Dash.toast(["Quote sent (demo only).","Moved to Scheduled.","Job marked done."][i]);});}
+    });
+  });
+}
+document.getElementById("sim").addEventListener("click",()=>{const q=mkCard(0);q.age=0;q.src="Website quote form";Q.unshift(q);kanban(q.id);Dash.toast("New request from the website form: "+q.svc+" in "+q.hood+".");});
+
+// ---------- Routes map (stylized street grid, not to scale) ----------
+let SEASON=winterNow?"winter":"summer";
+const STREETS_H=[["Foster",40],["Lawrence",130],["Montrose",220],["Irving Park",310]];
+const STREETS_V=[["Western",120],["Damen",260],["Ravenswood",360],["Clark",470]];
+function routes(){
+  const r=Dash.rng(today.getDate()+(SEASON==="winter"?500:0));
+  // A fixed sample moment, so the demo always shows crews mid-route.
+  const mins=SEASON==="winter"?6*60+5:11*60+10;
+  const crews=[{name:"Crew A",who:"Jose and Matt",color:C.s1,x0:40,x1:270},{name:"Crew B",who:"Lena and Chris",color:C.s2,x0:300,x1:530}];
+  const svcList=SEASON==="winter"?["Walks + steps","Storefront","Salting","Walks + steps"]:["Weekly mowing","Weekly mowing","Gutter cleaning","Weekly mowing"];
+  const start=SEASON==="winter"?5*60:8*60, per=SEASON==="winter"?18:40;
+  const hoodAt=(x,y)=>x<110?"Albany Park":y<130?(x<260?"Lincoln Square":x<420?"Ravenswood":"Andersonville"):y<220?(x<260?"Lincoln Square":x<420?"Ravenswood":"Uptown"):(x<360?"North Center":x<470?"Roscoe Village":"Uptown");
+  crews.forEach(c=>{
+    const n=SEASON==="winter"?9:7, pts=[];
+    for(let i=0;i<n;i++) pts.push({x:c.x0+r()*(c.x1-c.x0),y:40+r()*290});
+    const ord=pts.sort((a,b)=>a.y-b.y);
+    c.stops=ord.map((p,i)=>{const t=start+i*per+Math.round(r()*8), done=t+per<=mins, here=!done&&t<=mins;
+      return {x:p.x,y:p.y,t,status:done?"done":here?"here":"next",svc:svcList[Math.floor(r()*4)],hood:hoodAt(p.x,p.y),price:SEASON==="winter"?55+Math.round(r()*6)*5:45};});
+  });
+  const W=560,H=360, m=document.getElementById("map"); m.replaceChildren();
+  const svg=s("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Stylized map of today's stops for two crews. The list beside it has every stop."},m);
+  s("rect",{x:0,y:0,width:W,height:H,fill:SEASON==="winter"?"#f1f5fa":"#f2f6ee"},svg);
+  for(let x=20;x<W;x+=35) s("line",{x1:x,x2:x,y1:0,y2:H,stroke:"#e3e7e0"},svg);
+  for(let y=20;y<H;y+=30) s("line",{x1:0,x2:W,y1:y,y2:y,stroke:"#e3e7e0"},svg);
+  STREETS_H.forEach(([n,y])=>{s("line",{x1:0,x2:W,y1:y,y2:y,stroke:"#fff","stroke-width":6},svg);s("text",{x:6,y:y-6,"font-size":10,fill:"#8a918c","font-weight":600},svg,n.toUpperCase());});
+  STREETS_V.forEach(([n,x])=>{s("line",{x1:x,x2:x,y1:0,y2:H,stroke:"#fff","stroke-width":6},svg);s("text",{x:x+6,y:H-8,"font-size":10,fill:"#8a918c","font-weight":600},svg,n.toUpperCase());});
+  s("line",{x1:40,y1:H,x2:W,y2:30,stroke:"#fff","stroke-width":7},svg); s("text",{x:300,y:205,"font-size":10,fill:"#8a918c","font-weight":600,transform:"rotate(-29 300 205)"},svg,"LINCOLN");
+  crews.forEach(c=>{
+    s("polyline",{points:c.stops.map(p=>p.x+","+p.y).join(" "),fill:"none",stroke:c.color,"stroke-width":2,"stroke-dasharray":"0","stroke-linejoin":"round",opacity:.9},svg);
+    c.stops.forEach((p,i)=>{
+      const g=s("g",{tabindex:0,role:"img","aria-label":`${c.name} stop ${i+1}, ${p.svc} in ${p.hood}, ${p.status==="done"?"done":p.status==="here"?"crew is here":"coming up"}`},svg);
+      if(p.status==="here") s("circle",{cx:p.x,cy:p.y,r:15,fill:c.color,opacity:.2},g);
+      s("circle",{cx:p.x,cy:p.y,r:10,fill:p.status==="next"?"#fff":c.color,stroke:c.color,"stroke-width":2},g);
+      s("text",{x:p.x,y:p.y+4,"text-anchor":"middle","font-size":10,"font-weight":700,fill:p.status==="next"?"#191919":"#fff"},g,String(i+1));
+      Dash.bindTip(g,()=>({title:c.name+" · stop "+(i+1),rows:[{label:p.svc,value:p.hood},{label:"Status",value:p.status==="done"?"Done":p.status==="here"?"Here now":"Up next"}]}));
+    });
+  });
+  const lg=document.getElementById("mapLegend"); lg.replaceChildren();
+  crews.forEach(c=>{const sp=h("span",{},lg),i=h("i",{class:"ln"},sp);i.style.background=c.color;sp.append(c.name);});
+  h("span",{},lg,"● Filled dot = done · ○ open dot = up next");
+  document.getElementById("mapTitle").textContent=SEASON==="winter"?"Snow route":"Mowing route";
+  document.getElementById("mapSub").textContent="Stylized map, not to scale · sample "+(SEASON==="winter"?"snow morning, shown at 6:05 am":"summer day, shown at 11:10 am");
+  const all=crews.flatMap(c=>c.stops), ms=h("div",{class:"storm",style:"margin-top:14px"},m);
+  [[String(all.length),"stops today"],[String(all.filter(p=>p.status==="done").length),"done so far"],[money(sum(all,p=>p.price)),"booked today"]].forEach(([b,sp])=>{const d=h("div",{},ms);h("b",{},d,b);h("span",{},d,sp);});
+  // crew panel
+  const cp=document.getElementById("crews"); cp.replaceChildren();
+  if(SEASON==="winter"){
+    const hd=h("div",{class:"card-h"},cp),t=h("div",{},hd);h("h2",{},t,"Snow event");h("p",{},t,"Sample storm: plans trigger at 2 inches");
+    h("span",{class:"chip alert"},hd,"Crews out");
+    const st=h("div",{class:"storm"},cp);
+    [["3.5 in","snow overnight"],["37","plan properties"],["9:40 am","all cleared by"]].forEach(([b,sp])=>{const d=h("div",{},st);h("b",{},d,b);h("span",{},d,sp);});
+  }
+  crews.forEach(c=>{
+    const done=c.stops.filter(p=>p.status==="done").length;
+    const hd=h("div",{class:"crew-h"},cp),l=h("div",{},hd);h("h2",{style:"font-size:15px"},l,c.name);h("div",{class:"muted",style:"font-size:13px"},l,c.who);
+    h("span",{class:"chip "+(done===c.stops.length?"ok":done?"info":"wait")},hd,done===c.stops.length?"Route done":done+" of "+c.stops.length+" done");
+    const pr=h("div",{class:"prog",role:"progressbar","aria-valuemin":0,"aria-valuemax":c.stops.length,"aria-valuenow":done,"aria-label":c.name+" progress"},cp),bar=h("i",{},pr);bar.style.width=(done/c.stops.length*100)+"%";bar.style.background=c.color;
+    const ul=h("ul",{class:"stops"},cp);
+    c.stops.forEach((p,i)=>{const li=h("li",{},ul),no=h("span",{class:"no"},li,String(i+1));no.style.background=p.status==="next"?"#9aa0a6":c.color;
+      const tx=h("div",{},li);h("div",{},tx,p.svc+" · "+p.hood);h("div",{class:"muted",style:"font-size:12px"},tx,(Math.floor(p.t/60)%12||12)+":"+String(p.t%60).padStart(2,"0")+(p.t<720?" am":" pm"));
+      h("span",{class:"chip "+(p.status==="done"?"ok":p.status==="here"?"info":"")},li,p.status==="done"?"Done":p.status==="here"?"Here now":"Next");});
+  });
+  h("p",{class:"seasonal-note"},cp,"On a real setup, customers can get a text when their crew is on the way.");
+}
+const seasonSeg=document.getElementById("season");
+seasonSeg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===SEASON));
+Dash.segmented(seasonSeg,v=>{SEASON=v;routes();});
+Dash.segmented(document.getElementById("range"),v=>{P=+v;render();});
+Dash.tabs(document.querySelector(".tabs"));
+render(); kanban(); routes();
+</script>
+</body>
+</html>
