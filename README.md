@@ -7,7 +7,9 @@ Live at https://nodefront.com.co (GitHub Pages from `main`; the `CNAME` file hol
 - `index.html`: the business site. The mockup form emails `CONTACT_EMAIL` (set near the bottom).
 - `demos/barber/`, `demos/lawn/`: example sites for made-up businesses, labeled as examples.
 - `demos/diner/`: restaurant example; its dashboard has a specials editor that saves to the browser and shows on the demo site.
-- `demos/barber/dashboard/`, `demos/lawn/dashboard/`, `demos/diner/dashboard/`: sample owner dashboards for those demos (all made-up data).
+- `demos/auto/`: auto shop example (Torque & Tread) with a noise checker, repair tracker and booking; dark dashboard with a live bay board.
+- `demos/taqueria/`: taquería example (Cielo Rojo) with a taco builder and order-ahead cart; its dashboard's sold-out switches (localStorage `tcr-86`) and site orders (`tcr-orders`) connect the two pages in the same browser.
+- `demos/*/dashboard/`: sample owner dashboards for those demos (all made-up data).
 - `mockup/`: instant mockup builder for walk-in sales. Type a business's public info, get a themed homepage link to show or text them. Nothing is stored; it all lives in the link. Not linked from the site.
 - `demos/assets/dash.js`, `dash.css`: the small chart kit the dashboards share (no libraries).
 - `gallery/`: design gallery of sample layouts, colors, features and dashboards. Cards come from `gallery/options.json`; each new option is a page in `gallery/options/<id>/`. A nightly Claude task adds one option per run by pull request (rules in `gallery/LOOP.md`, history in `gallery/loop-log.md`). "Ask for this" links to `/?ask=<name>#contact`, which fills in the request.
