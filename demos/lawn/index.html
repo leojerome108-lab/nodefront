@@ -12,50 +12,144 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <style>
-/* Example site. Idea: one business, two seasons. A summer/winter switch swaps the services and the palette. */
-:root{--bg:#f4f8ef;--ink:#16261a;--main:#2f6b2f;--main-dk:#24542a;--pop:#f28c28;--pop-ink:#16261a;--soft:#e1ecd6;--mute:#56665a}
-body.winter{--bg:#f1f6fb;--ink:#12233a;--main:#1f4f86;--main-dk:#173d69;--pop:#c8321e;--pop-ink:#fff;--soft:#dbe8f5;--mute:#55647a}
+/* Example site. Idea: one business, two seasons. A summer/winter switch repaints the whole site: the illustrated yard,
+   the services, plans, prices and tools. Every name, price and number is made up. */
+:root{--bg:#f4f8ef;--ink:#16261a;--main:#2f6b2f;--main-dk:#1f4d22;--pop:#f28c28;--pop-ink:#16261a;--soft:#e1ecd6;--mute:#56665a;--card:#fff;
+  --sky1:#bfe6ff;--sky2:#fff3d6;--grass:#5cae4a;--grass2:#4c9a3d;--roof:#b5523b;--wall:#f2e2c4;--tree:#2f7d3a}
+body.winter{--bg:#eef4fa;--ink:#12233a;--main:#1f4f86;--main-dk:#143761;--pop:#c8321e;--pop-ink:#fff;--soft:#dbe8f5;--mute:#55647a;
+  --sky1:#8fa9c9;--sky2:#dfe8f3;--grass:#f4f8fc;--grass2:#dfe9f4;--roof:#7b8ea6;--wall:#e8dcc8;--tree:#5a6f62}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;color:var(--ink);background:var(--bg);transition:background .4s,color .4s}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;color:var(--ink);background:var(--bg);transition:background .5s,color .5s}
 h1,h2,h3{font-variation-settings:"opsz" 96;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
 a{color:var(--main)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 .demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 12px}.demo a{color:#fff;font-weight:700}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,36px)}
-.logo{font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}
-.call{font-weight:700;color:var(--main);text-decoration:none}
-.hero .wrap{padding-top:clamp(30px,6vw,64px);padding-bottom:clamp(36px,6vw,64px)}
-.switch{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:22px}
-.switch button{font:inherit;font-weight:700;font-size:15px;border:0;background:transparent;color:var(--mute);padding:8px 18px;border-radius:999px;cursor:pointer;min-height:40px}
-.switch button[aria-pressed="true"]{background:var(--main);color:#fff}
-h1{font-size:clamp(48px,8.5vw,104px);max-width:13ch}
-.sub{font-size:20px;color:var(--mute);margin:18px 0 26px;max-width:48ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--pop);color:var(--pop-ink);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-section{padding:clamp(48px,7vw,80px) 0}
-section h2{font-size:clamp(36px,5vw,54px);margin-bottom:22px}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border-top:2px solid var(--ink)}
-.svc div{padding:18px 18px 20px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-.svc h3{font-size:24px;margin-bottom:6px}.svc p{margin:0;color:var(--mute)}
-.svc .from{display:block;margin-top:8px;font-weight:700;color:var(--main)}
-.area{background:var(--main);color:#fff}
-.area p{max-width:60ch;color:rgba(255,255,255,.85)}
-.hoods{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
-.hoods li{background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-weight:600}
-.quote{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,56px)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form .full{grid-column:1/-1}
-label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{border-color:var(--main);outline:none}
-#qMsg{font-weight:700;min-height:1.5em;color:var(--main)}
-footer{padding:24px 0;font-size:14px;color:var(--mute)}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}.sticky a{flex:1}
+.demo .home{display:inline-block;margin-right:12px;padding:3px 10px;border:1.5px solid #fff;border-radius:5px;text-decoration:none;white-space:nowrap}.demo .home:hover{background:#fff;color:#111}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
-.btn:hover{filter:brightness(.92)}
-.est{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--ink);padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,4vw,40px);align-items:center}
+header{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);transition:background .5s}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--main);display:grid;place-items:center;transition:background .5s}
+nav.main{display:flex;gap:2px}
+nav.main a{color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;padding:8px 10px;border-radius:8px}
+nav.main a:hover{background:var(--soft);color:var(--ink)}
+.call{font-weight:800;color:var(--main);text-decoration:none;white-space:nowrap}
+.switch{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;position:relative}
+.switch button{font:inherit;font-weight:800;font-size:15px;border:0;background:transparent;color:var(--mute);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px;position:relative;z-index:1;transition:color .3s}
+.switch button[aria-pressed="true"]{color:#fff}
+.switch .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--main);transition:transform .35s cubic-bezier(.3,1.3,.5,1),background .5s}
+body.winter .switch .knob{transform:translateX(100%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:12px;background:var(--pop);color:var(--pop-ink);text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer;transition:background .5s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.main{background:var(--main);color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .hgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(36px,5vw,60px)}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:6px 14px 6px 8px;font-size:15px;font-weight:700;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent);margin:18px 0}
+.status b{background:var(--pop);color:var(--pop-ink);border-radius:999px;padding:2px 10px;font-size:13px;transition:background .5s}
+h1{font-size:clamp(46px,7.2vw,92px);max-width:12ch}
+.sub{font-size:20px;color:var(--mute);margin:18px 0 26px;max-width:44ch}
+.scene{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -20px color-mix(in srgb,var(--ink) 40%,transparent);aspect-ratio:5/4;background:linear-gradient(var(--sky1),var(--sky2));position:relative;transition:background .5s}
+.scene svg{display:block;width:100%;height:100%}
+.scene .t{transition:fill .6s}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+body.winter .snow{opacity:1}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,560px)}}
+.sun{transition:transform .8s,opacity .6s}
+body.winter .sun{transform:translateY(80px);opacity:0}
+.mower{animation:mow 9s linear infinite}
+body.winter .mower{display:none}
+.plow{display:none}
+body.winter .plow{display:block;animation:mow 9s linear infinite}
+@keyframes mow{0%{transform:translateX(-80px)}100%{transform:translateX(560px)}}
+.stripes{transition:opacity .6s}body.winter .stripes{opacity:0}
+.drifts{opacity:0;transition:opacity .6s}body.winter .drifts{opacity:1}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-10px;padding-bottom:10px}
+.facts div{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+.facts b{display:block;font-size:30px;font-variation-settings:"opsz" 96;color:var(--main);line-height:1.05;transition:color .5s}
+.facts span{color:var(--mute);font-size:14px}
+section{padding:clamp(56px,8vw,96px) 0}
+section h2{font-size:clamp(36px,5vw,56px);margin-bottom:14px}
+.kick{display:inline-block;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--pop);margin-bottom:10px;transition:color .5s}
+.lead{color:var(--mute);font-size:19px;max-width:56ch;margin:0 0 28px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.svc div{background:var(--card);border-radius:20px;padding:22px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+.svc div:hover{transform:translateY(-4px);box-shadow:0 18px 30px -16px color-mix(in srgb,var(--ink) 40%,transparent)}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.svc h3{font-size:24px;margin-bottom:6px}.svc p{margin:0;color:var(--mute);font-size:16px}
+.svc .from{display:inline-block;margin-top:12px;font-weight:800;color:var(--main);background:var(--soft);padding:4px 10px;border-radius:999px;font-size:15px}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.plan{background:var(--card);border-radius:24px;padding:26px;display:flex;flex-direction:column;position:relative;border:2px solid transparent}
+.plan.pop{border-color:var(--main);transform:translateY(-8px)}
+.plan .rib{position:absolute;top:-13px;left:24px;background:var(--pop);color:var(--pop-ink);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px}
+.plan h3{font-size:26px}
+.plan .amt{font-size:52px;font-weight:800;font-variation-settings:"opsz" 96;line-height:1;margin:14px 0 2px;color:var(--main)}
+.plan .per{color:var(--mute);font-size:15px}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px;flex:1}
+.plan li{display:flex;gap:10px;font-size:16px}
+.plan li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--main);display:grid;place-items:center;font-size:13px;font-weight:800}
+.plan li.no{color:var(--mute);text-decoration:line-through}.plan li.no::before{content:"–"}
+.bill{display:inline-flex;align-items:center;gap:10px;font-weight:700;margin-bottom:20px;cursor:pointer}
+.bill input{width:44px;height:24px;appearance:none;background:var(--soft);border-radius:999px;position:relative;cursor:pointer;margin:0}
+.bill input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--main);transition:left .2s}
+.bill input:checked{background:var(--main)}.bill input:checked::after{left:23px;background:#fff}
+.bill small{background:var(--pop);color:var(--pop-ink);border-radius:999px;padding:2px 8px;font-size:12px}
+/* year */
+.year{background:var(--card);border-radius:24px;padding:22px;overflow-x:auto}
+.yr{display:grid;grid-template-columns:150px repeat(12,minmax(44px,1fr));gap:4px;align-items:center;min-width:720px;position:relative}
+.yr .m{font-size:13px;font-weight:800;color:var(--mute);text-align:center}
+.yr .m.now{color:var(--pop)}
+.yr .lab{font-weight:700;font-size:15px}
+.yr .band{height:26px;border-radius:8px}
+.yr .gap{height:26px}
+.yr .cur{position:absolute;top:0;bottom:0;width:3px;background:var(--pop);border-radius:2px;pointer-events:none}
+/* before/after */
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8;user-select:none;touch-action:pan-y;background:#ddd}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ba .lbl{position:absolute;top:14px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+/* tool: route day / storm sim */
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border-radius:24px;padding:24px}
+.box h3{font-size:26px;margin-bottom:8px}
+.box .note{color:var(--mute);margin:0 0 16px;font-size:16px}
+.hoodpick{display:flex;flex-wrap:wrap;gap:8px}
+.hoodpick button{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--soft);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:42px;cursor:pointer}
+.hoodpick button[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff}
+.answer{margin-top:16px;background:var(--soft);border-radius:16px;padding:16px 18px;min-height:96px;transition:background .5s}
+.answer b{font-size:28px;display:block;font-variation-settings:"opsz" 96;color:var(--main)}
+.inches{width:100%;accent-color:var(--main);height:30px}
+.tline{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.tline li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:8px 0;border-left:3px solid var(--soft);margin-left:6px;padding-left:14px;position:relative}
+.tline li::before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--main)}
+.tline li.off{opacity:.4}
+.tline time{font-weight:800}
+/* phone */
+.phone{width:min(300px,100%);margin:0 auto;background:#111;border-radius:40px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.phone .scr{background:#f2f2f7;border-radius:30px;padding:18px 12px;min-height:420px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.phone .who{text-align:center;font-size:12px;color:#888;margin-bottom:6px}
+.msg{background:#e5e5ea;color:#111;padding:9px 13px;border-radius:18px 18px 18px 4px;max-width:85%;opacity:0;transform:translateY(8px);transition:.4s}
+.msg.me{align-self:flex-end;background:#2f7cf6;color:#fff;border-radius:18px 18px 4px 18px}
+.msg.on{opacity:1;transform:none}
+.msg .img{height:96px;border-radius:12px;margin:6px 0 2px;background:linear-gradient(160deg,var(--grass),var(--grass2));border:3px solid #fff}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+.steps li{background:var(--card);border-radius:18px;padding:16px 18px 16px 64px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-weight:800;transition:background .5s}
+.steps b{display:block;font-size:19px}
+.steps span{color:var(--mute);font-size:16px}
+/* existing estimator + quote */
+.est{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,4vw,40px);align-items:center}
 .est fieldset{border:0;margin:0 0 16px;padding:0}
 .est legend{font-weight:800;margin-bottom:8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
@@ -63,43 +157,100 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 .pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .pills label:has(input:checked){background:var(--main);color:#fff}
 .pills label:has(input:focus-visible){outline:3px solid var(--pop);outline-offset:2px}
-.price-out{background:var(--soft);border-radius:14px;padding:22px;text-align:center}
+.price-out{background:var(--soft);border-radius:18px;padding:22px;text-align:center}
 .price-out .big{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1;font-variation-settings:"opsz" 96;color:var(--main)}
 .price-out p{margin:8px 0 14px;color:var(--mute);font-size:15px}
+.area{background:var(--main);color:#fff;transition:background .5s}
+.area p{max-width:60ch;color:rgba(255,255,255,.85)}
+.area h2{color:#fff}
+.hoods{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.hoods li{background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-weight:600}
+.quote{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,56px)}
+form#qForm{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border-radius:24px;padding:24px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid color-mix(in srgb,var(--ink) 15%,transparent);background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--main);outline:none}
+#qMsg{font-weight:700;min-height:1.5em;color:var(--main)}
 .faqs{max-width:760px}
-details{border-bottom:2px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:14px 0}
-summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details{border-bottom:2px solid color-mix(in srgb,var(--ink) 12%,transparent);padding:14px 0}
+summary{cursor:pointer;font-weight:800;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--pop);font-size:24px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:8px 0 0;color:var(--mute)}
-.owner{border-top:2px solid var(--soft)}
-.owner .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.owner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border-radius:20px;padding:20px 24px;border:2px dashed var(--main)}
 .owner p{margin:0;color:var(--mute);max-width:60ch}
-@media(max-width:760px){.est{grid-template-columns:1fr}}
-@media(max-width:760px){.call{display:none}.quote,form{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}}
-@media(prefers-reduced-motion:reduce){body{transition:none}}
-.demo .home{display:inline-block;margin-right:12px;padding:3px 10px;border:1.5px solid #fff;border-radius:5px;text-decoration:none;white-space:nowrap}.demo .home:hover{background:#fff;color:#111}
+footer{padding:24px 0;font-size:14px;color:var(--mute)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:16}.sticky a{flex:1}
+@media(max-width:960px){nav.main{display:none}}
+@media(max-width:860px){.hero .hgrid,.tool,.how,.quote,.est{grid-template-columns:1fr}.plans{grid-template-columns:1fr}.plan.pop{transform:none}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.call{display:none}form#qForm{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}header .switch button{padding:8px 11px;font-size:14px}.ba{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a>Example site made by <a href="../../">Nodefront</a>. Ravenswood Lawn &amp; Snow is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
-<header><div class="wrap"><a class="logo" href="#main">Ravenswood Lawn &amp; Snow</a><a class="call" href="tel:+17735550187">(773) 555-0187</a></div></header>
+<header><div class="wrap">
+  <a class="logo" href="#main"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 17c3-7 5-11 8-13 3 2 5 6 8 13z" fill="#fff"/></svg></i>Ravenswood</a>
+  <nav class="main" aria-label="Sections"><a href="#services">Services</a><a href="#plans">Plans</a><a href="#estimate">Prices</a><a href="#area">Area</a><a href="#quote">Quote</a></nav>
+  <div class="switch" role="group" aria-label="Season"><span class="knob" aria-hidden="true"></span><button type="button" data-s="summer" aria-pressed="true">☀️ Summer</button><button type="button" data-s="winter" aria-pressed="false">❄️ Winter</button></div>
+</div></header>
 <main id="main">
-<div class="hero"><div class="wrap">
-  <div class="switch" role="group" aria-label="Season"><button type="button" data-s="summer" aria-pressed="true">Summer</button><button type="button" data-s="winter" aria-pressed="false">Winter</button></div>
-  <h1 id="headline">Your yard, handled all season.</h1>
-  <p class="sub" id="subline">Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.</p>
-  <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn alt" href="#services">See services</a></div>
-</div></div>
+<div class="hero"><div class="wrap hgrid">
+  <div>
+    <span class="status" id="status"><b id="statusTag">Today</b><span id="statusTxt">Crews mowing in Lincoln Square</span></span>
+    <h1 id="headline">Your yard, handled all season.</h1>
+    <p class="sub" id="subline">Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.</p>
+    <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn alt" href="#estimate">Price it in 10 seconds</a></div>
+  </div>
+  <div class="scene" role="img" aria-label="Illustration of a Chicago two-flat with a yard that changes between summer and winter">
+    <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle class="sun" cx="410" cy="80" r="38" fill="#ffd25e"/>
+      <g fill="#fff" opacity=".8"><ellipse cx="110" cy="70" rx="44" ry="14"/><ellipse cx="140" cy="60" rx="30" ry="14"/><ellipse cx="300" cy="50" rx="36" ry="11"/></g>
+      <rect x="0" y="270" width="500" height="130" class="t" style="fill:var(--grass)"/>
+      <g class="stripes" fill="#000" opacity=".06"><rect x="0" y="290" width="500" height="14"/><rect x="0" y="318" width="500" height="14"/><rect x="0" y="346" width="500" height="14"/><rect x="0" y="374" width="500" height="14"/></g>
+      <rect x="150" y="128" width="170" height="150" class="t" style="fill:var(--wall)"/>
+      <path d="M138 132l97-52 97 52z" class="t" style="fill:var(--roof)"/>
+      <path d="M138 132l97-52 97 52" fill="none" stroke="#fff" stroke-width="6" opacity="0" class="drifts"/>
+      <g fill="#7fb6d8" stroke="#fff" stroke-width="4"><rect x="172" y="150" width="34" height="40" rx="3"/><rect x="264" y="150" width="34" height="40" rx="3"/><rect x="172" y="208" width="34" height="40" rx="3"/></g>
+      <rect x="258" y="206" width="42" height="72" rx="3" fill="#5b3a29"/><circle cx="292" cy="244" r="3" fill="#ffd25e"/>
+      <path d="M258 278h42l14 30h-70z" fill="#c9c1b5"/>
+      <path d="M244 308h70l10 92h-90z" fill="#bdb3a6"/>
+      <g class="t" style="fill:var(--tree)"><rect x="70" y="210" width="14" height="70" fill="#6b4a33"/><circle cx="77" cy="196" r="42"/><circle cx="52" cy="216" r="26"/><circle cx="104" cy="214" r="28"/></g>
+      <g class="drifts" fill="#fff"><ellipse cx="77" cy="160" rx="34" ry="10"/><path d="M0 280q60-26 140-6t110 4l0 30H0z"/><path d="M330 290q60-30 170-10v30H330z"/><rect x="150" y="124" width="170" height="10" rx="5"/></g>
+      <g class="mower"><rect x="10" y="330" width="44" height="22" rx="5" fill="#f28c28"/><circle cx="18" cy="356" r="7" fill="#222"/><circle cx="46" cy="356" r="7" fill="#222"/><path d="M10 334l-20-28" stroke="#333" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="plow"><rect x="10" y="322" width="58" height="30" rx="6" fill="#c8321e"/><rect x="40" y="306" width="24" height="18" rx="3" fill="#9fc1e0"/><path d="M70 326l16 6v22l-16 6z" fill="#ffd25e"/><circle cx="22" cy="358" r="8" fill="#222"/><circle cx="54" cy="358" r="8" fill="#222"/></g>
+    </svg>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="wrap"><div class="facts" id="facts"></div></div>
+</div>
 
 <section id="services"><div class="wrap">
+  <span class="kick" id="svcKick">What we do</span>
   <h2 id="svcTitle">Summer services</h2>
   <div class="svc" id="svc"></div>
 </div></section>
 
+<section id="plans" style="padding-top:0"><div class="wrap">
+  <span class="kick">Plans</span>
+  <h2 id="plansTitle">Pick a plan, forget about the yard</h2>
+  <label class="bill"><input type="checkbox" id="billToggle"> <span id="billLbl">Pay for the season up front</span> <small>Save 10%</small></label>
+  <div class="plans" id="planList"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <span class="kick">Your year with us</span>
+  <h2>One crew, twelve months</h2>
+  <p class="lead">What we do when. The orange line is today.</p>
+  <div class="year"><div class="yr" id="yr"></div></div>
+</div></section>
+
 <section id="estimate" style="padding-top:0"><div class="wrap">
+  <span class="kick">Instant estimate</span>
   <h2>Ballpark price in 10 seconds</h2>
   <div class="est">
     <div id="estForm">
@@ -111,14 +262,55 @@ details p{margin:8px 0 0;color:var(--mute)}
   </div>
 </div></section>
 
-<section class="area"><div class="wrap">
+<section style="padding-top:0"><div class="wrap">
+  <span class="kick" id="baKick">Before and after</span>
+  <h2 id="baTitle">Drag to see the difference</h2>
+  <div class="ba" id="ba">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="baBefore"></svg>
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="after" id="baAfter"></svg>
+    <span class="lbl" style="left:14px">Before</span><span class="lbl" style="right:14px">After</span>
+    <div class="handle" aria-hidden="true"></div>
+    <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after comparison: slide to reveal more of the after picture">
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap tool">
+  <div class="box">
+    <h3>When's my mow day?</h3>
+    <p class="note">Each neighborhood has a set route day, so your yard always looks good by the weekend.</p>
+    <div class="hoodpick" id="hoodPick"></div>
+    <div class="answer" id="hoodAns" aria-live="polite">Pick your neighborhood.</div>
+  </div>
+  <div class="box">
+    <h3>Snow-day simulator</h3>
+    <p class="note"><label for="inches" style="display:inline;font-size:inherit;font-weight:inherit">How much snow overnight?</label> <b id="inchOut">4 inches</b></p>
+    <input type="range" class="inches" id="inches" min="0" max="12" value="4">
+    <ol class="tline" id="tline" aria-live="polite"></ol>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap how">
+  <div>
+    <span class="kick">How a visit works</span>
+    <h2>You don't even need to be home</h2>
+    <ol class="steps">
+      <li><b>We text when we're on the way</b><span>With the crew lead's name and an arrival window.</span></li>
+      <li><b>We do the work</b><span id="howStep2">Mow, edge, trim and blow, the same way every week.</span></li>
+      <li><b>You get a photo when we're done</b><span>Proof it's done, without walking outside.</span></li>
+      <li><b>Pay by text</b><span>Card or bank transfer, once a visit or once a month.</span></li>
+    </ol>
+  </div>
+  <div class="phone" aria-label="Example text messages from the crew" role="img"><div class="scr" id="sms"><div class="who">Ravenswood Lawn &amp; Snow</div></div></div>
+</div></section>
+
+<section class="area" id="area"><div class="wrap">
   <h2>Where we work</h2>
   <p>We stay close to home so we're always on time. Not on the list? Ask anyway.</p>
   <ul class="hoods"><li>Ravenswood</li><li>Lincoln Square</li><li>North Center</li><li>Andersonville</li><li>Uptown</li><li>Roscoe Village</li><li>Albany Park</li><li>Edgewater</li></ul>
 </div></section>
 
 <section id="quote"><div class="wrap quote">
-  <div><h2>Free quote</h2><p>Tell us about your place and we'll text or email a price, usually the same day. No visit needed for most jobs.</p><p>Prefer to talk? Call <a href="tel:+17735550187">(773) 555-0187</a>.</p></div>
+  <div><span class="kick">Free quote</span><h2>Get your price</h2><p class="lead">Tell us about your place and we'll text or email a price, usually the same day. No visit needed for most jobs.</p><p>Prefer to talk? Call <a href="tel:+17735550187">(773) 555-0187</a>.</p></div>
   <form id="qForm" novalidate>
     <div><label for="qName">Name</label><input id="qName" autocomplete="name"></div>
     <div><label for="qPhone">Phone</label><input id="qPhone" type="tel" autocomplete="tel"></div>
@@ -133,39 +325,111 @@ details p{margin:8px 0 0;color:var(--mute)}
   <h2>Questions</h2>
   <details><summary>Do I need to be home?</summary><p>No. Most jobs only need access to the yard or walks. We text when we arrive and when we're done, with a photo.</p></details>
   <details><summary>When do snow crews come out?</summary><p>Seasonal plans trigger at 2 inches. Crews start around 5 am so walks are clear before work and school.</p></details>
+  <details><summary>What if it snows again after you've cleared it?</summary><p>On a seasonal plan we come back after every 2 inches, at no extra charge.</p></details>
   <details><summary>How do I pay?</summary><p>We text or email an invoice after each visit, or once a month for weekly mowing. Card or bank transfer.</p></details>
   <details><summary>Are you insured?</summary><p>On a real site, this is where the business would list its insurance and any city licenses.</p></details>
 </div></div></section>
 
-<section class="owner"><div class="wrap">
-  <p><b style="color:var(--ink)">For business owners:</b> sites like this can come with a simple dashboard: quote requests, win rate, crew routes and seasonal revenue in one place.</p>
-  <a class="btn alt" href="dashboard/" style="margin:0">See the sample dashboard</a>
+<section style="padding-top:0"><div class="wrap">
+  <div class="owner"><p><b style="color:var(--ink)">For business owners:</b> sites like this can come with a simple dashboard: quote requests, win rate, crew routes and seasonal revenue in one place.</p><a class="btn alt" href="dashboard/">See the sample dashboard</a></div>
 </div></section>
 </main>
-<footer><div class="wrap">Ravenswood Lawn &amp; Snow is an example business. Phone number and prices are made up.</div></footer>
-<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+17735550187">Call</a><a class="btn" href="#quote" style="background:var(--main);color:#fff">Quote</a></nav>
+<footer><div class="wrap">Ravenswood Lawn &amp; Snow is an example business made by <a href="../../">Nodefront</a>. Phone number, prices, routes and messages are made up.</div></footer>
+<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+17735550187">Call</a><a class="btn main" href="#quote">Quote</a></nav>
 <script>
-const S={
-  summer:{h:"Your yard, handled all season.",s:"Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.",t:"Summer services",
-    list:[["Weekly mowing","Mow, edge and blow, same day every week.","From $45 a visit"],["Spring and fall cleanup","Leaves, branches and beds cleared out.","From $160"],["Gutter cleaning","Cleared and flushed, debris hauled away.","From $120"],["Mulch and planting","Fresh mulch, shrubs and seasonal flowers.","Priced by bed size"]]},
-  winter:{h:"Shoveled before you're out the door.",s:"Snow removal and salting for homes, two-flats and storefronts. We go out at 2 inches, day or night.",t:"Winter services",
-    list:[["Seasonal snow plan","Every snowfall over 2\", walks and steps cleared.","From $350 a season"],["One-time clearing","Call after a big storm and we'll come out.","From $60"],["Salting","Walks and steps salted to keep them safe.","From $20 a visit"],["Storefront service","Cleared before you open, every time.","Priced by frontage"]]}
-};
 const $=id=>document.getElementById(id);
+const S={
+  summer:{h:"Your yard, handled all season.",s:"Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.",t:"Summer services",tag:"Today",st:"Crews mowing in Lincoln Square and North Center",
+    facts:[["Weekly","same mow day, every week"],["Photo","texted after every visit"],["8","North Side neighborhoods"],["1 day","to get your quote"]],
+    list:[["🌱","Weekly mowing","Mow, edge and blow, same day every week.","From $45 a visit"],["🍂","Spring and fall cleanup","Leaves, branches and beds cleared out.","From $160"],["🪣","Gutter cleaning","Cleared and flushed, debris hauled away.","From $120"],["🌷","Mulch and planting","Fresh mulch, shrubs and seasonal flowers.","Priced by bed size"]],
+    plans:[["Basic","Mowing every 2 weeks",120,["Mow, edge, blow","Text + photo after each visit","Spring cleanup","Fall leaf cleanup","Gutters twice a year"],[1,1,0,0,0]],
+           ["Weekly","Our most popular",175,["Mow, edge, blow","Text + photo after each visit","Spring cleanup","Fall leaf cleanup","Gutters twice a year"],[1,1,1,1,0]],
+           ["Total Yard","Hands-off, all season",260,["Mow, edge, blow","Text + photo after each visit","Spring cleanup","Fall leaf cleanup","Gutters twice a year"],[1,1,1,1,1]]],per:"/ month, Apr–Oct",step2:"Mow, edge, trim and blow, the same way every week.",
+    msgs:[["Hi! Alex from Ravenswood Lawn here, on our way. See you around 10:15.",0],["Thanks!",1],["All done ✓ Front and back mowed, edges trimmed.",0,1],["Looks great 🙌",1]]},
+  winter:{h:"Shoveled before you're out the door.",s:"Snow removal and salting for homes, two-flats and storefronts. We go out at 2 inches, day or night.",t:"Winter services",tag:"Storm watch",st:"3–5 in. possible Tuesday night (sample forecast)",
+    facts:[["5 AM","crews roll out"],["2 in.","is all it takes"],["8","North Side neighborhoods"],["Photo","proof after every clear"]],
+    list:[["❄️","Seasonal snow plan","Every snowfall over 2\", walks and steps cleared.","From $350 a season"],["🚨","One-time clearing","Call after a big storm and we'll come out.","From $60"],["🧂","Salting","Walks and steps salted to keep them safe.","From $20 a visit"],["🏪","Storefront service","Cleared before you open, every time.","Priced by frontage"]],
+    plans:[["Big storms","4 in. and up only",245,["Front walk + steps","Text + photo after each clear","Salting","Back walk + gangway","Return trips same day"],[1,1,0,0,0]],
+           ["Every snow","Our most popular",350,["Front walk + steps","Text + photo after each clear","Salting","Back walk + gangway","Return trips same day"],[1,1,1,0,1]],
+           ["Whole lot","Front to back, all winter",520,["Front walk + steps","Text + photo after each clear","Salting","Back walk + gangway","Return trips same day"],[1,1,1,1,1]]],per:"/ season, Dec–Mar",step2:"Walks, steps and the gangway shoveled, then salted.",
+    msgs:[["Morning! Snow crew heading your way. Should be there by 6:20.",0],["Perfect, thank you!",1],["Walks and steps cleared + salted ✓",0,1],["You're the best ❄️",1]]}
+};
+let cur="summer",seasonal=false;
 function set(k){
-  const d=S[k]; document.body.classList.toggle("winter",k==="winter");
+  cur=k;const d=S[k];document.body.classList.toggle("winter",k==="winter");
   document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===k));
-  $("headline").textContent=d.h; $("subline").textContent=d.s; $("svcTitle").textContent=d.t;
-  $("svc").innerHTML=d.list.map(([a,b,c])=>`<div><h3>${a}</h3><p>${b}</p><span class="from">${c}</span></div>`).join("");
-  $("qSvc").innerHTML=d.list.map(([a])=>`<option>${a}</option>`).join("")+"<option>Something else</option>";
+  $("headline").textContent=d.h;$("subline").textContent=d.s;$("svcTitle").textContent=d.t;$("statusTag").textContent=d.tag;$("statusTxt").textContent=d.st;$("howStep2").textContent=d.step2;
+  $("facts").innerHTML=d.facts.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+  $("svc").innerHTML=d.list.map(([i,a,b,c])=>`<div><span class="ic" aria-hidden="true">${i}</span><h3>${a}</h3><p>${b}</p><span class="from">${c}</span></div>`).join("");
+  $("qSvc").innerHTML=d.list.map(x=>`<option>${x[1]}</option>`).join("")+d.plans.map(p=>`<option>${p[0]} plan</option>`).join("")+"<option>Something else</option>";
+  $("billLbl").textContent=k==="winter"?"Pay the whole season in October":"Pay for the season up front";
+  plans();buildEst(k);ba();sms();
 }
-document.querySelector(".switch").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) set(b.dataset.s);});
-set([11,0,1,2].includes(new Date().getMonth())?"winter":"summer");
+document.querySelector(".switch").addEventListener("click",e=>{const b=e.target.closest("button");if(b)set(b.dataset.s);});
+
+// snow
+const sn=$("snow");for(let i=0;i<60;i++){const f=document.createElement("i");f.style.left=(Math.random()*100)+"%";f.style.animationDuration=(4+Math.random()*5)+"s";f.style.animationDelay=(-Math.random()*8)+"s";const s=2+Math.random()*5;f.style.width=f.style.height=s+"px";f.style.opacity=.5+Math.random()*.5;sn.append(f);}
+
+// plans
+function plans(){const d=S[cur];
+  $("planList").innerHTML=d.plans.map((p,i)=>{let amt=p[2];if(seasonal){amt=cur==="winter"?Math.round(amt*.9):Math.round(amt*7*.9);}
+    const per=seasonal?(cur==="winter"?"/ season, paid in October":"/ season, paid in April"):d.per;
+    return `<div class="plan${i===1?" pop":""}">${i===1?'<span class="rib">Most popular</span>':""}<h3>${p[0]}</h3><span class="per">${p[1]}</span><div class="amt">$${amt.toLocaleString()}</div><span class="per">${per}</span><ul>${p[3].map((f,j)=>`<li class="${p[4][j]?"":"no"}">${p[4][j]?"":"<span class=\"sr\" style=\"position:absolute;left:-9999px\">Not included: </span>"}${f}</li>`).join("")}</ul><a class="btn ${i===1?"":"alt"}" href="#quote" data-plan="${p[0]}">Choose ${p[0]}</a></div>`;}).join("");}
+$("billToggle").onchange=e=>{seasonal=e.target.checked;plans();};
+$("planList").addEventListener("click",e=>{const a=e.target.closest("a[data-plan]");if(a){$("qSvc").value=a.dataset.plan+" plan";}});
+
+// year
+(function(){const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],m=new Date().getMonth();
+  const R=[["Snow + salting",[0,1,2,11],"#5b8fd0"],["Weekly mowing",[3,4,5,6,7,8,9],"#5cae4a"],["Spring cleanup",[3],"#f28c28"],["Fall leaf cleanup",[9,10],"#d9822b"],["Gutters",[4,10],"#8a6bbf"],["Mulch + planting",[4,5],"#b5523b"]];
+  let h=`<div></div>`+M.map((x,i)=>`<div class="m${i===m?" now":""}">${x}</div>`).join("");
+  R.forEach(([l,ms,c])=>{h+=`<div class="lab">${l}</div>`;for(let i=0;i<12;i++)h+=ms.includes(i)?`<div class="band" style="background:${c}" title="${l}: ${M[i]}"></div>`:`<div class="gap"></div>`;});
+  $("yr").innerHTML=h;requestAnimationFrame(()=>{const cells=$("yr").querySelectorAll(".m"),c=cells[m];const line=document.createElement("div");line.className="cur";line.style.left=(c.offsetLeft+c.offsetWidth*(new Date().getDate()/31))+"px";$("yr").append(line);});})();
+
+// before / after
+function yard(clean){const w=cur==="winter";let sd=11;const r=()=>(sd=(sd*9301+49297)%233280)/233280;
+  // shared scene: sky, two-flat, trees, the public sidewalk across the whole width and the front path
+  let g=`<rect width="800" height="400" fill="${w?"#a9bdd6":"#bfe6ff"}"/>`+
+    `<rect x="290" y="60" width="220" height="170" fill="${w?"#e8dcc8":"#f2e2c4"}"/><path d="M276 64l124-50 124 50z" fill="${w?"#7b8ea6":"#b5523b"}"/>`+
+    `<g fill="#7fb6d8" stroke="#fff" stroke-width="4"><rect x="312" y="84" width="40" height="44" rx="3"/><rect x="448" y="84" width="40" height="44" rx="3"/><rect x="312" y="150" width="40" height="44" rx="3"/></g><rect x="380" y="150" width="44" height="80" rx="3" fill="#5b3a29"/>`+
+    `<g fill="${w?"#5a6f62":"#2f7d3a"}"><rect x="120" y="140" width="14" height="90" fill="#6b4a33"/><circle cx="127" cy="126" r="48"/><rect x="660" y="150" width="12" height="80" fill="#6b4a33"/><circle cx="666" cy="138" r="40"/></g>`;
+  const ground=w?"#f6f9fc":clean?"#5cae4a":"#86a552";
+  g+=`<rect y="230" width="800" height="170" fill="${ground}"/>`;
+  if(!w&&clean)g+=`<g fill="#000" opacity=".07">${[0,1,2,3].map(i=>`<rect y="${240+i*22}" width="800" height="11"/>`).join("")}</g>`;
+  // path + sidewalk
+  const paveFill=w?(clean?"#9aa4ae":"#eef3f8"):"#c9c1b5";
+  g+=`<path d="M380 230h44l26 100h-96z" fill="${paveFill}"/><rect y="330" width="800" height="36" fill="${paveFill}"/><rect y="366" width="800" height="34" fill="${w?"#dfe8f1":"#7a8a6a"}"/>`;
+  if(w){ if(clean){g+=`<g fill="#e3eaf2"><path d="M0 330q60-26 170-6v6z"/><path d="M800 330q-90-30-260-4v4z"/><path d="M0 366h800v8q-400 10-800 0z"/></g><g fill="#d4dbe3">${[...Array(60)].map(()=>`<circle cx="${r()*800}" cy="${334+r()*28}" r="1.8"/>`).join("")}${[...Array(14)].map(()=>`<circle cx="${370+r()*80}" cy="${236+r()*90}" r="1.8"/>`).join("")}</g>`;}
+    else{g+=`<g fill="#fff">${[...Array(9)].map((_,i)=>`<ellipse cx="${i*100+r()*30}" cy="${338+r()*14}" rx="${70+r()*30}" ry="${16+r()*8}"/>`).join("")}<ellipse cx="402" cy="268" rx="40" ry="18"/><ellipse cx="402" cy="306" rx="52" ry="16"/></g><g fill="#e8eef5"><path d="M0 230q200-30 400 0t400 0v12H0z"/></g>`;}
+    g+=`<path d="M276 64l124-50 124 50" fill="none" stroke="#fff" stroke-width="7"/><ellipse cx="127" cy="84" rx="40" ry="10" fill="#fff"/><ellipse cx="666" cy="102" rx="34" ry="9" fill="#fff"/>`;}
+  else if(clean){g+=`<g fill="#7a4a2a"><ellipse cx="200" cy="246" rx="70" ry="14"/><ellipse cx="600" cy="246" rx="70" ry="14"/></g><g fill="#e3699a">${[170,200,230,570,600,630].map(x=>`<circle cx="${x}" cy="240" r="8"/>`).join("")}</g><path d="M0 330h800M0 366h800" stroke="#4a8f3a" stroke-width="2"/>`;}
+  else{g+=`<g stroke="#5f8a3a" stroke-width="4" stroke-linecap="round">${[...Array(140)].map(()=>{const x=r()*800,y=232+r()*166;return `<path d="M${x} ${y}l${r()*8-4} -${12+r()*16}"/>`;}).join("")}</g><g fill="#b5803c">${[...Array(40)].map(()=>`<ellipse cx="${r()*800}" cy="${236+r()*160}" rx="9" ry="5" transform="rotate(${r()*90} 0 0)"/>`).join("")}</g><g fill="#7da344">${[...Array(16)].map(()=>`<ellipse cx="${r()*800}" cy="${332+r()*30}" rx="${12+r()*16}" ry="6"/>`).join("")}</g><g fill="#6b8a35"><ellipse cx="200" cy="244" rx="80" ry="20"/><ellipse cx="600" cy="244" rx="80" ry="20"/></g>`;}
+  return g;}
+function ba(){$("baBefore").innerHTML=yard(false);$("baAfter").innerHTML=yard(true);$("baTitle").textContent=cur==="winter"?"Drag to clear the walk":"Drag to see the difference";}
+$("baRange").oninput=e=>$("ba").style.setProperty("--x",e.target.value+"%");
+
+// mow day finder
+const HOODS={"Ravenswood":"Monday","Lincoln Square":"Monday","North Center":"Tuesday","Roscoe Village":"Tuesday","Andersonville":"Wednesday","Edgewater":"Wednesday","Uptown":"Thursday","Albany Park":"Friday"};
+$("hoodPick").innerHTML=Object.keys(HOODS).map(n=>`<button type="button" aria-pressed="false">${n}</button>`).join("");
+$("hoodPick").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("hoodPick").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const d=HOODS[b.textContent];
+  $("hoodAns").innerHTML=cur==="winter"?`<b>First on the route</b>${b.textContent} is cleared in the first wave after a snowfall, usually by 7 AM. In summer, your mow day would be ${d}.`:`<b>${d}s</b>That's the ${b.textContent} mow day. If it rains, we come the next dry day and text you first.`;};
+
+// snow simulator
+function sim(){const n=+$("inches").value;$("inchOut").textContent=n+(n===1?" inch":" inches");
+  const go=n>=2,big=n>=6;const T=[["11:40 PM",n?"Snow starts falling":"No snow tonight. Crews stay home.",true],["3:30 AM",go?"Plan triggers at 2 in. You get a heads-up text.":"Under 2 in. No visit needed.",go],["5:00 AM",go?"Crews roll out, storefronts first":"",go],["6:20 AM",go?"Your walk and steps cleared + salted, photo texted":"",go],["Noon",big?"Return trip: big storms get a second pass free":"",big]];
+  $("tline").innerHTML=T.filter(t=>t[1]).map(t=>`<li class="${t[2]?"":"off"}"><time>${t[0]}</time><span>${t[1]}</span></li>`).join("");}
+$("inches").oninput=sim;sim();
+
+// sms
+let smsT=[];
+function sms(){smsT.forEach(clearTimeout);const box=$("sms");box.querySelectorAll(".msg").forEach(m=>m.remove());
+  S[cur].msgs.forEach((m,i)=>{const d=document.createElement("div");d.className="msg"+(m[1]?" me":"");d.textContent=m[0];if(m[2]){const im=document.createElement("div");im.className="img";d.append(im);}box.append(d);smsT.push(setTimeout(()=>d.classList.add("on"),300+i*900));});}
+
+// quote form
 $("qForm").addEventListener("submit",e=>{e.preventDefault();
   if(!$("qName").value.trim()||!$("qPhone").value.trim()){$("qMsg").textContent="Add your name and phone so we can send your quote.";($("qName").value.trim()?$("qPhone"):$("qName")).focus();return;}
   $("qMsg").textContent="Thanks, "+$("qName").value.trim().split(" ")[0]+"! On a real site, this request would go straight to the owner's phone (example only, nothing was sent).";$("qForm").reset();set(cur);});
 
-// ---- instant estimate (example prices) ----
+// instant estimate (example prices)
 const E={
   summer:{l1:"How big is the yard?",l2:"How often?",unit:"Estimated per visit",
     A:[["Small (city lot)",45],["Medium (double lot)",60],["Large or corner lot",80]],
@@ -176,7 +440,6 @@ const E={
     B:[["Every snowfall (2 in+)",1],["Only big storms (4 in+)",.7]],
     C:[["Salting included",90],["Gangway",60],["Car pad or garage apron",120]]}
 };
-let cur="summer";
 function pills(host,name,list,type){host.replaceChildren();list.forEach(([l],i)=>{const lb=document.createElement("label");const inp=document.createElement("input");inp.type=type;inp.name=name;inp.value=i;if(type==="radio"&&i===0)inp.checked=true;lb.append(inp,l);host.append(lb);});}
 function est(){
   const d=E[cur],a=+document.querySelector("input[name=eA]:checked").value,b=+document.querySelector("input[name=eB]:checked").value;
@@ -185,10 +448,10 @@ function est(){
   $("ePrice").textContent="$"+lo+"–$"+hi;$("eUnit").textContent=d.unit;
   $("eGo").onclick=()=>{$("qNote").value="Estimate tool: "+d.A[a][0]+", "+d.B[b][0]+" ($"+lo+"–$"+hi+")";};
 }
-function buildEst(k){cur=k;const d=E[k];$("eL1").textContent=d.l1;$("eL2").textContent=d.l2;pills($("eA"),"eA",d.A,"radio");pills($("eB"),"eB",d.B,"radio");pills($("eC"),"eC",d.C,"checkbox");est();}
+function buildEst(k){const d=E[k];$("eL1").textContent=d.l1;$("eL2").textContent=d.l2;pills($("eA"),"eA",d.A,"radio");pills($("eB"),"eB",d.B,"radio");pills($("eC"),"eC",d.C,"checkbox");est();}
 $("estForm").addEventListener("change",est);
-const _set=set; set=k=>{_set(k);buildEst(k);};
-set(document.body.classList.contains("winter")?"winter":"summer");
+
+set([11,0,1,2].includes(new Date().getMonth())?"winter":"summer");
 </script>
 </body>
 </html>
