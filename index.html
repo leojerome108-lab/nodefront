@@ -569,22 +569,30 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target===hero?"hero":
 io.observe(hero); io.observe(contact);
 
 
-// Contact form. If FORM_ENDPOINT is set (a form service such as FormSubmit), requests are sent directly.
-// Otherwise the visitor gets two reliable ways to send it: open their email app, or copy the request.
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/hello@nodefront.com.co"; // FormSubmit, free; forwards to hello@ (Leo approved Dec 6 2026)
+// Contact form. Tries the form services below in order; if none answers, the visitor gets two
+// reliable ways to send it instead: open their email app, or copy the request.
+// WEB3FORMS_KEY: free access key from web3forms.com, made for hello@nodefront.com.co (safe to be public).
+const WEB3FORMS_KEY = "";
+const FORMSUBMIT_URL = "https://formsubmit.co/ajax/hello@nodefront.com.co"; // backup service (was down Dec 6 2026)
 const lead=document.getElementById("lead"), box=document.getElementById("sendBox");
+async function sendLead(subject,data,honey){
+  const tries=[];
+  if(WEB3FORMS_KEY) tries.push(()=>fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject,from_name:"Nodefront website",botcheck:honey?true:"",...data})}));
+  tries.push(()=>fetch(FORMSUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_template:"table",_captcha:"false",_honey:honey,...data})}));
+  for(const t of tries){
+    try{const r=await t();const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=="false")return true;}catch(err){}
+  }
+  return false;
+}
 lead.addEventListener("submit",async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(), msg=document.getElementById("formMsg");
   if(!v("fName")||!v("fBiz")||!v("fPhone")){ msg.textContent="Add your name, business name and a phone number or email."; (!v("fName")?document.getElementById("fName"):!v("fBiz")?document.getElementById("fBiz"):document.getElementById("fPhone")).focus(); return; }
   const subject="Free mockup request: "+v("fBiz");
   const body=`Name: ${v("fName")}\nBusiness: ${v("fBiz")}\nType: ${v("fType")}\nPhone/email: ${v("fPhone")}\nCurrent site: ${v("fSite")||"none"}\n\n${v("fMsg")}`;
-  if(FORM_ENDPOINT){
-    msg.textContent="Sending…";
-    try{
-      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_template:"table",_captcha:"false",_honey:v("fHp"),name:v("fName"),business:v("fBiz"),type:v("fType"),contact:v("fPhone"),current_site:v("fSite"),message:v("fMsg")})});
-      const j=await r.json().catch(()=>({})); if(r.ok&&String(j.success)!=="false"){ msg.textContent=""; lead.hidden=true; box.hidden=false; box.querySelector("h3").textContent="Got it, thanks "+v("fName").split(" ")[0]+"!"; box.querySelector(".lead-txt").textContent="I'll reply within a day with next steps for "+v("fBiz")+"."; box.querySelector(".acts").hidden=true; box.focus(); return; }
-    }catch(err){}
+  msg.textContent="Sending…";
+  if(await sendLead(subject,{name:v("fName"),business:v("fBiz"),type:v("fType"),contact:v("fPhone"),current_site:v("fSite"),message:v("fMsg")},v("fHp"))){
+    msg.textContent=""; lead.hidden=true; box.hidden=false; box.querySelector("h3").textContent="Got it, thanks "+v("fName").split(" ")[0]+"!"; box.querySelector(".lead-txt").textContent="I'll reply within a day with next steps for "+v("fBiz")+"."; box.querySelector(".acts").hidden=true; box.focus(); return;
   }
   msg.textContent="";
   box.hidden=false;
