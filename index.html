@@ -130,6 +130,9 @@ form .full{grid-column:1/-1}
 form label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .note{font-size:14px;color:var(--mute);margin-top:6px}
 #formMsg{min-height:1.5em;font-weight:600}
+.sendbox{margin-top:24px;max-width:760px;background:var(--white);border:2px solid var(--green);border-radius:10px;padding:22px 24px}
+.sendbox pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--stone);border-radius:6px;padding:12px 14px;margin:0 0 14px;max-height:220px;overflow:auto}
+.sendbox .acts{display:flex;flex-wrap:wrap;gap:10px}
 footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--stone)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .star{color:var(--red)}
@@ -177,6 +180,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .calc .tot .big{font-family:var(--cond);font-variation-settings:"wdth" 70;font-weight:800;font-size:64px;line-height:1}
 .calc .tot p{color:#d7ebe0;margin:0}
 .calc .tot .btn{background:var(--white);color:var(--green);margin-top:14px;align-self:flex-start}
+/* online check */
+.chk{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,48px);align-items:start}
+.qs{list-style:none;padding:0;margin:22px 0 0;counter-reset:q}
+.qs li{counter-increment:q;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--stone)}
+.qs li>span:first-child{font-weight:600}
+.qs li>span:first-child::before{content:counter(q)". ";color:var(--mute)}
+.yn{display:inline-flex;flex:none;border:2px solid var(--stone-dk);border-radius:999px;padding:3px}
+.yn button{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;padding:6px 16px;border-radius:999px;cursor:pointer;min-height:38px;color:var(--mute)}
+.yn button[aria-pressed="true"].y{background:var(--green);color:var(--white)}
+.yn button[aria-pressed="true"].n{background:var(--ink);color:var(--white)}
+.result{position:sticky;top:20px;background:var(--stone);border-radius:12px;padding:26px}
+.score{font-family:var(--cond);font-variation-settings:"wdth" 70;font-weight:800;font-size:80px;line-height:1}
+.score small{font-size:30px;color:var(--mute)}
+.meter{height:10px;border-radius:999px;background:var(--stone-dk);margin:12px 0 16px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .3s}
+.verdict{font-weight:700;font-size:18px}
+.tips{padding-left:20px;margin:0 0 18px}
+.tips li{margin-bottom:6px;color:var(--ink)}
 /* founder */
 .founder{display:grid;grid-template-columns:240px 1fr;gap:clamp(24px,4vw,44px);align-items:start}
 .founder .photo{width:100%;aspect-ratio:4/5;border-radius:10px;object-fit:cover;display:block}
@@ -188,7 +209,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .bar .mini{display:inline-flex;min-height:42px;padding:0 16px;font-size:15px}
   .mbar{display:flex}
   footer{padding-bottom:90px}
-  .dash-band,.calc,.founder{grid-template-columns:1fr}
+  .dash-band,.calc,.founder,.chk{grid-template-columns:1fr}
+  .result{position:static}
   .founder .photo{max-width:170px}
   .founder .photo.ph{font-size:64px}
   .compare thead{display:none}
@@ -248,10 +270,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 
+<section class="band" id="check">
+  <div class="wrap">
+    <div class="chk">
+      <div>
+        <span class="tag">Free · 30 seconds</span>
+        <h2>Is your business easy to find online?</h2>
+        <p>Answer six quick questions. You'll get a score and the first things worth fixing, whether or not you hire me.</p>
+        <ol class="qs" id="qs"></ol>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="score"><span id="score">0</span><small>/6</small></div>
+        <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+        <p class="verdict" id="verdict">Answer the questions to see your score.</p>
+        <ul class="tips" id="tips"></ul>
+        <a class="btn" href="#contact" id="chkGo">Get a free mockup</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="work">
   <div class="wrap">
     <h2>Example sites</h2>
-    <p>Two sample sites for made-up Chicago businesses, so you can see what yours could look like. Open them on your phone too.</p>
+    <p>Two sample sites for made-up Chicago businesses, so you can see what yours could look like. Open them on your phone too. Features like booking connect to the tools you already use, such as Square, Booksy or Calendly.</p>
     <div class="demos">
       <article class="demo">
         <div class="frame" inert><iframe src="demos/barber/" title="Preview of the Northbound Barber Co. example site" loading="lazy" tabindex="-1"></iframe></div>
@@ -410,6 +452,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div class="full"><label for="fMsg">Anything I should know? (optional)</label><textarea id="fMsg" rows="4" placeholder="e.g. We have a Facebook page but no website."></textarea></div>
       <div class="full"><button class="btn" type="submit">Send request</button><div id="formMsg" role="status" class="note"></div></div>
     </form>
+    <div id="sendBox" class="sendbox" hidden tabindex="-1">
+      <h3>Almost done: send it your way</h3>
+      <p class="lead-txt">Pick whichever is easier. Both go straight to me at hello@nodefront.com.co.</p>
+      <pre></pre>
+      <div class="acts"><a class="btn" id="mailBtn" href="#">Open my email app</a><button class="btn ghost" type="button" id="copyBtn">Copy my request</button></div>
+      <p class="note" id="copyMsg" role="status"></p>
+    </div>
   </div>
 </section>
 </main>
@@ -424,6 +473,36 @@ const CONTACT_EMAIL = "hello@nodefront.com.co";
 const sign=document.getElementById("signName"), biz=document.getElementById("bizName");
 biz.addEventListener("input",()=>{ sign.textContent=biz.value.trim()||"Your Business"; const f=document.getElementById("fBiz"); if(!f.dataset.touched) f.value=biz.value.trim(); });
 document.getElementById("fBiz").addEventListener("input",e=>e.target.dataset.touched="1");
+
+// 30-second online check
+const QS=[
+  ["Do you have a website?","Get a simple site with your hours, services and a call button. It's what people check before they visit."],
+  ["Does it work well on a phone?","Most visitors are on phones. Make the text readable and the call button easy to tap."],
+  ["Are your hours, services and prices on it and current?","Wrong hours cost visits. Put current hours and prices front and center."],
+  ["Do you show up on Google Maps with photos and current hours?","Claim and fill in your free Google Business Profile, with photos and hours."],
+  ["Can customers call, book or ask for a quote in one tap?","Add tap-to-call and a booking or quote button at the top."],
+  ["Has anything on it been updated in the last 3 months?","Fresh info signals you're open and active. Update photos, specials or hours."]
+];
+const ans=QS.map(()=>null), qs=document.getElementById("qs");
+QS.forEach(([q],i)=>{
+  const li=document.createElement("li"), sp=document.createElement("span"); sp.id="q"+i; sp.textContent=q;
+  const g=document.createElement("span"); g.className="yn"; g.setAttribute("role","group"); g.setAttribute("aria-labelledby","q"+i);
+  ["Yes","No"].forEach(l=>{const b=document.createElement("button"); b.type="button"; b.className=l==="Yes"?"y":"n"; b.textContent=l; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",()=>{ans[i]=l==="Yes"; g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); if(i===0&&l==="No"){[1,2,5].forEach(k=>{ans[k]=false; qs.children[k].querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.className==="n"));});} check();}); g.append(b);});
+  li.append(sp,g); qs.append(li);
+});
+function check(){
+  const done=ans.filter(a=>a!==null).length, yes=ans.filter(a=>a===true).length;
+  document.getElementById("score").textContent=yes;
+  document.getElementById("meterFill").style.width=(yes/6*100)+"%";
+  const tips=document.getElementById("tips"); tips.replaceChildren();
+  ans.forEach((a,i)=>{ if(a===false&&tips.children.length<3){const li=document.createElement("li"); li.textContent=QS[i][1]; tips.append(li);} });
+  document.getElementById("verdict").textContent= done<6 ? `${6-done} question${6-done>1?"s":""} to go.` : yes===6 ? "Nice, you're in great shape online." : yes>=4 ? "Pretty good, with a few easy wins:" : yes>=2 ? "Customers are probably missing you. Start here:" : "You're close to invisible online. Start here:";
+}
+document.getElementById("chkGo").addEventListener("click",()=>{
+  const m=document.getElementById("fMsg"), yes=ans.filter(a=>a===true).length;
+  if(ans.every(a=>a!==null)&&!m.value) m.value=`My online check score was ${yes}/6.`;
+});
 
 // price calculator (same prices as the list above)
 const calc=document.getElementById("calc"); let pages=0;
@@ -449,13 +528,33 @@ const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target===hero?"hero":
 io.observe(hero); io.observe(contact);
 
 
-document.getElementById("lead").addEventListener("submit",e=>{
+// Contact form. If FORM_ENDPOINT is set (a form service such as FormSubmit), requests are sent directly.
+// Otherwise the visitor gets two reliable ways to send it: open their email app, or copy the request.
+const FORM_ENDPOINT = ""; // e.g. "https://formsubmit.co/ajax/hello@nodefront.com.co" once Leo confirms it
+const lead=document.getElementById("lead"), box=document.getElementById("sendBox");
+lead.addEventListener("submit",async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(), msg=document.getElementById("formMsg");
-  if(!v("fName")||!v("fBiz")||!v("fPhone")){ msg.textContent="Add your name, business name and a phone number or email."; return; }
+  if(!v("fName")||!v("fBiz")||!v("fPhone")){ msg.textContent="Add your name, business name and a phone number or email."; (!v("fName")?document.getElementById("fName"):!v("fBiz")?document.getElementById("fBiz"):document.getElementById("fPhone")).focus(); return; }
+  const subject="Free mockup request: "+v("fBiz");
   const body=`Name: ${v("fName")}\nBusiness: ${v("fBiz")}\nType: ${v("fType")}\nPhone/email: ${v("fPhone")}\nCurrent site: ${v("fSite")||"none"}\n\n${v("fMsg")}`;
-  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free mockup request: "+v("fBiz"))}&body=${encodeURIComponent(body)}`;
-  msg.textContent="Your email app should open with the request filled in. Press send there to finish. If nothing opened, email hello@nodefront.com.co.";
+  if(FORM_ENDPOINT){
+    msg.textContent="Sending…";
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,name:v("fName"),business:v("fBiz"),type:v("fType"),contact:v("fPhone"),current_site:v("fSite"),message:v("fMsg")})});
+      if(r.ok){ msg.textContent=""; lead.hidden=true; box.hidden=false; box.querySelector("h3").textContent="Got it, thanks "+v("fName").split(" ")[0]+"!"; box.querySelector(".lead-txt").textContent="I'll reply within a day with next steps for "+v("fBiz")+"."; box.querySelector(".acts").hidden=true; box.focus(); return; }
+    }catch(err){}
+  }
+  msg.textContent="";
+  box.hidden=false;
+  box.querySelector("pre").textContent=body;
+  box.querySelector("#mailBtn").href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  box.focus();
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  const t="To: "+CONTACT_EMAIL+"\n\n"+box.querySelector("pre").textContent, out=document.getElementById("copyMsg");
+  try{ await navigator.clipboard.writeText(t); out.textContent="Copied. Paste it into an email or text to "+CONTACT_EMAIL+"."; }
+  catch(err){ out.textContent="Couldn't copy automatically. Select the text above and copy it."; }
 });
 </script>
 </body>
