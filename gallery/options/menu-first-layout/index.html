@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu-first layout (sample design) | Nodefront gallery</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Gallery option: Menu-first layout. Made-up business "Lucky Alley Noodle Counter". */
+:root{--paper:#fbf6ee;--ink:#1d1a17;--mute:#5d564e;--chili:#b3261e;--chili-dk:#8f1d17;--jade:#1e6b5a;--line:#e4d9c8;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:17px/1.55 "Archivo",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--chili)}
+h1,h2,h3{font-variation-settings:"wdth" 78;font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3.5vw,36px)}
+.sample{background:#fff3c4;color:#5a4500;text-align:center;font-size:14px;font-weight:700;padding:8px 12px}
+.sample a{color:inherit}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 10px}
+.logo{font-weight:900;font-size:24px;font-variation-settings:"wdth" 70;letter-spacing:.01em}
+.logo span{color:var(--chili)}
+.open{font-size:15px;font-weight:700;color:var(--jade);display:flex;align-items:center;gap:8px}
+.open::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--jade)}
+.intro{padding:6px 0 14px}
+.intro h1{font-size:clamp(30px,4.2vw,46px)}
+.intro p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card)}
+.tabs a.on{background:var(--ink);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;padding-top:24px;padding-bottom:60px;align-items:start}
+.cat{margin-bottom:30px}
+.cat h2{font-size:28px;display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.cat h2 small{font-size:14px;font-weight:600;color:var(--mute);font-variation-settings:"wdth" 100}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.item .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.item h3{font-size:19px;font-variation-settings:"wdth" 90}
+.price{font-weight:800;white-space:nowrap}
+.item p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.chips{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:#efe6d6;color:var(--ink)}
+.chip.hot{background:#fbe1de;color:var(--chili-dk)}
+.chip.veg{background:#dcefe9;color:#14503f}
+aside.visit{position:sticky;top:76px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:20px}
+.visit h2{font-size:24px;margin-bottom:10px}
+.visit dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.visit dt{font-weight:700}
+.visit dd{margin:0;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--chili);color:#fff;margin-top:8px}
+.btn:hover{background:var(--chili-dk)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.why{background:var(--ink);color:#fff;padding:40px 0}
+.why h2{font-size:30px;margin-bottom:10px}
+.why ul{margin:0;padding-left:20px;max-width:70ch}
+.why li{margin:6px 0}
+footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
+.dock{display:none}
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr;gap:20px}
+  aside.visit{position:static;order:-1}
+  aside.visit .btn{display:none}
+  .items{grid-template-columns:1fr}
+  .open{font-size:13px}
+  .dock{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .dock a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;color:#fff;text-decoration:none;font-weight:800;font-size:15px;background:#3a342e}
+  .dock a.main{background:var(--chili)}
+  footer{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+<div class="sample">Sample design from the <a href="/gallery/">Nodefront gallery</a>. "Lucky Alley Noodle Counter" is a made-up business.</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Lucky Alley <span>Noodles</span></div>
+    <div class="open">Open now, until 9pm</div>
+  </header>
+  <div class="intro">
+    <h1>The menu is the homepage.</h1>
+    <p>Most people visit a restaurant site to see the menu, the hours and the phone number. This layout puts all three on the first screen. No scrolling past big photos to find them.</p>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Menu sections">
+  <div class="wrap">
+    <a href="#noodles" class="on">Noodles</a>
+    <a href="#rice">Rice bowls</a>
+    <a href="#small">Small plates</a>
+    <a href="#drinks">Drinks</a>
+  </div>
+</nav>
+
+<div class="wrap layout">
+  <main>
+    <section class="cat" id="noodles">
+      <h2>Noodles <small>hand-pulled daily</small></h2>
+      <div class="items">
+        <div class="item"><div class="row"><h3>Chili oil noodles</h3><span class="price">$13</span></div><p>Wide noodles, garlic, scallion, house chili oil.</p><div class="chips"><span class="chip hot">Spicy</span><span class="chip veg">Vegetarian</span></div></div>
+        <div class="item"><div class="row"><h3>Beef noodle soup</h3><span class="price">$16</span></div><p>Slow-cooked beef, bok choy, rich broth.</p><div class="chips"><span class="chip">Most ordered</span></div></div>
+        <div class="item"><div class="row"><h3>Sesame cold noodles</h3><span class="price">$12</span></div><p>Cucumber, peanut sesame sauce, served cold.</p><div class="chips"><span class="chip veg">Vegetarian</span></div></div>
+        <div class="item"><div class="row"><h3>Pork and leek dan dan</h3><span class="price">$14</span></div><p>Ground pork, pickled greens, numbing pepper.</p><div class="chips"><span class="chip hot">Spicy</span></div></div>
+      </div>
+    </section>
+    <section class="cat" id="rice">
+      <h2>Rice bowls</h2>
+      <div class="items">
+        <div class="item"><div class="row"><h3>Ginger chicken bowl</h3><span class="price">$14</span></div><p>Rice, ginger-soy chicken, fried egg.</p></div>
+        <div class="item"><div class="row"><h3>Mapo tofu bowl</h3><span class="price">$13</span></div><p>Silky tofu, chili bean sauce, rice.</p><div class="chips"><span class="chip hot">Spicy</span><span class="chip veg">Vegetarian</span></div></div>
+      </div>
+    </section>
+    <section class="cat" id="small">
+      <h2>Small plates</h2>
+      <div class="items">
+        <div class="item"><div class="row"><h3>Pork dumplings (8)</h3><span class="price">$9</span></div><p>Pan-fried, black vinegar dip.</p></div>
+        <div class="item"><div class="row"><h3>Smashed cucumber</h3><span class="price">$6</span></div><p>Garlic, chili crisp, sesame.</p><div class="chips"><span class="chip veg">Vegetarian</span></div></div>
+      </div>
+    </section>
+    <section class="cat" id="drinks">
+      <h2>Drinks</h2>
+      <div class="items">
+        <div class="item"><div class="row"><h3>Iced barley tea</h3><span class="price">$4</span></div><p>Unsweetened, free refills.</p></div>
+        <div class="item"><div class="row"><h3>Lychee soda</h3><span class="price">$5</span></div><p>Sparkling, not too sweet.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="visit" aria-label="Visit and order">
+    <h2>Come eat</h2>
+    <dl>
+      <dt>Mon–Sat</dt><dd>11am to 9pm</dd>
+      <dt>Sun</dt><dd>Noon to 8pm</dd>
+      <dt>Where</dt><dd>1200 W. Example St., Chicago (made-up)</dd>
+      <dt>Phone</dt><dd>(312) 555-0142</dd>
+    </dl>
+    <a class="btn" href="#noodles">Order pickup</a>
+    <a class="btn alt" href="#noodles">Call (312) 555-0142</a>
+    <p class="note">On phones this box sits on top and the buttons move to a bar at the bottom of the screen, so "Call" is always one tap away.</p>
+  </aside>
+</div>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Why this layout works</h2>
+    <ul>
+      <li>The menu, hours and phone number are all on the first screen.</li>
+      <li>Tabs stay at the top while you scroll, so jumping to Drinks is one tap.</li>
+      <li>Labels like Spicy and Vegetarian help people decide fast.</li>
+      <li>The menu is real text, not a photo of a paper menu, so Google can read it and prices are easy to change.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">Sample design by Nodefront. Business, address, phone and prices are made up. Want this layout? <a href="/?ask=Menu-first%20layout#contact">Ask for this on your site</a>.</div></footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a class="main" href="#noodles">Order</a>
+  <a href="#noodles">Call</a>
+  <a href="#noodles">Directions</a>
+</nav>
+
+<script>
+// Highlight the tab for the menu section on screen.
+const tabs=[...document.querySelectorAll(".tabs a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+e.target.id));}})},{rootMargin:"-80px 0px -60% 0px"});
+document.querySelectorAll(".cat").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

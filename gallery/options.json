@@ -50,6 +50,16 @@
       "description": "Calm lake blues with a warm sand accent. Shown on a sample homepage top for a made-up cafe, with the exact colors listed.",
       "fits": ["Cafe", "Salon or spa", "Boutique"],
       "source": "gallery"
+    },
+    {
+      "id": "menu-first-layout",
+      "name": "Menu-first layout",
+      "type": "layout",
+      "date": "2026-12-06",
+      "preview": "/gallery/options/menu-first-layout/",
+      "description": "The menu is the homepage: hours, phone and the full menu show on the first screen, with tabs that stay at the top. On phones, Call, Order and Directions buttons sit at the bottom of the screen.",
+      "fits": ["Restaurant, cafe or food", "Food truck", "Bakery"],
+      "source": "gallery"
     }
   ]
 }
