@@ -6,6 +6,18 @@
 <title>Nodefront | Websites for Chicago small businesses</title>
 <link rel="canonical" href="https://nodefront.com.co/">
 <meta name="description" content="Simple, fast websites for Chicago barbers, salons, shops and home-service businesses. $199 to build, $15 a month to keep it running. Free mockup first.">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Cg stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M9 9l14 7M9 23l14-7M9 9v14'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3Ccircle cx='9' cy='23' r='3.4'/%3E%3Ccircle cx='23' cy='16' r='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nodefront">
+<meta property="og:title" content="Nodefront | Websites for Chicago small businesses">
+<meta property="og:description" content="A fast, phone-friendly website for your shop, salon or crew. $199 to build, $15/month to keep it running. Free mockup first, pay when it's live.">
+<meta property="og:url" content="https://nodefront.com.co/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Nodefront","url":"https://nodefront.com.co/","email":"hello@nodefront.com.co","description":"Simple, fast websites for Chicago small businesses. $199 to build, $15 a month for hosting and updates.","areaServed":{"@type":"City","name":"Chicago"},"address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"},"priceRange":"$","founder":{"@type":"Person","name":"Leo"},
+"makesOffer":{"@type":"Offer","name":"Small business website","price":"199","priceCurrency":"USD","description":"Up to 4 pages, then $15/month for hosting and updates"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -99,7 +111,8 @@ section.band{padding:clamp(56px,8vw,96px) 0}
 .steps p{color:#c9d2cd}
 
 /* about + faq */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.about{display:grid;grid-template-columns:1fr;gap:clamp(48px,7vw,80px)}
+.about .faqcol{max-width:820px}
 details{border-bottom:1px solid var(--stone-dk);padding:14px 0}
 summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
@@ -117,20 +130,87 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .star{color:var(--red)}
 
+/* header cta + mobile bar */
+.bar .mini{display:none}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:10px;transform:translateY(120%);transition:transform .25s}
+.mbar.on{transform:none}
+.mbar .btn{flex:1;white-space:nowrap;padding:0 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+/* promise strip */
+.promise{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:24px 0 0;font-weight:600;font-size:15px}
+.promise li{display:flex;align-items:center;gap:8px}
+.promise li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/14px no-repeat;flex:none}
+/* dashboards showcase */
+.dash-band{margin-top:40px;background:var(--ink);color:var(--white);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1fr 1.25fr}
+.dash-band .txt{padding:clamp(22px,4vw,40px)}
+.dash-band p{color:#c9d2cd}
+.dash-band .btn.ghost{color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+.dash-band .btn.ghost:hover{background:var(--white);color:var(--ink)}
+.dash-band .shot{position:relative;min-height:300px;background:#f4f5f7;overflow:hidden}
+.dash-band .shot iframe{position:absolute;top:0;left:0;width:1280px;height:1700px;border:0;transform:scale(.42);transform-origin:0 0;pointer-events:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--blue);color:var(--ink);padding:3px 8px;border-radius:4px;margin-bottom:12px}
+.ticks{list-style:none;padding:0;margin:0 0 20px}
+.ticks li{padding-left:24px;position:relative;margin-bottom:6px;color:#e4ebe7}
+.ticks li::before{content:"→";position:absolute;left:0;color:var(--blue)}
+/* compare */
+.compare{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px;background:var(--white);border-radius:10px;overflow:hidden}
+.compare th,.compare td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--stone);vertical-align:top}
+.compare thead th{font-family:var(--cond);font-variation-settings:"wdth" 72;font-size:22px;font-weight:800;background:var(--stone)}
+.compare thead th.us{background:var(--green);color:var(--white)}
+.compare td.us{background:#eef6f1;font-weight:600}
+.compare tbody th{font-weight:600;color:var(--mute);width:22%}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+/* calculator */
+.calc{margin-top:28px;background:var(--white);border-radius:10px;border:2px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr}
+.calc .opts{padding:24px 28px}
+.calc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--stone)}
+.calc .row:last-child{border-bottom:0}
+.calc label{display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
+.calc input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);padding:0;flex:none}
+.calc .stepper{display:flex;align-items:center;gap:6px}
+.calc .stepper button{width:40px;height:40px;border-radius:6px;border:2px solid var(--stone-dk);background:var(--white);font:inherit;font-weight:800;cursor:pointer}
+.calc .stepper output{min-width:24px;text-align:center;font-weight:800}
+.calc .tot{background:var(--green);color:var(--white);padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.calc .tot .big{font-family:var(--cond);font-variation-settings:"wdth" 70;font-weight:800;font-size:64px;line-height:1}
+.calc .tot p{color:#d7ebe0;margin:0}
+.calc .tot .btn{background:var(--white);color:var(--green);margin-top:14px;align-self:flex-start}
+/* founder */
+.founder{display:grid;grid-template-columns:240px 1fr;gap:clamp(24px,4vw,44px);align-items:start}
+.founder .photo{width:100%;aspect-ratio:4/5;border-radius:10px;object-fit:cover;display:block}
+.founder .photo.ph{display:grid;place-items:center;background:var(--green);color:var(--white);font-family:var(--cond);font-variation-settings:"wdth" 64;font-weight:800;font-size:96px;box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--green);transform:rotate(-1.5deg)}
+.founder .sig{font-family:var(--cond);font-variation-settings:"wdth" 72;font-weight:800;font-size:22px;margin-top:6px}
+.included{columns:2;column-gap:28px;padding-left:20px;margin:12px 0 0}
+.included li{margin-bottom:6px;break-inside:avoid}
+@media (max-width:820px){
+  .bar .mini{display:inline-flex;min-height:42px;padding:0 16px;font-size:15px}
+  .mbar{display:flex}
+  footer{padding-bottom:90px}
+  .dash-band,.calc,.founder{grid-template-columns:1fr}
+  .founder .photo{max-width:170px}
+  .founder .photo.ph{font-size:64px}
+  .compare thead{display:none}
+  .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%}
+  .compare tr{border-bottom:2px solid var(--stone-dk);padding:8px 0}
+  .compare td{border:0;padding:6px 16px}
+  .compare td::before{content:attr(data-l)": ";font-weight:700;color:var(--ink)}
+  .compare tbody th{width:100%;font-size:18px;color:var(--ink);font-weight:800;border:0;padding:10px 16px 4px}
+  .included{columns:1}
+}
 @media (max-width:820px){
   .hero,.plans,.about{grid-template-columns:1fr}
   .bar nav{display:none}
   .signbox{order:-1}
   form{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:8px 12px;z-index:30}.skip:focus{left:8px}
 </style>
 </head>
 <body>
-
+<a class="skip" href="#top">Skip to content</a>
 <header class="wrap bar">
   <a class="brand" href="#top" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#fff"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></span>Nodefront</a>
-  <nav aria-label="Sections"><a href="#work">Examples</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#work">Examples</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn mini" href="#contact">Free mockup</a>
 </header>
 
 <main id="top">
@@ -140,6 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <p class="lede">A clean, fast site that shows up on Google, works on every phone, and gets customers to call, book or ask for a quote. I build it, keep it updated, and you stay focused on the work.</p>
     <p class="price"><strong>$199</strong> to build, <strong>$15/month</strong> to keep it running.</p>
     <div class="ctas"><a class="btn" href="#contact">Get a free mockup</a><a class="btn ghost" href="#work">See example sites</a></div>
+    <ul class="promise"><li>Free mockup first</li><li>Pay when it's live</li><li>No contracts</li></ul>
   </div>
   <div class="signbox" aria-label="Street sign preview">
     <div class="pole-top" aria-hidden="true"></div>
@@ -170,12 +251,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="demos">
       <article class="demo">
         <div class="frame"><iframe src="demos/barber/" title="Preview of the Northbound Barber Co. example site" loading="lazy" tabindex="-1"></iframe></div>
-        <div class="meta"><h3>Northbound Barber Co.</h3><p>A barbershop site with a price list, hours, a booking button and the team's chairs.</p><a class="btn ghost" href="demos/barber/">Open example</a></div>
+        <div class="meta"><h3>Northbound Barber Co.</h3><p>A barbershop site with a price board, live "open now" hours, the team's chairs and a step-by-step booking flow.</p><a class="btn ghost" href="demos/barber/">Open example</a></div>
       </article>
       <article class="demo">
         <div class="frame"><iframe src="demos/lawn/" title="Preview of the Ravenswood Lawn and Snow example site" loading="lazy" tabindex="-1"></iframe></div>
-        <div class="meta"><h3>Ravenswood Lawn &amp; Snow</h3><p>A home-service site with seasonal services, a service-area list and a quote request form.</p><a class="btn ghost" href="demos/lawn/">Open example</a></div>
+        <div class="meta"><h3>Ravenswood Lawn &amp; Snow</h3><p>A home-service site with a summer/winter switch, an instant price estimator and a quote request form.</p><a class="btn ghost" href="demos/lawn/">Open example</a></div>
       </article>
+    </div>
+    <div class="dash-band">
+      <div class="txt">
+        <span class="tag">Sample data</span>
+        <h3 style="font-size:34px;margin-bottom:12px">See how your site is doing</h3>
+        <p>Each example comes with an owner dashboard, so you can see the kind of view that's possible. These use made-up numbers for made-up businesses.</p>
+        <ul class="ticks"><li>Bookings, busy hours and no-shows for the barbershop</li><li>Quote requests, win rate and crew routes for the lawn company</li><li>Calls, directions and Google searches that found the site</li></ul>
+        <div class="ctas"><a class="btn" href="demos/barber/dashboard/">Barber dashboard</a><a class="btn ghost" href="demos/lawn/dashboard/">Lawn dashboard</a></div>
+        <p class="note" style="color:#aebbb4;margin-top:14px">Want something like this for your business? Ask and I'll tell you what's possible with the tools you already use.</p>
+      </div>
+      <div class="shot" aria-hidden="true"><iframe src="demos/barber/dashboard/" title="Preview of the sample barber dashboard" loading="lazy" tabindex="-1"></iframe></div>
     </div>
   </div>
 </section>
@@ -209,6 +301,44 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <p class="note">Your web address (like yourshop.com) costs about $12–20 a year from the registrar, paid by you so it's always yours.</p>
       </div>
     </div>
+
+    <div class="calc" id="calc">
+      <div class="opts">
+        <h3>Price your site</h3>
+        <p class="note" style="margin-top:0">Tick what you need. Nothing is charged until your site is live.</p>
+        <div class="row"><span><strong>Website, up to 4 pages</strong></span><strong>$199</strong></div>
+        <div class="row"><span>Extra pages</span><span class="stepper"><button type="button" data-d="-1" aria-label="One fewer extra page">−</button><output id="pages" aria-live="polite">0</output><button type="button" data-d="1" aria-label="One more extra page">+</button></span></div>
+        <div class="row"><label><input type="checkbox" value="49"> Online booking set up</label><span>$49</span></div>
+        <div class="row"><label><input type="checkbox" value="39"> Google Business Profile cleanup</label><span>$39</span></div>
+        <div class="row"><label><input type="checkbox" value="29"> Photo gallery</label><span>$29</span></div>
+      </div>
+      <div class="tot" aria-live="polite">
+        <p>One time, when it's live</p>
+        <div class="big" id="calcTotal">$199</div>
+        <p>then <strong>$15/month</strong> for hosting and updates</p>
+        <p style="margin-top:8px;font-size:15px" id="calcYear">First year all in: $379</p>
+        <a class="btn" href="#contact" id="calcGo">Start with a free mockup</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>How it compares</h2>
+    <p>Three common ways a small business gets a website.</p>
+    <table class="compare">
+      <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-999px">Feature</span></th><th scope="col" class="us">Nodefront</th><th scope="col">Do it yourself (Wix, Squarespace)</th><th scope="col">Typical agency</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Up-front cost</th><td class="us" data-l="Nodefront">$199, paid when it's live</td><td data-l="Do it yourself">$0, plus your time</td><td data-l="Typical agency">Often $2,000 or more</td></tr>
+        <tr><th scope="row">Monthly cost</th><td class="us" data-l="Nodefront">$15, updates included</td><td data-l="Do it yourself">About $17–39 on yearly plans</td><td data-l="Typical agency">Hosting plus hourly charges for changes</td></tr>
+        <tr><th scope="row">Who builds it</th><td class="us" data-l="Nodefront">I do, from your info and photos</td><td data-l="Do it yourself">You do</td><td data-l="Typical agency">A team, after meetings and a contract</td></tr>
+        <tr><th scope="row">Changing prices or hours</th><td class="us" data-l="Nodefront">Text me, usually same day</td><td data-l="Do it yourself">You log in and edit it</td><td data-l="Typical agency">Email a ticket, wait, pay</td></tr>
+        <tr><th scope="row">See it before you pay</th><td class="us" data-l="Nodefront">Yes, free mockup</td><td data-l="Do it yourself">Free trial, you build it</td><td data-l="Typical agency">Usually a deposit first</td></tr>
+        <tr><th scope="row">Leaving</th><td class="us" data-l="Nodefront">Anytime, you keep your files and domain</td><td data-l="Do it yourself">Hard to move off the platform</td><td data-l="Typical agency">Depends on the contract</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Builder prices are the published yearly-billing rates for Wix's Light to Business plans as of late 2026. Agency costs vary a lot; $2,000+ is a common starting point for a custom small-business site.</p>
   </div>
 </section>
 
@@ -221,22 +351,43 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <li><h3>Go live</h3><p>I put it on your web address and connect it to Google. You pay the $199 once it's live and you're happy.</p></li>
       <li><h3>I keep it current</h3><p>Text or email me changes anytime and I'll update the site. $15 a month covers hosting and updates.</p></li>
     </ol>
+    <h3 style="margin-top:48px">What the $15 a month covers</h3>
+    <ul class="included" style="color:#c9d2cd">
+      <li>Fast, secure hosting with https</li>
+      <li>Small updates: prices, hours, photos, menu items</li>
+      <li>Holiday hours and closures posted for you</li>
+      <li>Checks that the site, links and forms still work</li>
+      <li>Help keeping your Google listing in sync</li>
+      <li>A real person to text, not a support ticket</li>
+    </ul>
   </div>
 </section>
 
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <h2>Who builds it</h2>
-      <p>I'm Leo, a student in Chicago who builds websites. I started Nodefront because a lot of great local businesses have no website, or one that's years out of date, and that costs them customers.</p>
-      <p>You work with me directly: one person, quick replies, and a price that makes sense for a small business. You can see my own site and projects at <a href="https://leojerome108-lab.github.io">leojerome108-lab.github.io</a>.</p>
+      <h2>Meet the founder</h2>
+      <div class="founder">
+        <!-- PHOTO: add Leo's photo as leo.jpg in this folder, then replace this div with:
+             <img class="photo" src="leo.jpg" alt="Leo, founder of Nodefront" width="480" height="600"> -->
+        <div class="photo ph" aria-hidden="true">Leo</div>
+        <div>
+          <p>I'm Leo, an 11th grader at Lane Tech who lives in Lakeview. I've been starting businesses since I sold comic books in 3rd grade, and an intro to AI class got me hooked on code.</p>
+          <p>I started Nodefront because I love Chicago's local spots, from the restaurants in my neighborhood to the shops on Southport and in Wicker Park, and a fast, up-to-date website can make all the difference for them.</p>
+          <p>When you work with me, you get one person, quick replies, and someone who actually wants your business to win. My goal this year is simple: help as many neighborhood businesses as I can. You can see my other projects at <a href="https://leojerome108-lab.github.io">leojerome108-lab.github.io</a>.</p>
+          <p class="sig">Leo, founder</p>
+        </div>
+      </div>
     </div>
-    <div>
+    <div class="faqcol">
       <h2>Questions</h2>
       <details><summary>Why is it so affordable?</summary><p>I keep sites simple and fast, and I'm building up my list of local clients. Prices may go up later, but your monthly rate stays the same.</p></details>
       <details><summary>Do I have to pay before I see anything?</summary><p>No. The mockup is free, and you pay for the site once it's live and you're happy with it.</p></details>
       <details><summary>What do you need from me?</summary><p>Your services and prices, hours, a few photos (phone photos are fine) and your logo if you have one. If you don't have photos, I can use simple ones for now.</p></details>
       <details><summary>Can I stop the monthly plan?</summary><p>Yes, anytime. I'll hand over your site's files so you can host it somewhere else.</p></details>
+      <details><summary>How long does it take?</summary><p>The mockup comes within a few days. Once you approve it, most sites go live in about one to two weeks, depending on how quickly photos and details come in.</p></details>
+      <details><summary>Do I own my website?</summary><p>Yes. Your web address is registered in your name, and if you ever leave, you get all of your site's files.</p></details>
+      <details><summary>I already have a website. Can you redo it?</summary><p>Yes. Send me the link and I'll mock up a faster, cleaner version for free so you can compare.</p></details>
       <details><summary>Which areas do you work in?</summary><p>All of Chicago and nearby suburbs. Most of the work happens by text and email, and I can meet in person when it helps.</p></details>
     </div>
   </div>
@@ -245,12 +396,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="band stone" id="contact">
   <div class="wrap">
     <h2>Get your free mockup</h2>
-    <p>Send a few details and I'll reply within a day.</p>
+    <p>Send a few details and I'll reply within a day. Prefer email? Write to <a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a>.</p>
     <form id="lead" novalidate>
       <div><label for="fName">Your name</label><input id="fName" required autocomplete="name"></div>
       <div><label for="fBiz">Business name</label><input id="fBiz" required autocomplete="organization"></div>
-      <div><label for="fType">Type of business</label><select id="fType"><option>Barber or salon</option><option>Shop or boutique</option><option>Home services (lawn, cleaning, painting, repairs)</option><option>Something else</option></select></div>
+      <div><label for="fType">Type of business</label><select id="fType"><option>Barber or salon</option><option>Restaurant, cafe or food</option><option>Shop or boutique</option><option>Home services (lawn, cleaning, painting, repairs)</option><option>Something else</option></select></div>
       <div><label for="fPhone">Phone or email</label><input id="fPhone" required autocomplete="tel"></div>
+      <div class="full"><label for="fSite">Current website or Instagram (optional)</label><input id="fSite" placeholder="e.g. instagram.com/yourshop" autocomplete="url"></div>
       <div class="full"><label for="fMsg">Anything I should know? (optional)</label><textarea id="fMsg" rows="4" placeholder="e.g. We have a Facebook page but no website."></textarea></div>
       <div class="full"><button class="btn" type="submit">Send request</button><div id="formMsg" role="status" class="note"></div></div>
     </form>
@@ -258,22 +410,48 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </section>
 </main>
 
-<footer><div class="wrap"><span><span class="star" aria-hidden="true">✶</span> Nodefront, websites for Chicago small businesses</span><span>Built by Leo</span></div></footer>
+<footer><div class="wrap"><span><span class="star" aria-hidden="true">✶</span> Nodefront, websites for Chicago small businesses</span><span><a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a> · Built by Leo in Chicago</span></div></footer>
+<div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="#contact" tabindex="-1">Get a free mockup</a><a class="btn ghost" href="#pricing" style="background:var(--white)" tabindex="-1">Pricing</a></div>
 
 <script>
 // Where requests go (forwarded to Leo's Gmail by Cloudflare Email Routing).
 const CONTACT_EMAIL = "hello@nodefront.com.co";
 
 const sign=document.getElementById("signName"), biz=document.getElementById("bizName");
-biz.addEventListener("input",()=>{ sign.textContent=biz.value.trim()||"Your Business"; });
+biz.addEventListener("input",()=>{ sign.textContent=biz.value.trim()||"Your Business"; const f=document.getElementById("fBiz"); if(!f.dataset.touched) f.value=biz.value.trim(); });
+document.getElementById("fBiz").addEventListener("input",e=>e.target.dataset.touched="1");
+
+// price calculator (same prices as the list above)
+const calc=document.getElementById("calc"); let pages=0;
+function total(){
+  let t=199+pages*40; calc.querySelectorAll("input[type=checkbox]:checked").forEach(c=>t+=+c.value);
+  document.getElementById("pages").textContent=pages;
+  document.getElementById("calcTotal").textContent="$"+t;
+  document.getElementById("calcYear").textContent="First year all in: $"+(t+180)+" (build plus 12 months)";
+}
+calc.addEventListener("change",total);
+calc.querySelectorAll(".stepper button").forEach(b=>b.addEventListener("click",()=>{pages=Math.max(0,Math.min(10,pages+ +b.dataset.d));total();}));
+document.getElementById("calcGo").addEventListener("click",()=>{
+  const picks=[...calc.querySelectorAll("input:checked")].map(c=>c.parentElement.textContent.trim());
+  if(pages) picks.unshift(pages+" extra page"+(pages>1?"s":""));
+  const m=document.getElementById("fMsg"); if(picks.length&&!m.value) m.value="Interested in: "+picks.join(", ")+".";
+});
+total();
+
+// mobile call-to-action bar: shows after the hero, hides at the contact form
+const mbar=document.getElementById("mbar"), hero=document.querySelector(".hero"), contact=document.getElementById("contact");
+const vis={hero:true,contact:false};
+const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target===hero?"hero":"contact"]=e.isIntersecting); const on=!vis.hero&&!vis.contact; mbar.classList.toggle("on",on); mbar.setAttribute("aria-hidden",!on); mbar.querySelectorAll("a").forEach(a=>a.tabIndex=on?0:-1);});
+io.observe(hero); io.observe(contact);
+
 
 document.getElementById("lead").addEventListener("submit",e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(), msg=document.getElementById("formMsg");
   if(!v("fName")||!v("fBiz")||!v("fPhone")){ msg.textContent="Add your name, business name and a phone number or email."; return; }
-  const body=`Name: ${v("fName")}\nBusiness: ${v("fBiz")}\nType: ${v("fType")}\nPhone/email: ${v("fPhone")}\n\n${v("fMsg")}`;
+  const body=`Name: ${v("fName")}\nBusiness: ${v("fBiz")}\nType: ${v("fType")}\nPhone/email: ${v("fPhone")}\nCurrent site: ${v("fSite")||"none"}\n\n${v("fMsg")}`;
   location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Free mockup request: "+v("fBiz"))}&body=${encodeURIComponent(body)}`;
-  msg.textContent="Your email app should open with the request filled in. Press send there to finish.";
+  msg.textContent="Your email app should open with the request filled in. Press send there to finish. If nothing opened, email hello@nodefront.com.co.";
 });
 </script>
 </body>
