@@ -255,6 +255,10 @@ function schedule(){
 
 Dash.segmented(document.getElementById("range"),v=>{P=+v;render();});
 Dash.tabs(document.querySelector(".tabs"));
+// The 7/30/90-day range only affects Overview and Website, so hide it on Today's chairs.
+const rangeEl=document.getElementById("range"), chairsPanel=document.getElementById("p2");
+const syncRange=()=>{rangeEl.style.visibility=chairsPanel.hidden?"":"hidden";};
+new MutationObserver(syncRange).observe(chairsPanel,{attributes:true,attributeFilter:["hidden"]}); syncRange();
 render(); schedule();
 </script>
 </body>
