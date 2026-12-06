@@ -243,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <a class="skip" href="#top">Skip to content</a>
 <header class="wrap bar">
   <a class="brand" href="#top" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#fff"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></span>Nodefront</a>
-  <nav aria-label="Sections"><a href="#work">Examples</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#work">Examples</a><a href="gallery/">Gallery</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <a class="btn mini" href="#contact">Free mockup</a>
 </header>
 
@@ -305,6 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <ul class="ticks"><li>Bookings, busy hours and no-shows for the barbershop</li><li>Quote requests, win rate and crew routes for the lawn company</li><li>A specials board the diner owner edits from their phone</li><li>Calls, directions and Google searches that found the site</li></ul>
         <div class="ctas"><a class="btn" href="demos/barber/dashboard/">Barber</a><a class="btn ghost" href="demos/lawn/dashboard/">Lawn &amp; snow</a><a class="btn ghost" href="demos/diner/dashboard/">Diner</a></div>
         <p class="note" style="color:#aebbb4;margin-top:14px">Want something like this for your business? Ask and I'll tell you what's possible with the tools you already use.</p>
+        <p class="note" style="color:#aebbb4;margin-top:6px">More ideas, layouts and color schemes: <a href="gallery/" style="color:#fff">see the design gallery</a>.</p>
       </div>
       <div class="shot" aria-hidden="true" inert><iframe src="demos/barber/dashboard/" title="Preview of the sample barber dashboard" loading="lazy" tabindex="-1"></iframe></div>
     </div>
@@ -531,6 +532,10 @@ document.getElementById("chkGo").addEventListener("click",()=>{
   const m=document.getElementById("fMsg"), yes=ans.filter(a=>a===true).length;
   if(ans.every(a=>a!==null)&&!m.value) m.value=`My online check score was ${yes}/6.`;
 });
+
+// From the design gallery: /?ask=<option name>#contact puts the option in the request
+(()=>{const ask=new URLSearchParams(location.search).get("ask"); const m=document.getElementById("fMsg");
+  if(ask&&!m.value) m.value=`I'd like this from your design gallery: ${ask.slice(0,120)}.`;})();
 
 // price calculator (same prices as the list above)
 const calc=document.getElementById("calc"); let pages=0;
