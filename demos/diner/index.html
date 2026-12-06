@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheffield Corner Diner (example site by Nodefront)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example restaurant website built by Nodefront. Sheffield Corner Diner is a made-up business.">
+<meta name="theme-color" content="#b3261e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3261e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff7e8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Example site. Idea: a corner diner's counter. Cream paper, cherry red, mustard, a checkered edge, and a specials board that changes every day. */
+:root{--cream:#fff7e8;--paper:#fffdf7;--red:#b3261e;--red-dk:#8f1d17;--mustard:#f2b632;--ink:#2a1a14;--mute:#6b5a50;--line:#ead9bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 "Karla",system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+a{color:var(--red)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
+.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 12px}.demo a{color:#fff;font-weight:700}
+.check{height:14px;background:repeating-conic-gradient(var(--red) 0 25%,var(--cream) 0 50%) 0 0/14px 14px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,36px)}
+.logo{font-family:"Fraunces";font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;border:5px solid var(--red);display:inline-block}
+.hdr-r{display:flex;align-items:center;gap:16px;font-weight:700;font-size:15px}
+.open{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+.open::before{content:"";width:9px;height:9px;border-radius:50%;background:#a99}
+.open.yes{color:#21692c}.open.yes::before{background:#2fa043;box-shadow:0 0 0 3px rgba(47,160,67,.2)}
+.call{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--red-dk)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.btn.mus{background:var(--mustard);color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,56px);align-items:center;padding-top:clamp(28px,5vw,60px);padding-bottom:clamp(40px,6vw,72px)}
+h1{font-size:clamp(50px,8vw,96px)}
+h1 em{font-style:italic;color:var(--red)}
+.sub{font-size:20px;color:var(--mute);margin:18px 0 26px;max-width:42ch}
+.board{background:#23302a;color:#f4f1e6;border-radius:10px;padding:24px 26px;border:10px solid #8a5a35;box-shadow:0 14px 30px rgba(42,26,20,.25);font-family:"Fraunces";transform:rotate(1deg)}
+.board .day{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);font-family:"Karla";font-weight:700}
+.board h2{font-size:34px;margin:4px 0 14px;font-weight:600}
+.board ul{list-style:none;padding:0;margin:0}
+.board li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(244,241,230,.25);font-size:19px;font-weight:600}
+.board li span:last-child{color:var(--mustard)}
+.board .so{text-decoration:line-through;opacity:.55}
+.notice{background:var(--mustard);color:var(--ink);text-align:center;font-weight:700;padding:10px 16px}
+.board small{display:block;font-family:"Karla";font-size:13px;opacity:.75;margin-top:12px}
+section{padding:clamp(52px,7vw,84px) 0}
+section h2{font-size:clamp(38px,5vw,56px);margin-bottom:12px}
+.menu-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button,.chips button{font:inherit;font-weight:700;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border-color:var(--line);font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--mustard);border-color:var(--mustard)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px;background:var(--paper);border-radius:14px;padding:12px 26px;box-shadow:0 0 0 1px var(--line)}
+.item{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item h3{font-size:21px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.item p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.item .pr{font-family:"Fraunces";font-weight:800;font-size:20px;white-space:nowrap}
+.tag{font-family:"Karla";font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.tag.pop{background:var(--red);color:#fff;box-shadow:none}
+.empty{padding:24px 0;color:var(--mute)}
+.order{background:var(--red);color:#fff}
+.order .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.order p{color:#ffe3dc;margin:6px 0 0}
+.order .btn{background:#fff;color:var(--red)}
+.order .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,56px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
+#cMsg{font-weight:700;min-height:1.5em;color:#21692c}
+.visit{background:var(--paper);border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px}
+table{border-collapse:collapse;width:100%;max-width:340px}
+td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
+.today td{font-weight:700;color:var(--red)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:6px 0 0;color:var(--mute)}
+.owner{border-top:1px solid var(--line)}
+.owner .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.owner p{margin:0;color:var(--mute);max-width:60ch}
+footer{padding:24px 0;font-size:14px;color:var(--mute)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}
+.sticky a{flex:1;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(max-width:820px){.hero .wrap,.split,.order .wrap{grid-template-columns:1fr}.call{display:none}.logo{font-size:19px}.logo i{width:24px;height:24px;border-width:4px}.open{font-size:12px}.sticky{display:flex}footer{padding-bottom:84px}form{grid-template-columns:1fr}.board{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo" role="region" aria-label="About this example">Example site made by <a href="../../">Nodefront</a>. Sheffield Corner Diner is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
+<div class="check" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="#main"><i aria-hidden="true"></i>Sheffield Corner Diner</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+17735550163">(773) 555-0163</a></div></div></header>
+
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Breakfast <em>all day</em> on the corner.</h1>
+    <p class="sub">Pancakes, patty melts and bottomless coffee since forever. Sit at the counter, grab a booth, or order ahead for pickup.</p>
+    <div class="ctas"><a class="btn" href="#order">Order pickup</a><a class="btn alt" href="#menu">See the menu</a></div>
+  </div>
+  <div class="board" role="region" aria-labelledby="spTitle">
+    <div class="day" id="spDay">Today</div>
+    <h2 id="spTitle">Today's specials</h2>
+    <ul id="specials"></ul>
+    <small>Specials change daily. Sold out = crossed off.</small>
+  </div>
+</div></div>
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+  <div class="menu-h">
+    <div><h2>Menu</h2><div class="tabs" role="tablist" aria-label="Menu sections" id="mtabs"></div></div>
+    <div class="chips" role="group" aria-label="Filter the menu" id="chips"><button type="button" data-f="v" aria-pressed="false">Vegetarian</button><button type="button" data-f="gf" aria-pressed="false">Gluten-free</button><button type="button" data-f="pop" aria-pressed="false">Most popular</button></div>
+  </div>
+  <div class="items" id="items" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="order" id="order"><div class="wrap">
+  <div><h2 style="color:#fff">Order ahead</h2><p>Pickup is ready in about 15 minutes. Delivery through the apps you already use.</p></div>
+  <div class="ctas"><a class="btn demo-link" href="#order" data-msg="the diner's own pickup ordering page (like Square or Toast)">Order pickup</a><a class="btn alt demo-link" href="#order" data-msg="the diner's DoorDash page">DoorDash</a><a class="btn alt demo-link" href="#order" data-msg="the diner's Uber Eats page">Uber Eats</a></div>
+</div></section>
+
+<section id="catering"><div class="wrap split">
+  <div><h2>Feeding a group?</h2><p>Breakfast trays, sandwich platters and coffee boxes for offices, teams and parties. Tell us the date and headcount and we'll send a price, usually the same day.</p><p>Or call <a href="tel:+17735550163">(773) 555-0163</a>.</p></div>
+  <form id="cForm" novalidate>
+    <div><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
+    <div><label for="cPhone">Phone or email</label><input id="cPhone" autocomplete="tel"></div>
+    <div><label for="cDate">Date</label><input id="cDate" type="date"></div>
+    <div><label for="cCount">How many people?</label><select id="cCount"><option>10–20</option><option>20–40</option><option>40–75</option><option>75+</option></select></div>
+    <div class="full"><label for="cNote">What are you thinking? (optional)</label><textarea id="cNote" rows="3" placeholder="e.g. Breakfast for 25 at 8:30, half vegetarian"></textarea></div>
+    <div class="full"><button class="btn" type="submit">Request a catering quote</button><div id="cMsg" role="status"></div></div>
+  </form>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <div><h2 style="font-size:40px">Hours</h2><table id="hours"><tbody>
+    <tr data-d="1"><td>Monday</td><td>7–3</td></tr><tr data-d="2"><td>Tuesday</td><td>7–3</td></tr><tr data-d="3"><td>Wednesday</td><td>7–3</td></tr><tr data-d="4"><td>Thursday</td><td>7–3</td></tr><tr data-d="5"><td>Friday</td><td>7–9</td></tr><tr data-d="6"><td>Saturday</td><td>7–9</td></tr><tr data-d="0"><td>Sunday</td><td>8–3</td></tr>
+  </tbody></table></div>
+  <div><h2 style="font-size:40px">Visit</h2><p>3300 N Sheffield Ave<br>Chicago, IL 60657</p><p>Steps from the Belmont Red, Brown and Purple Line stop. Street parking on Sheffield.</p><p><a href="#visit" class="demo-link" data-msg="Google Maps directions">Get directions</a></p></div>
+  <div><h2 style="font-size:40px">Good to know</h2>
+    <details><summary>Do you take reservations?</summary><p>For 6 or more, yes. Call us. Everyone else, walk right in; weekend brunch waits are usually 15 to 25 minutes.</p></details>
+    <details><summary>Is there a kids' menu?</summary><p>Yes, every kids' plate is $7 and comes with fruit or fries.</p></details>
+    <details><summary>Gluten-free options?</summary><p>Look for GF on the menu. Our kitchen shares a griddle, so tell your server about allergies.</p></details>
+  </div>
+</div></section>
+
+<section class="owner"><div class="wrap">
+  <p><b style="color:var(--ink)">For restaurant owners:</b> sites like this can come with a simple dashboard. Change today's specials or mark something sold out from your phone, and see which dishes people look at most.</p>
+  <a class="btn alt" href="dashboard/">See the sample dashboard</a>
+</div></section>
+</main>
+<footer><div class="wrap">Sheffield Corner Diner is an example business made by <a href="../../">Nodefront</a>. Address, phone, menu and prices are made up.</div></footer>
+<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+17735550163" style="background:var(--ink)">Call</a><a class="btn mus" href="#order">Order</a></nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2800);};
+document.querySelectorAll(".demo-link").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();toast("Example site: on a real site this opens "+a.dataset.msg+".");}));
+const HOURS={0:[8,15],1:[7,15],2:[7,15],3:[7,15],4:[7,15],5:[7,21],6:[7,21]};
+const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const now=new Date(),dow=now.getDay(),hh=now.getHours()+now.getMinutes()/60,o=HOURS[dow];
+const fmtH=h=>(h%12||12)+(h<12?" am":" pm");
+const tr=document.querySelector(`#hours tr[data-d="${dow}"]`);if(tr){tr.classList.add("today");tr.cells[0].textContent+=" (today)";}
+const b=$("openNow");
+if(hh>=o[0]&&hh<o[1]){b.textContent="Open now · until "+fmtH(o[1]);b.classList.add("yes");}
+else{const nd=hh<o[0]?dow:(dow+1)%7;b.textContent="Closed · opens "+(nd===dow?"":nd===(dow+1)%7?"tomorrow ":DN[nd]+" ")+fmtH(HOURS[nd][0]);}
+
+// specials: a different board each day. The owner dashboard shows how these get changed.
+const SPECIALS={0:[["Brunch skillet","$15"],["Banana bread French toast","$13"],["Mimosa-style OJ spritzer","$5"]],1:[["Meatloaf melt","$14"],["Split pea soup","$6"],["Peach cobbler","$6"]],2:[["Taco Tuesday omelet","$13"],["Chili, cup or bowl","$5 / $8"],["Churro waffle","$10"]],3:[["Hot turkey sandwich","$14"],["Chicken noodle soup","$6"],["Lemon pie slice","$6"]],4:[["Patty melt deluxe","$15"],["Tomato basil soup","$6"],["Black and white shake","$7"]],5:[["Lake perch basket","$17"],["Clam chowder","$7"],["Cherry pie à la mode","$7"]],6:[["Steak and eggs","$19"],["Red flannel hash","$14"],["Strawberry shortcake","$7"]]};
+$("spDay").textContent=DN[dow];
+// If the sample owner dashboard edited the board in this browser, show that version instead.
+let saved=null;try{saved=JSON.parse(localStorage.getItem("ncd-board")||"null");}catch(e){}
+if(saved&&saved.day!==new Date().toDateString())saved=null; // edits only last for the day they were made
+const board=saved&&saved.items?saved.items:SPECIALS[dow].map(([n,p],i)=>[n,p,i===2&&hh>=13]);
+board.forEach(([n,p,so])=>{const li=document.createElement("li");const a=document.createElement("span"),c=document.createElement("span");a.textContent=n;c.textContent=p;li.append(a,c);if(so){li.classList.add("so");a.textContent+=" (sold out)";}$("specials").append(li);});
+if(saved&&saved.note){const n=document.createElement("div");n.className="notice";n.setAttribute("role","status");n.textContent=saved.note;document.querySelector("header").after(n);}
+
+// menu with tabs and filters
+const MENU={
+  "Breakfast":[["Buttermilk pancakes","Three, with whipped butter and syrup",10,["v","pop"]],["Two eggs any style","Hash browns, toast, bacon or sausage",11,["gf*"]],["Denver omelet","Ham, peppers, onion, cheddar",13,["gf"]],["Veggie scramble","Spinach, mushroom, tomato, feta",12,["v","gf"]],["Chicken and waffles","Crispy thighs, hot honey",16,["pop"]],["Biscuits and gravy","Two biscuits, sausage gravy",11,[]]],
+  "Lunch":[["Patty melt","Rye, grilled onions, Swiss",14,["pop"]],["Club sandwich","Turkey, bacon, triple-decker",14,[]],["Chicago dog","Everything on it, no ketchup",7,[]],["Grilled cheese and tomato soup","Three-cheese on sourdough",11,["v"]],["Cobb salad","Chicken, egg, bacon, avocado",14,["gf"]],["Black bean burger","Pepper jack, chipotle mayo",13,["v"]]],
+  "Shakes & sides":[["Classic milkshake","Vanilla, chocolate or strawberry",7,["v","gf","pop"]],["Hash browns","Crispy, shredded",4,["v","gf"]],["Seasonal fruit cup","",5,["v","gf"]],["Bottomless coffee","Local roast",3,["v","gf"]],["Fresh-squeezed OJ","",5,["v","gf"]]]
+};
+let cur="Breakfast";const filt=new Set();
+const mt=$("mtabs");
+Object.keys(MENU).forEach((k,i)=>{const bt=document.createElement("button");bt.type="button";bt.setAttribute("role","tab");bt.setAttribute("aria-selected",i===0);bt.setAttribute("aria-controls","items");bt.tabIndex=i===0?0:-1;bt.textContent=k;
+  bt.addEventListener("click",()=>{cur=k;mt.querySelectorAll("button").forEach(x=>{x.setAttribute("aria-selected",x===bt);x.tabIndex=x===bt?0:-1;});draw();});
+  bt.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;const all=[...mt.children];const n=all[(all.indexOf(bt)+d+all.length)%all.length];n.click();n.focus();});mt.append(bt);});
+$("chips").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;const f=bt.dataset.f;filt.has(f)?filt.delete(f):filt.add(f);bt.setAttribute("aria-pressed",filt.has(f));draw();});
+function draw(){
+  const host=$("items");host.replaceChildren();host.setAttribute("aria-label",cur);
+  const list=MENU[cur].filter(([, , ,t])=>[...filt].every(f=>t.includes(f)||(f==="gf"&&t.includes("gf*"))));
+  if(!list.length){const p=document.createElement("p");p.className="empty";p.textContent="Nothing in this section matches those filters. Try another section.";host.append(p);return;}
+  list.forEach(([n,d,p,t])=>{
+    const it=document.createElement("div");it.className="item";
+    const l=document.createElement("div"),h=document.createElement("h3");h.textContent=n+" ";
+    if(t.includes("pop")){const s=document.createElement("span");s.className="tag pop";s.textContent="Popular";h.append(s);}
+    if(t.includes("v")){const s=document.createElement("span");s.className="tag";s.textContent="V";s.title="Vegetarian";h.append(s);}
+    if(t.includes("gf")||t.includes("gf*")){const s=document.createElement("span");s.className="tag";s.textContent=t.includes("gf*")?"GF on request":"GF";h.append(s);}
+    l.append(h);if(d){const pp=document.createElement("p");pp.textContent=d;l.append(pp);}
+    const pr=document.createElement("div");pr.className="pr";pr.textContent="$"+p;
+    it.append(l,pr);host.append(it);
+  });
+}
+draw();
+$("cForm").addEventListener("submit",e=>{e.preventDefault();
+  if(!$("cName").value.trim()||!$("cPhone").value.trim()){$("cMsg").style.color="var(--red)";$("cMsg").textContent="Add your name and a phone or email so we can send the quote.";return;}
+  $("cMsg").style.color="";$("cMsg").textContent="Thanks! On a real site this goes straight to the owner (example only, nothing was sent).";$("cForm").reset();});
+</script>
+</body>
+</html>

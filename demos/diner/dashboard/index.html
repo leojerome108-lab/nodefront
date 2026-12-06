@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner dashboard (sample data) · Sheffield Corner Diner example</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example owner dashboard for a made-up diner, built by Nodefront. All numbers are sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3261e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff7e8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/dash.css">
+<style>
+:root{--accent:#b3261e}
+.who .logo{background:#b3261e}
+.ed{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+@media(max-width:900px){.ed{grid-template-columns:1fr}}
+.sp-row{display:grid;grid-template-columns:1fr 90px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid)}
+.sp-row input[type=text]{width:100%;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--grid)}
+.sp-row input[type=text]:focus{outline:2px solid var(--accent);border-color:transparent}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:var(--accent)}
+.field{margin:14px 0 0}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.field input{width:100%;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--grid)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.preview{background:#23302a;color:#f4f1e6;border-radius:10px;padding:20px 22px;border:8px solid #8a5a35;font-family:Georgia,serif}
+.preview .d{font:700 12px var(--font);letter-spacing:.12em;text-transform:uppercase;color:#f2b632}
+.preview h3{font-size:24px;margin:4px 0 10px}
+.preview ul{list-style:none;margin:0;padding:0}
+.preview li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(244,241,230,.25);font-size:16px}
+.preview li span:last-child{color:#f2b632}
+.preview .so{text-decoration:line-through;opacity:.55}
+.pnote{background:#f2b632;color:#2a1a14;font-weight:700;font-size:13px;text-align:center;padding:8px;border-radius:6px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><div class="sample" role="note"><b>Sample dashboard.</b> Sheffield Corner Diner is a made-up business and every number here is sample data. It shows the kind of owner view <a href="../../../">Nodefront</a> can set up.</div></header>
+
+<main class="app">
+  <div class="top">
+    <div class="who"><div class="logo" aria-hidden="true">SC</div><div><h1>Sheffield Corner Diner</h1><p id="asof">Owner dashboard</p></div></div>
+    <div class="filters">
+      <div class="seg" id="range" role="group" aria-label="Date range"><button type="button" data-v="7" aria-pressed="false">7 days</button><button type="button" data-v="30" aria-pressed="true">30 days</button><button type="button" data-v="90" aria-pressed="false">90 days</button></div>
+      <a class="back" href="../">← Example site</a>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Specials board</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Website</button>
+  </div>
+
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="grid" id="g1"></div></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <div class="ed">
+      <section class="card">
+        <div class="card-h"><div><h2>Edit today's specials</h2><p>Change a dish, a price, or mark it sold out. On a real setup the website updates as soon as you save.</p></div></div>
+        <div id="spRows"></div>
+        <div class="field"><label for="note">Notice banner (optional)</label><input id="note" type="text" maxlength="80" placeholder="e.g. Closing at 1 pm today for a private event"></div>
+        <div class="acts"><button class="btn-sm" type="button" id="save">Save to the website</button><button class="btn-sm ghost" type="button" id="reset">Reset</button><a class="btn-sm ghost" href="../" style="text-decoration:none;display:inline-flex;align-items:center">View the site</a></div>
+        <p class="muted" style="font-size:12px;margin:12px 0 0">Demo: changes save only in this browser, so you can open the example site and see them.</p>
+      </section>
+      <section class="card"><div class="card-h"><div><h2>Live preview</h2><p>How the board looks on the site</p></div></div><div id="pv"></div></section>
+    </div>
+  </div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><div class="grid" id="g3"></div></div>
+
+  <p class="foot">Sample data for a made-up diner. On a real site, order numbers would come from the restaurant's ordering system (Square, Toast and so on) and site numbers from Google's free tools. <a href="../">Back to the example site</a> · <a href="../../../">Nodefront home</a></p>
+</main>
+
+<script src="../../assets/dash.js"></script>
+<script>
+const {money,num,pct,h}=Dash;
+const C={s1:"#257de0",s2:"#f47230",s3:"#00b894",s4:"#f2a600",s5:"#ee7fac",accent:"#b3261e"};
+const R=Dash.rng(3300);
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DFULL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const HOURS={0:[8,15],1:[7,15],2:[7,15],3:[7,15],4:[7,15],5:[7,21],6:[7,21]};
+const DOW_W={0:1.35,1:.7,2:.72,3:.75,4:.8,5:1.05,6:1.45};
+const DISHES=[["Buttermilk pancakes",.15],["Two eggs any style",.14],["Chicken and waffles",.1],["Patty melt",.1],["Denver omelet",.08],["Club sandwich",.08],["Biscuits and gravy",.07],["Grilled cheese and tomato soup",.07],["Veggie scramble",.06],["Black bean burger",.05],["Cobb salad",.05],["Chicago dog",.05]];
+const pick=w=>{let r=R()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){if((r-=w[i])<0)return i;}return w.length-1;};
+const today=new Date();today.setHours(0,0,0,0);
+const days=[];
+for(let k=179;k>=0;k--){
+  const d=new Date(today);d.setDate(d.getDate()-k);const dow=d.getDay(),t=(179-k)/179,[o,c]=HOURS[dow];
+  const orders=Math.round(95*DOW_W[dow]*(1+.18*t)*(.85+R()*.3));
+  const day={date:d,dow,label:MN[d.getMonth()]+" "+d.getDate(),dine:0,pickup:0,deliv:0,rev:0,covers:0,dish:new Array(DISHES.length).fill(0),hour:{},views:0,menuViews:0,orderClicks:0,calls:0,dirs:0};
+  for(let i=0;i<orders;i++){
+    const ch=pick([.62-.12*t,.2+.08*t,.18+.04*t]);
+    const party=ch===0?1+Math.floor(R()*3.2):1+Math.floor(R()*2);
+    const check=(ch===2?24:16)*party*(.8+R()*.45);
+    if(ch===0)day.dine++;else if(ch===1)day.pickup++;else day.deliv++;
+    day.covers+=party;day.rev+=check;day.dish[pick(DISHES.map(x=>x[1]))]+=party;
+    const span=c-o;const hw=Array.from({length:span},(_,j)=>{const hr=o+j;return .4+(hr>=8&&hr<11?(dow===0||dow===6?1.6:1):0)+(hr>=11&&hr<14?1.1:0)+(hr>=17&&hr<20?.9:0);});
+    const hr=o+pick(hw);day.hour[hr]=(day.hour[hr]||0)+1;
+  }
+  day.rev=Math.round(day.rev);
+  day.views=Math.round(140*DOW_W[dow]*(1+.4*t)*(.8+R()*.4));
+  day.menuViews=Math.round(day.views*(.55+R()*.1));day.orderClicks=Math.round(day.views*(.12+R()*.05));
+  day.calls=Math.round(day.views*(.04+R()*.02));day.dirs=Math.round(day.views*(.08+R()*.03));
+  days.push(day);
+}
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0), ch=(c,p)=>p?(c-p)/p:0;
+const buckets=(sl,P)=>{if(P<=30)return sl.map(d=>({label:P===7?DN[d.dow]+" "+d.date.getDate():d.label,days:[d]}));const o=[];for(let i=0;i<sl.length;i+=7){const g=sl.slice(i,i+7);o.push({label:"Wk of "+g[0].label,days:g});}return o;};
+const trend12=(sl,f)=>{const o=[];for(let i=0;i<12;i++){const a=Math.floor(i*sl.length/12),b=Math.floor((i+1)*sl.length/12);o.push(sum(sl.slice(a,Math.max(b,a+1)),f));}return o;};
+const orders=d=>d.dine+d.pickup+d.deliv, online=d=>d.pickup+d.deliv;
+let P=30;
+function render(){
+  const cur=days.slice(-P),prev=days.slice(-2*P,-P),B=buckets(cur,P);
+  document.getElementById("asof").textContent=`Owner dashboard · ${cur[0].label} – ${cur[cur.length-1].label}`;
+  const g1=document.getElementById("g1");g1.replaceChildren();
+  const rv=sum(cur,d=>d.rev),rp=sum(prev,d=>d.rev),cv=sum(cur,d=>d.covers),cvp=sum(prev,d=>d.covers);
+  const ac=rv/sum(cur,orders),acp=rp/sum(prev,orders),os=sum(cur,online)/sum(cur,orders),osp=sum(prev,online)/sum(prev,orders);
+  Dash.stat(g1,{label:"Sales",value:money(rv),delta:ch(rv,rp),trend:trend12(cur,d=>d.rev),color:C.accent});
+  Dash.stat(g1,{label:"Guests served",value:num(cv),delta:ch(cv,cvp),trend:trend12(cur,d=>d.covers),color:C.accent});
+  Dash.stat(g1,{label:"Average order",value:money(ac,2),delta:ch(ac,acp),trend:trend12(cur,d=>d.rev/Math.max(1,orders(d))),color:C.accent});
+  Dash.stat(g1,{label:"Orders placed online",value:pct(os),delta:ch(os,osp),trend:trend12(cur,online),color:C.accent});
+  const S=[{name:"Dine-in",color:C.s1,f:d=>d.dine},{name:"Pickup",color:C.s2,f:d=>d.pickup},{name:"Delivery",color:C.s3,f:d=>d.deliv}];
+  Dash.card(g1,{title:"Orders by type",sub:P===90?"Per week":"Per day",cls:"span8",legend:S.map(x=>({label:x.name,color:x.color})),
+    draw:b=>Dash.columns(b,{labels:B.map(x=>x.label),series:S.map(x=>({name:x.name,color:x.color,values:B.map(bk=>sum(bk.days,x.f))})),height:240}),
+    table:()=>({head:["Period",...S.map(x=>x.name),"Total"],rows:B.map(bk=>[bk.label,...S.map(x=>num(sum(bk.days,x.f))),num(sum(bk.days,orders))])})});
+  const dishes=DISHES.map(([n],i)=>({label:n,value:sum(cur,d=>d.dish[i])})).sort((a,b)=>b.value-a.value).slice(0,8);
+  Dash.card(g1,{title:"Top dishes",sub:"Plates sold in this period",cls:"span4",draw:b=>Dash.hbars(b,{items:dishes,color:C.accent}),
+    table:()=>({head:["Dish","Plates"],rows:dishes.map(x=>[x.label,num(x.value)])})});
+  const order=[1,2,3,4,5,6,0],cols=[];for(let hr=7;hr<21;hr++)cols.push(hr);
+  const hv=order.map(dw=>cols.map(hr=>sum(cur,d=>d.dow===dw?(d.hour[hr]||0):0)));
+  const hl=hr=>(hr%12||12)+(hr<12?"a":"p");
+  Dash.card(g1,{title:"Busiest hours",sub:"Orders by day and hour · open late Friday and Saturday",cls:"span12",
+    draw:b=>Dash.heat(b,{rows:order.map(d=>DN[d]),cols:cols.map(hl),values:hv,unit:"Orders"}),
+    table:()=>({head:["Day",...cols.map(hl)],rows:order.map((d,i)=>[DN[d],...hv[i].map(num)])})});
+  // website
+  const g3=document.getElementById("g3");g3.replaceChildren();
+  const v=sum(cur,d=>d.views),vp=sum(prev,d=>d.views),oc=sum(cur,d=>d.orderClicks),ocp=sum(prev,d=>d.orderClicks),cl=sum(cur,d=>d.calls),clp=sum(prev,d=>d.calls),dr=sum(cur,d=>d.dirs),drp=sum(prev,d=>d.dirs);
+  Dash.stat(g3,{label:"Site visits",value:num(v),delta:ch(v,vp),trend:trend12(cur,d=>d.views),color:C.accent});
+  Dash.stat(g3,{label:"Taps on Order",value:num(oc),delta:ch(oc,ocp),trend:trend12(cur,d=>d.orderClicks),color:C.accent});
+  Dash.stat(g3,{label:"Calls from the site",value:num(cl),delta:ch(cl,clp),trend:trend12(cur,d=>d.calls),color:C.accent});
+  Dash.stat(g3,{label:"Direction requests",value:num(dr),delta:ch(dr,drp),trend:trend12(cur,d=>d.dirs),color:C.accent});
+  Dash.card(g3,{title:"Site visits",sub:P===90?"Per week":"Per day",cls:"span8",
+    draw:b=>Dash.line(b,{labels:B.map(x=>x.label),series:[{name:"Visits",color:C.accent,values:B.map(x=>sum(x.days,d=>d.views))}]}),
+    table:()=>({head:["Period","Visits","Taps on Order"],rows:B.map(x=>[x.label,num(sum(x.days,d=>d.views)),num(sum(x.days,d=>d.orderClicks))])})});
+  const seen=[["Today's specials",.34],["Breakfast menu",.27],["Lunch menu",.18],["Hours",.12],["Catering",.05],["Shakes & sides",.04]].map(([l,s])=>({label:l,value:Math.round(v*s)}));
+  Dash.card(g3,{title:"What people look at",sub:"Most viewed parts of the site",cls:"span4",draw:b=>Dash.hbars(b,{items:seen,color:C.accent}),
+    table:()=>({head:["Section","Views"],rows:seen.map(x=>[x.label,num(x.value)])})});
+}
+
+// ---------- specials board editor (demo: saves only in this browser) ----------
+const DEF={0:[["Brunch skillet","$15"],["Banana bread French toast","$13"],["Mimosa-style OJ spritzer","$5"]],1:[["Meatloaf melt","$14"],["Split pea soup","$6"],["Peach cobbler","$6"]],2:[["Taco Tuesday omelet","$13"],["Chili, cup or bowl","$5 / $8"],["Churro waffle","$10"]],3:[["Hot turkey sandwich","$14"],["Chicken noodle soup","$6"],["Lemon pie slice","$6"]],4:[["Patty melt deluxe","$15"],["Tomato basil soup","$6"],["Black and white shake","$7"]],5:[["Lake perch basket","$17"],["Clam chowder","$7"],["Cherry pie à la mode","$7"]],6:[["Steak and eggs","$19"],["Red flannel hash","$14"],["Strawberry shortcake","$7"]]};
+const dow=new Date().getDay();
+let saved=null;try{saved=JSON.parse(localStorage.getItem("ncd-board")||"null");}catch(e){}
+if(saved&&saved.day!==new Date().toDateString())saved=null;
+let items=saved&&saved.items?saved.items:DEF[dow].map(([n,p])=>[n,p,false]);
+const rows=document.getElementById("spRows"),note=document.getElementById("note");
+note.value=saved&&saved.note||"";
+function edRows(){
+  rows.replaceChildren();
+  items.forEach((it,i)=>{
+    const r=h("div",{class:"sp-row"},rows);
+    const n=h("input",{type:"text","aria-label":"Special "+(i+1)+" name",maxlength:40},r);n.value=it[0];
+    const p=h("input",{type:"text","aria-label":"Special "+(i+1)+" price",maxlength:10},r);p.value=it[1];
+    const l=h("label",{class:"sw"},r),c=h("input",{type:"checkbox"},l);c.checked=!!it[2];l.append("Sold out");
+    n.addEventListener("input",()=>{it[0]=n.value;preview();});p.addEventListener("input",()=>{it[1]=p.value;preview();});c.addEventListener("change",()=>{it[2]=c.checked;preview();});
+  });
+}
+function preview(){
+  const pv=document.getElementById("pv");pv.replaceChildren();
+  if(note.value.trim())h("div",{class:"pnote"},pv,note.value.trim());
+  const b=h("div",{class:"preview"},pv);h("div",{class:"d"},b,DFULL[dow]);h("h3",{},b,"Today's specials");
+  const ul=h("ul",{},b);items.forEach(([n,p,so])=>{const li=h("li",{class:so?"so":""},ul);h("span",{},li,n+(so?" (sold out)":""));h("span",{},li,p);});
+}
+note.addEventListener("input",preview);
+document.getElementById("save").addEventListener("click",()=>{try{localStorage.setItem("ncd-board",JSON.stringify({day:new Date().toDateString(),items,note:note.value.trim()}));}catch(e){}Dash.toast("Saved. Open the example site to see your board (demo: this browser only).");});
+document.getElementById("reset").addEventListener("click",()=>{try{localStorage.removeItem("ncd-board");}catch(e){}items=DEF[dow].map(([n,p])=>[n,p,false]);note.value="";edRows();preview();Dash.toast("Board reset to today's defaults.");});
+edRows();preview();
+
+Dash.segmented(document.getElementById("range"),v=>{P=+v;render();});
+Dash.tabs(document.querySelector(".tabs"));
+render();
+</script>
+</body>
+</html>
