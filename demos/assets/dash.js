@@ -93,6 +93,7 @@ const Dash = (() => {
         body.hidden = on; leg.hidden = on; tbl.hidden = !on; if (on) renderTable();
       });
     }
+    for (let i = cards.length - 1; i >= 0; i--) if (!cards[i].el.isConnected) cards.splice(i, 1);
     cards.push(api); requestAnimationFrame(() => api.redraw());
     return api;
   }
