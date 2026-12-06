@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup builder · Nodefront</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Cg stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M9 9l14 7M9 23l14-7M9 9v14'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3Ccircle cx='9' cy='23' r='3.4'/%3E%3Ccircle cx='23' cy='16' r='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+<style>
+/* Nodefront mockup builder. Leo fills in a business's public info and gets an instant homepage mockup
+   to show on his phone or text as a link. Everything lives in the link; nothing is stored anywhere. */
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Archivo",system-ui,sans-serif;color:#15201b;background:#f3f2ee}
+:focus-visible{outline:3px solid #9cccea;outline-offset:2px}
+.builder{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+.builder h1{font-variation-settings:"wdth" 72;font-size:40px;line-height:1;margin:8px 0 6px}
+.builder p.lead{color:#58625d;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:8px;border:2px solid #c9c6bd;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#0b5d3b;outline:none}
+.hint{font-size:13px;color:#58625d;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:0;background:#0b5d3b;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:#15201b;box-shadow:inset 0 0 0 2px #15201b}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.out{margin-top:16px;font-size:14px;word-break:break-all;color:#58625d}
+/* ---------- the mockup itself ---------- */
+.mk{--c:#0b5d3b;--c2:#f2b632;--c2ink:#15201b;--bg:#fff;--ink:#15201b;--mute:#5b625e;--soft:#f1f3f0;--hf:"Archivo";--hv:"wdth" 72;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.mk[data-t="barber"]{--c:#18243f;--c2:#c8102e;--c2ink:#fff;--soft:#f7f7f5}
+.mk[data-t="salon"]{--c:#6b2d5c;--c2:#e2a1b8;--soft:#fbf3f6;--hf:"Fraunces";--hv:normal}
+.mk[data-t="home"]{--c:#2f6b2f;--c2:#f28c28;--bg:#f4f8ef;--soft:#e1ecd6;--hf:"Bricolage Grotesque";--hv:"opsz" 96}
+.mk[data-t="food"]{--c:#b3261e;--c2:#f2b632;--bg:#fff7e8;--soft:#fdecd2;--hf:"Fraunces";--hv:normal}
+.mk[data-t="shop"]{--c:#1f4f86;--c2:#f2b632;--soft:#eef3f9}
+.mk h1,.mk h2,.mk h3{font-family:var(--hf),Georgia,serif;font-variation-settings:var(--hv);font-weight:800;line-height:1.02;margin:0}
+.mk .bar{background:#15201b;color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.mk .bar a{color:#fff;font-weight:700}
+.mk .w{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+.mk header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+.mk .logo{font-family:var(--hf),Georgia,serif;font-variation-settings:var(--hv);font-weight:800;font-size:24px;display:flex;align-items:center;gap:10px}
+.mk .logo i{width:34px;height:34px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px}
+.mk .tel{font-weight:700;color:var(--c);text-decoration:none}
+.mk .hero{background:var(--soft)}
+.mk .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,56px);align-items:center;padding-top:clamp(34px,6vw,72px);padding-bottom:clamp(34px,6vw,72px)}
+.mk .hero h1{font-size:clamp(40px,5.6vw,72px)}
+.mk .hero p{font-size:19px;color:var(--mute);margin:16px 0 24px;max-width:42ch}
+.mk .b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}
+.mk .b.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.mk .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.mk .card{background:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--c)}
+.mk .card h2{font-size:30px;margin-bottom:8px}
+.mk .li{display:flex;align-items:baseline;gap:8px;padding:8px 0;font-weight:600}
+.mk .li .d{flex:1;border-bottom:2px dotted #c3c7cc;transform:translateY(-4px)}
+.mk .li b{font-family:var(--hf),Georgia,serif;font-variation-settings:var(--hv);font-size:21px}
+.mk section{padding:clamp(44px,7vw,80px) 0}
+.mk section h2{font-size:clamp(34px,5vw,52px);margin-bottom:16px}
+.mk .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.mk .why h3{font-size:22px;margin-bottom:6px}
+.mk .why p{margin:0;color:var(--mute)}
+.mk .info{background:var(--c);color:#fff}
+.mk .info .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px}
+.mk .info h2{font-size:38px;color:#fff}
+.mk .info a{color:#fff}
+.mk table{border-collapse:collapse;width:100%;max-width:320px}
+.mk td{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.2)}.mk td:last-child{text-align:right}
+.mk footer{padding:22px 0 90px;font-size:14px;color:var(--mute)}
+.mk .sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}
+.mk .sticky a{flex:1;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.mk .edit{position:fixed;right:14px;bottom:14px;z-index:6;background:#15201b;color:#fff;border-radius:999px;padding:10px 16px;font:700 14px system-ui;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.mk .hero .w{grid-template-columns:1fr}.mk .tel{display:none}.mk .sticky{display:flex}.mk .edit{bottom:76px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const P=new URLSearchParams(location.search);
+const TYPES={barber:"Barbershop",salon:"Salon or beauty",home:"Home services",food:"Restaurant or cafe",shop:"Shop or boutique"};
+const DEF={
+  barber:{tag:"Fresh cuts in {hood}.",sub:"Walk-ins welcome, appointments when you'd rather not wait.",svc:"Haircut, $30\nSkin fade, $35\nBeard trim, $20\nKids cut, $22",cta:"Book a chair",list:"Prices",why:[["Walk-ins welcome","Stop by anytime we're open, or book ahead."],["Every style","Fades, tapers, scissor cuts, beards."],["Easy to find","Right in {hood}, open {daysShort}."]]},
+  salon:{tag:"Hair, color and care in {hood}.",sub:"Cuts, color and treatments by people who listen.",svc:"Women's cut, $55\nMen's cut, $35\nColor, from $90\nBlowout, $40",cta:"Book online",list:"Services",why:[["Book in seconds","Pick a time online, day or night."],["Real consultations","We talk it through before we start."],["Right in {hood}","Easy to get to, easy to come back."]]},
+  home:{tag:"{svc1} you can count on, all over {hood}.",sub:"Free quotes, fast replies and crews that show up when they say.",svc:"Lawn mowing, from $45\nGutter cleaning, from $120\nSnow removal, from $60\nSpring cleanup, from $160",cta:"Get a free quote",list:"Services",why:[["Free quotes","Tell us about the job, get a price the same day."],["Local crew","We work {hood} and nearby."],["Shows up on time","We say when we will be there, and we are."]]},
+  food:{tag:"Your neighborhood spot in {hood}.",sub:"Good food, friendly faces, and an easy way to order ahead.",svc:"Breakfast plate, $12\nHouse burger, $14\nSoup of the day, $6\nMilkshake, $7",cta:"Order pickup",list:"Favorites",why:[["Order ahead","Pickup ready in about 15 minutes."],["Made fresh","Cooked to order, every time."],["Groups welcome","Ask about catering and parties."]]},
+  shop:{tag:"Shop local in {hood}.",sub:"Hand-picked goods, friendly help, and something new every week.",svc:"New arrivals weekly\nGift cards\nLocal makers\nFree gift wrap",cta:"Plan a visit",list:"What we carry",why:[["Hand-picked","Things you won't find at the big stores."],["Gifts made easy","Gift cards and free wrapping."],["In {hood}","Stop in and say hi."]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const root=document.getElementById("root");
+
+if(P.get("n")) mockup(); else builder();
+
+function builder(){
+  document.title="Mockup builder · Nodefront";
+  root.innerHTML=`<main class="builder">
+  <a href="/" style="color:#0b5d3b;font-weight:700;text-decoration:none">← Nodefront</a>
+  <h1>Instant mockup</h1>
+  <p class="lead">Fill in a business's public info and get a homepage mockup to show on your phone or text as a link. Nothing is saved; everything is in the link.</p>
+  <form id="f" class="grid">
+    <div class="full"><label for="n">Business name</label><input id="n" required maxlength="40" placeholder="e.g. Lincoln Square Barbers"></div>
+    <div><label for="t">Type</label><select id="t">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+    <div><label for="h">Neighborhood</label><input id="h" maxlength="30" placeholder="e.g. Lincoln Square"></div>
+    <div><label for="p">Phone</label><input id="p" maxlength="20" placeholder="(773) 555-0100" inputmode="tel"></div>
+    <div><label for="a">Street address (optional)</label><input id="a" maxlength="60" placeholder="e.g. 4700 N Western Ave"></div>
+    <div class="full"><label for="s">Services and prices, one per line</label><textarea id="s" rows="4"></textarea><div class="hint">Use "name, price". Leave the examples if you don't know them yet.</div></div>
+    <div class="full"><label for="o">Hours</label><input id="o" maxlength="80" placeholder="Tue–Sat 10–7, Sun 10–3"></div>
+    <div class="full row"><button class="btn" type="submit">Make the mockup</button><button class="btn ghost" type="button" id="copy">Copy link</button></div>
+    <div class="full out" id="out" role="status"></div>
+  </form></main>`;
+  const $=id=>document.getElementById(id);
+  const fill=()=>{ if(!$("s").dataset.touched) $("s").value=DEF[$("t").value].svc; };
+  $("s").addEventListener("input",()=>$("s").dataset.touched="1");
+  $("t").addEventListener("change",fill); fill();
+  const link=()=>{const q=new URLSearchParams();["n","t","h","p","a","s","o"].forEach(k=>{const v=$(k).value.trim();if(v)q.set(k,v);});return location.origin+location.pathname+"?"+q.toString();};
+  $("f").addEventListener("submit",e=>{e.preventDefault();if(!$("n").value.trim()){$("out").textContent="Add the business name first.";$("n").focus();return;}location.href=link();});
+  $("copy").addEventListener("click",async()=>{if(!$("n").value.trim()){$("out").textContent="Add the business name first.";return;}const l=link();try{await navigator.clipboard.writeText(l);$("out").textContent="Copied: "+l;}catch(e){$("out").textContent=l;}});
+}
+
+function mockup(){
+  const t=DEF[P.get("t")]?P.get("t"):"barber", d=DEF[t];
+  const name=P.get("n").slice(0,40), hood=(P.get("h")||"Chicago").slice(0,30), phone=(P.get("p")||"").slice(0,20), addr=(P.get("a")||"").slice(0,60), hours=(P.get("o")||"").slice(0,80);
+  const svc=(P.get("s")||d.svc).split("\n").map(l=>l.trim()).filter(Boolean).slice(0,8).map(l=>{const i=l.lastIndexOf(",");return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:[l,""];});
+  const fillT=s=>s.replace("{hood}",hood).replace("{svc1}",svc[0]?svc[0][0]:"Service").replace("{daysShort}",hours?hours.split(",")[0]:"most days");
+  const initials=name.split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"•";
+  const tel=phone.replace(/[^\d+]/g,"");
+  document.title=name+" · mockup by Nodefront";
+  const hoursRows=hours?hours.split(/[,;]/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(\S+)\s+(.*)$/);return `<tr><td>${esc(m?m[1]:x)}</td><td>${esc(m?m[2]:"")}</td></tr>`;}).join(""):"<tr><td>Hours</td><td>Coming soon</td></tr>";
+  root.innerHTML=`<div class="mk" data-t="${t}">
+  <div class="bar" role="region" aria-label="About this mockup">Homepage mockup for ${esc(name)}, made by <a href="/">Nodefront</a>. Not live yet: your real photos, prices and hours go in before launch.</div>
+  <header><div class="w"><div class="logo"><i aria-hidden="true">${esc(initials)}</i>${esc(name)}</div>${phone?`<a class="tel" href="tel:${esc(tel)}">${esc(phone)}</a>`:""}</div></header>
+  <main>
+  <div class="hero"><div class="w">
+    <div><h1>${esc(fillT(d.tag))}</h1><p>${esc(d.sub)}</p><div class="ctas"><a class="b" href="#info">${esc(d.cta)}</a>${phone?`<a class="b alt" href="tel:${esc(tel)}">Call ${esc(phone)}</a>`:""}</div></div>
+    <div class="card"><h2>${esc(d.list)}</h2>${svc.map(([a,b])=>`<div class="li"><span>${esc(a)}</span><span class="d"></span><b>${esc(b)}</b></div>`).join("")}</div>
+  </div></div>
+  <section><div class="w"><h2>Why ${esc(name)}</h2><div class="why">${d.why.map(([a,b])=>`<div><h3>${esc(fillT(a))}</h3><p>${esc(fillT(b))}</p></div>`).join("")}</div></div></section>
+  <section class="info" id="info"><div class="w">
+    <div><h2>Hours</h2><table><tbody>${hoursRows}</tbody></table></div>
+    <div><h2>Visit</h2><p>${addr?esc(addr)+"<br>":""}${esc(hood)}, Chicago</p></div>
+    <div><h2>Contact</h2><p>${phone?`<a href="tel:${esc(tel)}">${esc(phone)}</a>`:"Phone coming soon"}</p><p>Tap to call, tap for directions, and a ${esc(d.cta.toLowerCase())} button that's always in reach.</p></div>
+  </div></section>
+  </main>
+  <footer><div class="w">Mockup by Nodefront · nodefront.com.co · $199 to build, $15/month to keep it running. Free until you decide.</div></footer>
+  ${phone?`<nav class="sticky" aria-label="Quick actions"><a class="b" href="tel:${esc(tel)}">Call</a><a class="b" href="#info" style="background:var(--c2);color:var(--c2ink)">${esc(d.cta)}</a></nav>`:""}
+  <nav aria-label="Mockup tools"><a class="edit" href="${location.pathname}">Make another</a></nav>
+  </div>`;
+}
+</script>
+</body>
+</html>

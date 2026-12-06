@@ -8,6 +8,7 @@ Live at https://nodefront.com.co (GitHub Pages from `main`; the `CNAME` file hol
 - `demos/barber/`, `demos/lawn/`: example sites for made-up businesses, labeled as examples.
 - `demos/diner/`: restaurant example; its dashboard has a specials editor that saves to the browser and shows on the demo site.
 - `demos/barber/dashboard/`, `demos/lawn/dashboard/`, `demos/diner/dashboard/`: sample owner dashboards for those demos (all made-up data).
+- `mockup/`: instant mockup builder for walk-in sales. Type a business's public info, get a themed homepage link to show or text them. Nothing is stored; it all lives in the link. Not linked from the site.
 - `demos/assets/dash.js`, `dash.css`: the small chart kit the dashboards share (no libraries).
 - `404.html`, `robots.txt`, `sitemap.xml`: not-found page and search engine files.
 - Founder photo: add `leo.jpg` and swap the placeholder in the "Meet the founder" section (see the comment there).

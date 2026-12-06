@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /demos/
+Disallow: /mockup/
 
 Sitemap: https://nodefront.com.co/sitemap.xml
