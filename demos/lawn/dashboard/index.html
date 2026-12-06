@@ -124,7 +124,7 @@ const reqs=sl=>sl.flatMap(d=>d.reqs);
 function buckets(sl,P){
   if(P===30) return sl.map(d=>({label:MN[d.m]+" "+d.date.getDate(),days:[d]}));
   if(P===90){const o=[];for(let i=0;i<sl.length;i+=7){const g=sl.slice(i,i+7);o.push({label:MN[g[0].m]+" "+g[0].date.getDate(),days:g});}return o;}
-  const o=[];sl.forEach(d=>{const k=d.date.getFullYear()+"-"+d.m;let b=o[o.length-1];if(!b||b.k!==k){b={k,label:MN[d.m],days:[]};o.push(b);}b.days.push(d);});return o;
+  const o=[];sl.forEach(d=>{const k=d.date.getFullYear()+"-"+d.m;let b=o[o.length-1];if(!b||b.k!==k){b={k,label:MN[d.m]+(!o.length||d.m===0?" '"+String(d.date.getFullYear()).slice(2):""),days:[]};o.push(b);}b.days.push(d);});return o;
 }
 const trend12=(sl,f)=>{const o=[];for(let i=0;i<12;i++){const a=Math.floor(i*sl.length/12),b=Math.floor((i+1)*sl.length/12);o.push(sum(sl.slice(a,Math.max(b,a+1)),f));}return o;};
 
