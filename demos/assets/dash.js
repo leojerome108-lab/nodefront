@@ -157,7 +157,7 @@ const Dash = (() => {
     });
     const cross = s("line", { y1: m.t, y2: m.t + ph, stroke: css("--axis"), visibility: "hidden" }, svg);
     const dots = series.map(sr => s("circle", { r: 4, fill: sr.color, stroke: "#fff", "stroke-width": 2, visibility: "hidden" }, svg));
-    const ov = s("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "transparent", tabindex: 0, "aria-label": "Use left and right arrows to read values" }, svg);
+    const ov = s("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "transparent", tabindex: 0, role: "img", "aria-label": series.map(x => x.name).join(" and ") + ". Use left and right arrows to read values" }, svg);
     let idx = n - 1;
     const show = (i, cx, cy) => {
       idx = Math.max(0, Math.min(n - 1, i));
@@ -210,7 +210,7 @@ const Dash = (() => {
       const t = h("div", { class: "t" }, row), b = h("div", { class: "b" }, t);
       b.style.width = Math.max(0.5, (it.value / mx) * 100) + "%"; b.style.background = it.color || color;
       h("div", { class: "v" }, row, fmt(it.value));
-      if (it.note) { t.tabIndex = 0; t.setAttribute("aria-label", it.label + ": " + fmt(it.value) + ", " + it.note); bindTip(t, () => ({ title: it.label, rows: [{ label: it.note, value: fmt(it.value) }] })); }
+      if (it.note) { t.tabIndex = 0; t.setAttribute("role", "img"); t.setAttribute("aria-label", it.label + ": " + fmt(it.value) + ", " + it.note); bindTip(t, () => ({ title: it.label, rows: [{ label: it.note, value: fmt(it.value) }] })); }
     });
     return g;
   }
@@ -238,13 +238,15 @@ const Dash = (() => {
   }
 
   // ---------- segmented bar (one whole, split into parts) ----------
+  // relative luminance; fills lighter than ~0.18 get near-black labels for contrast
+  function lum(hex) { const c = hex.replace("#", "").match(/../g).map(x => { const v = parseInt(x, 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
   function segbar(host, { parts, fmt = num, darkText = [] }) {
     const total = parts.reduce((a, p) => a + p.value, 0) || 1;
     const bar = h("div", { class: "segbar", role: "img", "aria-label": parts.map(p => `${p.label} ${fmt(p.value)} (${pct(p.value / total)})`).join(", ") }, host);
     const W = host.clientWidth || 300;
     parts.forEach(p => {
       if (p.value <= 0) return;
-      const d = h("div", { class: darkText.includes(p.color) ? "dark" : "" }, bar);
+      const d = h("div", { class: darkText.includes(p.color) || lum(p.color) > 0.18 ? "dark" : "" }, bar);
       d.style.flex = String(p.value); d.style.background = p.color;
       const share = p.value / total;
       if (share * W > 44) d.textContent = pct(share);

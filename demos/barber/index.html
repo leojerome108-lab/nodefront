@@ -39,7 +39,8 @@ h1{font-size:clamp(60px,10vw,120px)}
 .sub{font-size:19px;color:var(--mute);margin:18px 0 24px;max-width:40ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn:hover{background:#a50d26}
-.btn.alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);margin-left:8px}
+.btn.alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
 .btn.alt:hover{background:var(--navy);color:#fff}
 .btn:disabled{background:#c9cdd6;cursor:not-allowed}
 .board{background:#fff;border:3px solid var(--navy);border-radius:4px;padding:22px 24px;box-shadow:8px 8px 0 var(--navy)}
@@ -107,13 +108,13 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 .sticky a{flex:1;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
-@media(max-width:760px){.call,.open{display:none}.hero .wrap,.faq{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}.btn.alt{margin-left:0;margin-top:10px}.two{grid-template-columns:1fr}}
+@media(max-width:760px){.call{display:none}.open{font-size:12px}.logo{font-size:22px}.hero .wrap,.faq{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo">Example site made by <a href="../../">Nodefront</a>. Northbound Barber Co. is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
+<div class="demo" role="region" aria-label="About this example">Example site made by <a href="../../">Nodefront</a>. Northbound Barber Co. is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <div class="pole" aria-hidden="true"></div>
 <header><div class="wrap"><a class="logo" href="#main">Northbound Barber Co.</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+13125550142">(312) 555-0142</a></div></div></header>
 
@@ -122,7 +123,7 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
   <div>
     <h1>Clean cuts on Lincoln Ave.</h1>
     <p class="sub">Three chairs, walk-ins welcome, and appointments when you'd rather not wait. Kids, beards and hot-towel shaves too.</p>
-    <a class="btn" href="#book">Book a chair</a><a class="btn alt" href="#visit">Hours &amp; directions</a>
+    <div class="ctas"><a class="btn" href="#booker">Book a chair</a><a class="btn alt" href="#visit">Hours &amp; directions</a></div>
     <ul class="facts"><li>Walk-ins welcome</li><li>Card or cash</li><li>Kids' cuts</li></ul>
   </div>
   <div class="board" role="region" aria-label="Price list">
@@ -190,7 +191,7 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 </div></section>
 </main>
 <footer><div class="wrap">Northbound Barber Co. is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff and prices are made up.</div></footer>
-<div class="sticky"><a class="btn" href="tel:+13125550142">Call</a><a class="btn" href="#booker" style="background:var(--navy)">Book</a></div>
+<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+13125550142">Call</a><a class="btn" href="#booker" style="background:var(--navy)">Book</a></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
