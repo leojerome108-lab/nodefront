@@ -106,6 +106,12 @@ section.band{padding:clamp(56px,8vw,96px) 0}
 .plan .amt small{font-size:22px;font-weight:600;color:var(--mute)}
 .plan ul{padding-left:20px;margin:16px 0 0}
 .plan li{margin-bottom:8px}
+.founding{margin-top:24px;background:var(--white);border:2px dashed var(--green);border-radius:10px;padding:20px 24px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+.founding h3{margin:0 0 4px}
+.founding p{margin:0}
+.founding .spots{font-family:var(--cond);font-variation-settings:"wdth" 70;font-weight:800;font-size:30px;color:var(--green);text-align:center;line-height:1.05}
+.founding .spots small{display:block;font-family:inherit;font-size:14px;font-weight:600;color:var(--mute)}
+@media (max-width:700px){.founding{grid-template-columns:1fr}.founding .spots{text-align:left}}
 .addons{margin-top:14px;font-size:15px}
 .addons div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--stone)}
 .addons div:last-child{border-bottom:0}
@@ -247,6 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <h1>Websites for the shops, salons and crews that keep Chicago running.</h1>
     <p class="lede">A clean, fast site that shows up on Google, works on every phone, and gets customers to call, book or ask for a quote. I build it, keep it updated, and you stay focused on the work.</p>
     <p class="price"><strong>$199</strong> to build, <strong>$29/month</strong> to keep it running.</p>
+    <p class="note" style="font-size:15px"><a href="#founding">Founding offer: the first 5 businesses pay $15/month for their first year.</a></p>
     <div class="ctas"><a class="btn" href="#contact">Get a free mockup</a><a class="btn ghost" href="#work">See example sites</a></div>
     <ul class="promise"><li>Free mockup first</li><li>Pay when it's live</li><li>No contracts</li></ul>
   </div>
@@ -329,6 +336,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <h2>Pricing</h2>
     <p>One simple price. No contracts: stop the monthly plan whenever you want and keep your site's files.</p>
+    <!-- Founding offer: lower the spots number as clients sign up; delete this block when it hits 0. -->
+    <div class="founding" id="founding">
+      <div>
+        <h3>Founding client offer: $15/month for your first year</h3>
+        <p>The first 5 businesses pay <strong>$15 a month instead of $29</strong> for their first 12 months, then the regular $29. In return, you let me show your site and a short quote from you as an example of my work. Same site, same updates, same $199 build.</p>
+      </div>
+      <div class="spots">5 of 5<small>spots open</small></div>
+    </div>
     <div class="plans">
       <div class="plan">
         <h3>Website</h3>
@@ -340,7 +355,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <li>Tap-to-call, directions and a quote or booking button</li>
           <li>Set up on your own web address</li>
           <li>Two rounds of changes before it goes live</li>
-          <li>Monthly plan: small updates whenever you need them</li>
+          <li>Monthly plan: up to 5 small updates a month</li>
         </ul>
       </div>
       <div class="plan alt">
@@ -369,6 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <p>One time, when it's live</p>
         <div class="big" id="calcTotal">$199</div>
         <p>then <strong>$29/month</strong> for hosting and updates</p>
+        <p style="font-size:15px">Founding clients: $15/month for the first year</p>
         <p style="margin-top:8px;font-size:15px" id="calcYear">First year all in: $547</p>
         <a class="btn" href="#contact" id="calcGo">Start with a free mockup</a>
       </div>
@@ -402,12 +418,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <li><h3>Free mockup</h3><p>Tell me your business name and what you do. I'll send a mockup of your homepage within a few days, free and with no obligation.</p></li>
       <li><h3>Build it together</h3><p>If you like it, I build the full site with your photos, services and prices. You get two rounds of changes.</p></li>
       <li><h3>Go live</h3><p>I put it on your web address and connect it to Google. You pay the $199 once it's live and you're happy.</p></li>
-      <li><h3>I keep it current</h3><p>Text or email me changes anytime and I'll update the site. $29 a month covers hosting and updates.</p></li>
+      <li><h3>I keep it current</h3><p>Text or email me changes and I'll update the site, up to 5 small changes a month. $29 a month covers hosting and updates.</p></li>
     </ol>
     <h3 style="margin-top:48px">What the $29 a month covers</h3>
     <ul class="included" style="color:#c9d2cd">
       <li>Fast, secure hosting with https</li>
-      <li>Small updates: prices, hours, photos, menu items</li>
+      <li>Up to 5 small updates a month: prices, hours, photos, menu items</li>
+      <li>Need more, like a whole new page? $40 a page</li>
       <li>Holiday hours and closures posted for you</li>
       <li>Checks that the site, links and forms still work</li>
       <li>Help keeping your Google listing in sync</li>
@@ -453,10 +470,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <form id="lead" novalidate>
       <div><label for="fName">Your name</label><input id="fName" required autocomplete="name"></div>
       <div><label for="fBiz">Business name</label><input id="fBiz" required autocomplete="organization"></div>
-      <div><label for="fType">Type of business</label><select id="fType"><option>Barber or salon</option><option>Restaurant, cafe or food</option><option>Shop or boutique</option><option>Home services (lawn, cleaning, painting, repairs)</option><option>Something else</option></select></div>
+      <div><label for="fType">Type of business</label><select id="fType"><option>Barber or salon</option><option>Restaurant, cafe or food</option><option>Shop or boutique</option><option>Auto repair or body shop</option><option>Home services (lawn, cleaning, painting, repairs)</option><option>Something else</option></select></div>
       <div><label for="fPhone">Phone or email</label><input id="fPhone" required autocomplete="tel"></div>
       <div class="full"><label for="fSite">Current website or Instagram (optional)</label><input id="fSite" placeholder="e.g. instagram.com/yourshop" autocomplete="url"></div>
       <div class="full"><label for="fMsg">Anything I should know? (optional)</label><textarea id="fMsg" rows="4" placeholder="e.g. We have a Facebook page but no website."></textarea></div>
+      <input id="fHp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <div class="full"><button class="btn" type="submit">Send request</button><div id="formMsg" role="status" class="note"></div></div>
     </form>
     <div id="sendBox" class="sendbox" hidden tabindex="-1">
@@ -541,7 +559,7 @@ io.observe(hero); io.observe(contact);
 
 // Contact form. If FORM_ENDPOINT is set (a form service such as FormSubmit), requests are sent directly.
 // Otherwise the visitor gets two reliable ways to send it: open their email app, or copy the request.
-const FORM_ENDPOINT = ""; // e.g. "https://formsubmit.co/ajax/hello@nodefront.com.co" once Leo confirms it
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/hello@nodefront.com.co"; // FormSubmit, free; forwards to hello@ (Leo approved Dec 6 2026)
 const lead=document.getElementById("lead"), box=document.getElementById("sendBox");
 lead.addEventListener("submit",async e=>{
   e.preventDefault();
@@ -552,8 +570,8 @@ lead.addEventListener("submit",async e=>{
   if(FORM_ENDPOINT){
     msg.textContent="Sending…";
     try{
-      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,name:v("fName"),business:v("fBiz"),type:v("fType"),contact:v("fPhone"),current_site:v("fSite"),message:v("fMsg")})});
-      if(r.ok){ msg.textContent=""; lead.hidden=true; box.hidden=false; box.querySelector("h3").textContent="Got it, thanks "+v("fName").split(" ")[0]+"!"; box.querySelector(".lead-txt").textContent="I'll reply within a day with next steps for "+v("fBiz")+"."; box.querySelector(".acts").hidden=true; box.focus(); return; }
+      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_template:"table",_captcha:"false",_honey:v("fHp"),name:v("fName"),business:v("fBiz"),type:v("fType"),contact:v("fPhone"),current_site:v("fSite"),message:v("fMsg")})});
+      const j=await r.json().catch(()=>({})); if(r.ok&&String(j.success)!=="false"){ msg.textContent=""; lead.hidden=true; box.hidden=false; box.querySelector("h3").textContent="Got it, thanks "+v("fName").split(" ")[0]+"!"; box.querySelector(".lead-txt").textContent="I'll reply within a day with next steps for "+v("fBiz")+"."; box.querySelector(".acts").hidden=true; box.focus(); return; }
     }catch(err){}
   }
   msg.textContent="";
