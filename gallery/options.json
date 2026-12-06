@@ -1,0 +1,55 @@
+{
+  "about": "Design gallery for nodefront.com.co/gallery/. Every entry is a sample design for a made-up business. The nightly improvement loop adds one entry per run (see gallery/LOOP.md). Newest last.",
+  "options": [
+    {
+      "id": "barber-booking",
+      "name": "Step-by-step booking",
+      "type": "feature",
+      "date": "2026-12-05",
+      "preview": "/demos/barber/",
+      "description": "Pick a service, a barber and a time in three taps. Works with Square, Booksy or Calendly behind the scenes.",
+      "fits": ["Barber or salon", "Fitness", "Any appointment business"],
+      "source": "demo"
+    },
+    {
+      "id": "lawn-estimator",
+      "name": "Instant price estimate",
+      "type": "feature",
+      "date": "2026-12-05",
+      "preview": "/demos/lawn/",
+      "description": "Visitors pick yard size and services and see a ballpark price before they ask for a quote. Includes a summer/winter switch.",
+      "fits": ["Home services", "Cleaning", "Auto repair"],
+      "source": "demo"
+    },
+    {
+      "id": "diner-specials-board",
+      "name": "Specials board you edit from your phone",
+      "type": "dashboard",
+      "date": "2026-12-06",
+      "preview": "/demos/diner/dashboard/",
+      "description": "The owner types today's specials on their phone and they show up on the site right away. No calling the web person.",
+      "fits": ["Restaurant, cafe or food", "Bakery", "Bar"],
+      "source": "demo"
+    },
+    {
+      "id": "barber-dashboard",
+      "name": "Owner dashboard: bookings and busy hours",
+      "type": "dashboard",
+      "date": "2026-12-05",
+      "preview": "/demos/barber/dashboard/",
+      "description": "One page that shows bookings, busy hours, no-shows and how people found the site.",
+      "fits": ["Barber or salon", "Any appointment business"],
+      "source": "demo"
+    },
+    {
+      "id": "lakefront-colors",
+      "name": "Lakefront color scheme",
+      "type": "colors",
+      "date": "2026-12-06",
+      "preview": "/gallery/options/lakefront-colors/",
+      "description": "Calm lake blues with a warm sand accent. Shown on a sample homepage top for a made-up cafe, with the exact colors listed.",
+      "fits": ["Cafe", "Salon or spa", "Boutique"],
+      "source": "gallery"
+    }
+  ]
+}
