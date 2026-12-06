@@ -11,6 +11,7 @@
 <style>
 :root{--accent:#2f6b2f}
 .kan{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.swipe{display:none}@media(max-width:900px){.swipe{display:block}}
 .col{background:var(--plane);border-radius:10px;padding:10px;min-height:200px}
 .col h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}
 .col h3 span{background:#fff;border-radius:999px;padding:1px 9px;font-size:12px;box-shadow:0 0 0 1px var(--ring)}
@@ -60,7 +61,7 @@
   <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
     <section class="card">
       <div class="card-h"><div><h2>Quote pipeline</h2><p>Requests from the website's quote form, phone and texts. Move a card along as the job progresses.</p></div><button class="btn-sm" id="sim" type="button">Simulate a new request</button></div>
-      <div class="kan" id="kan"></div>
+      <p class="muted swipe" style="font-size:13px;margin:0 0 8px">Swipe sideways to see every stage →</p><div class="kan" id="kan"></div>
     </section>
   </div>
 
@@ -177,7 +178,7 @@ let Q=[...Array(4)].map(()=>mkCard(0)).concat([...Array(5)].map(()=>mkCard(1)),[
 function kanban(flash){
   const k=document.getElementById("kan"); k.replaceChildren();
   STAGES.forEach((st,i)=>{
-    const col=h("div",{class:"col",role:"region","aria-label":st},k), cards=Q.filter(q=>q.stage===i);
+    const col=h("div",{class:"col",role:"region","aria-label":st},k), cards=Q.filter(q=>q.stage===i).sort((a,b)=>a.age-b.age);
     const hd=h("h3",{},col,st+" "); h("span",{},hd,String(cards.length));
     if(i===3) h("div",{class:"muted",style:"font-size:12px;margin:-6px 4px 8px"},col,"This week · "+money(sum(cards,c=>c.price)));
     cards.forEach(q=>{

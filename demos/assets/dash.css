@@ -51,7 +51,8 @@ button{font:inherit;cursor:pointer}
 
 /* cards */
 .card{background:var(--surface);border-radius:var(--radius);box-shadow:0 0 0 1px var(--ring);padding:16px 18px;min-width:0}
-.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.card-h>div:first-child{flex:1 1 220px}
 .card-h h2{font-size:15px;font-weight:700}
 .card-h p{margin:2px 0 0;color:var(--ink2);font-size:13px}
 .tview{border:1px solid var(--grid);background:var(--surface);color:var(--ink2);font-size:12px;font-weight:600;border-radius:6px;padding:4px 8px;min-height:30px;flex:none}
@@ -121,7 +122,7 @@ table.data td.n,table.data th.n{text-align:right}
 /* misc */
 .muted{color:var(--ink2)}
 .foot{margin-top:28px;color:var(--ink2);font-size:13px;text-align:center}
-.btn-sm{border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:8px;padding:6px 12px;min-height:34px;font-size:13px}
+.btn-sm{white-space:nowrap;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:8px;padding:6px 12px;min-height:34px;font-size:13px}
 .btn-sm.ghost{background:var(--plane);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ring)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:60;max-width:90vw}
 .toast.on{opacity:1;transform:translateX(-50%)}
