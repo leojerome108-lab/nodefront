@@ -122,7 +122,7 @@ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("clic
   render(b.dataset.f);
 }));
 fetch("options.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
-  all=(d.options||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  all=(d.options||[]).map((o,i)=>({...o,_i:i})).sort((a,b)=>b.date.localeCompare(a.date)||b._i-a._i);
   render("all");
 }).catch(()=>{empty.textContent="The gallery didn't load. Refresh the page, or email hello@nodefront.com.co.";empty.hidden=false;});
 </script>

@@ -3,3 +3,4 @@
 One line per run: date, option added, pull request.
 
 - 2026-12-06: setup. Seeded 4 existing demos + Lakefront color scheme.
+- 2026-12-06: Menu-first layout (layout, restaurant). Fix: same-day entries sort newest first. https://github.com/leojerome108-lab/nodefront/pull/5
