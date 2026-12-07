@@ -22,6 +22,7 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Nodefront","url":"https://nodefront.com.co/","email":"hello@nodefront.com.co","description":"Simple, fast websites for Chicago small businesses. $199 to build, $29 a month for hosting and updates.","areaServed":{"@type":"City","name":"Chicago"},"address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"},"priceRange":"$","founder":{"@type":"Person","name":"Leo"},
 "makesOffer":{"@type":"Offer","name":"Small business website","price":"199","priceCurrency":"USD","description":"Up to 4 pages, then $29/month for hosting and updates"}}
 </script>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -235,6 +236,113 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .signbox{order:-1}
   form{grid-template-columns:1fr}
 }
+/* ---------- motion layer (Dec 7) ----------
+   Everything below is progressive: without JS or with "reduce motion" turned on, the page shows fully and stays still.
+   .js is set in <head>; motion.js adds .in when an element scrolls into view. */
+.frame iframe{transform:translateY(0) scale(var(--k,.36));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .demo:hover .frame iframe,.demo:focus-within .frame iframe{transform:translateY(var(--shift,0)) scale(var(--k,.36));transition:transform 6s cubic-bezier(.45,0,.55,1)}
+}
+.demo{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.demo:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(21,32,27,.35)}
+.btn{transition:background .2s,color .2s,box-shadow .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+
+/* how it works strip: four stops on one line */
+.route{padding:clamp(44px,6vw,72px) 0 clamp(52px,7vw,84px);border-top:1px solid var(--stone)}
+.kick{display:inline-block;background:var(--green);color:var(--white);border-radius:6px;padding:5px 12px;box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--green);transform:rotate(-1.2deg);font-family:var(--cond);font-variation-settings:"wdth" 68;font-weight:800;font-size:17px;letter-spacing:.02em;margin:0 0 16px 4px}
+.route h2{max-width:20ch}
+.stops{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.stops::before{content:"";position:absolute;left:21px;right:calc((100% - 84px)/4 - 22px);top:20px;height:4px;border-radius:4px;background:var(--green);transform-origin:left;}
+.stops li{position:relative;padding-top:62px}
+.stops .node{position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--white);border:4px solid var(--green);display:grid;place-items:center;font-family:var(--cond);font-variation-settings:"wdth" 70;font-weight:800;font-size:20px;color:var(--green);z-index:1}
+.stops li:last-child .node{background:var(--green);color:var(--white)}
+.stops .sn{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.stops p{color:var(--mute);font-size:16px}
+.route .more{font-weight:700;font-size:15px}
+@media (max-width:820px){
+  .stops{grid-template-columns:1fr;gap:4px}
+  .stops::before{left:20px;right:auto;top:22px;bottom:40px;width:4px;height:auto;transform-origin:top}
+  .stops li{padding:0 0 18px 64px;min-height:62px}
+}
+
+/* examples library strip (fed by gallery/options.json) */
+.lib{margin-top:40px}
+.lib-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.lib-head h3{font-size:30px;margin:0}
+.lib-head p{margin:4px 0 0;color:var(--mute)}
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mini-card{display:flex;flex-direction:column;border:1px solid var(--stone-dk);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--white);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.mini-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(21,32,27,.35)}
+.mini-card .frame{height:170px}
+.mini-card .mc{padding:12px 16px 14px}
+.mini-card .mc b{display:block;font-family:var(--cond);font-variation-settings:"wdth" 74;font-size:21px;line-height:1.1}
+.mini-card .mc span{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.mini-card:hover .frame iframe{transform:translateY(var(--shift,0)) scale(var(--k,.36));transition:transform 6s cubic-bezier(.45,0,.55,1)}
+@media (max-width:820px){.lib-grid{grid-template-columns:1fr}.lib-grid .mini-card:nth-child(n+3){display:none}.mini-card{flex-direction:row}.mini-card .frame{height:96px;width:38%;flex:none;border-bottom:0;border-right:1px solid var(--stone-dk)}.mini-card .mc{align-self:center}}
+@media (prefers-reduced-motion:reduce){.mini-card:hover .frame iframe{transform:scale(var(--k,.36))}}
+
+/* scroll progress (phones) + section rail (wide screens), styled like a transit line */
+.progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left;transform:scaleX(var(--p,0))}
+.rail{position:fixed;right:max(14px,calc((100vw - 1120px)/2 - 70px));top:50%;transform:translateY(-50%);z-index:25;display:none;flex-direction:column;gap:14px;padding:6px 0}
+.rail::before,.rail::after{content:"";position:absolute;right:8px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--stone-dk)}
+.rail::after{background:var(--green);transform-origin:top;transform:scaleY(var(--p,0))}
+.rail a{position:relative;z-index:1;display:block;width:19px;height:19px;border-radius:50%;background:var(--white);border:3px solid var(--stone-dk);transition:border-color .3s,background .3s,transform .3s}
+.rail a.done{border-color:var(--green)}
+.rail a.on{background:var(--green);border-color:var(--green);transform:scale(1.25)}
+.rail a span{position:absolute;right:30px;top:50%;transform:translate(6px,-50%);white-space:nowrap;background:var(--ink);color:var(--white);font-size:13px;font-weight:700;padding:4px 10px;border-radius:5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.rail.dark a:not(.on){background:var(--ink)}
+@media (min-width:1260px){.rail{display:flex}.progress{display:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  /* cross-page fade (to the examples page and demos) in browsers that support it */
+  @view-transition{navigation:auto}
+  .brand{view-transition-name:brand}
+
+  /* hero: sign swings in on its pole, headline words rise */
+  .js .sign{animation:swing 1.4s cubic-bezier(.3,1.4,.5,1) .2s both;transform-origin:50% -34px}
+  .js .sign2{animation:swing2 1.3s cubic-bezier(.3,1.4,.5,1) .45s both;transform-origin:50% -10px}
+  @keyframes swing{from{transform:rotate(9deg) translateY(-14px);opacity:0}35%{opacity:1}to{transform:rotate(-1.5deg)}}
+  @keyframes swing2{from{transform:rotate(-8deg);opacity:0}35%{opacity:1}to{transform:rotate(1deg)}}
+  .js .rise .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*55ms + 80ms)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .js .hero>div:first-child>:not(h1){animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:.55s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+  .sign .name.typing::after{content:"";display:inline-block;width:3px;height:.8em;margin-left:4px;background:currentColor;vertical-align:-.05em;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* reveal on scroll: content rises in, siblings one after another */
+  .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),box-shadow .35s}
+  .js .rv.in{opacity:1;transform:none}
+  .js .demo.rv.in:hover,.js .mini-card.rv.in:hover{transform:translateY(-4px)}
+  /* headings get a street-line underline that draws in */
+  .js section h2.rv{background:linear-gradient(var(--green),var(--green)) no-repeat 0 100%/0 4px;padding-bottom:10px;transition:opacity .7s,transform .7s,background-size .9s cubic-bezier(.2,.7,.2,1) .25s}
+  .js section h2.rv.in{background-size:72px 4px}
+  .js .ink h2.rv,.js .dash-band h2.rv{background-image:linear-gradient(var(--blue),var(--blue))}
+
+  /* colored bands open up from a rounded card to full width as you reach them */
+  .js .band.stone,.js .band.ink{clip-path:inset(0 clamp(10px,3vw,40px) round 28px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
+  .js .band.stone.in,.js .band.ink.in{clip-path:inset(0 0 round 0)}
+
+  /* how-it-works line draws across, then each stop lights up */
+  .js .stops::before{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.6,0,.2,1) .2s}
+  .js .stops.in::before{transform:none}
+  .js .stops .node{transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s;transition-delay:calc(var(--i)*320ms + 250ms)}
+  .js .stops li>:not(.node){opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--i)*320ms + 380ms)}
+  .js .stops.in .node,.js .stops.in li>:not(.node){opacity:1;transform:none}
+  .js .stops.in li:last-child .node{animation:ping 1.6s ease-out 1.6s 2}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(11,93,59,.45)}100%{box-shadow:0 0 0 16px rgba(11,93,59,0)}}
+  @media (max-width:820px){.js .stops::before{transform:scaleY(0)}}
+
+  /* the online-check score pops when it changes */
+  .score span.pop{display:inline-block;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{50%{transform:scale(1.18)}}
+  .meter i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  details p{animation:fadeUp .35s ease both}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:8px 12px;z-index:30}.skip:focus{left:8px}
 </style>
@@ -243,14 +351,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <a class="skip" href="#top">Skip to content</a>
 <header class="wrap bar">
   <a class="brand" href="#top" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#fff"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></span>Nodefront</a>
-  <nav aria-label="Sections"><a href="#work">Examples</a><a href="gallery/">Gallery</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#steps">How it works</a><a href="#work">Examples</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <a class="btn mini" href="#contact">Free mockup</a>
 </header>
 
 <main id="top">
 <div class="wrap hero">
   <div>
-    <h1>Websites for the shops, salons and crews that keep Chicago running.</h1>
+    <h1 class="rise"><span class="w" style="--i:0">Websites</span> <span class="w" style="--i:1">for</span> <span class="w" style="--i:2">the</span> <span class="w" style="--i:3">shops,</span> <span class="w" style="--i:4">salons</span> <span class="w" style="--i:5">and</span> <span class="w" style="--i:6">crews</span> <span class="w" style="--i:7">that</span> <span class="w" style="--i:8">keep</span> <span class="w" style="--i:9">Chicago</span> <span class="w" style="--i:10">running.</span></h1>
     <p class="lede">A clean, fast site that shows up on Google, works on every phone, and gets customers to call, book or ask for a quote. I build it, keep it updated, and you stay focused on the work.</p>
     <p class="price"><strong>$199</strong> to build, <strong>$29/month</strong> to keep it running.</p>
     <p class="note" style="font-size:15px"><a href="#founding">Founding offer: the first 5 businesses pay $15/month for their first year.</a></p>
@@ -259,12 +367,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
   <div class="signbox" aria-label="Street sign preview">
     <div class="pole-top" aria-hidden="true"></div>
-    <div class="sign" aria-live="polite"><span class="dir">W</span><span class="name" id="signName">Your Business</span><span class="num">Open now · your website goes here</span></div>
+    <div class="sign" id="sign"><span class="dir">W</span><span class="name" id="signName">Your Business</span><span class="num">Open now · your website goes here</span></div>
     <div class="sign2" aria-hidden="true">Online 24/7</div>
     <div class="pole" aria-hidden="true"></div>
     <div class="try"><label for="bizName">Type your business name</label><input id="bizName" maxlength="28" placeholder="e.g. Lincoln Square Barbers" autocomplete="organization"></div>
   </div>
 </div>
+
+<section class="route" id="steps" aria-labelledby="stepsH">
+  <div class="wrap">
+    <span class="kick">How it works</span>
+    <h2 id="stepsH">From free mockup to a live site in four stops.</h2>
+    <ol class="stops">
+      <li style="--i:0"><span class="node" aria-hidden="true">1</span><span class="sn">Stop 1</span><h3>Free mockup</h3><p>Tell me about your business. Within a few days you see a mockup of your homepage, free, no strings.</p></li>
+      <li style="--i:1"><span class="node" aria-hidden="true">2</span><span class="sn">Stop 2</span><h3>You approve</h3><p>Ask for changes, two rounds included. Nothing gets built until you say it looks right.</p></li>
+      <li style="--i:2"><span class="node" aria-hidden="true">3</span><span class="sn">Stop 3</span><h3>Go live</h3><p>I put it on your own web address, connect it to Google and check it on phones.</p></li>
+      <li style="--i:3"><span class="node" aria-hidden="true">✓</span><span class="sn">Last stop</span><h3>Pay when it's live</h3><p>$199 once it's up and you're happy, then $29 a month. Stop anytime.</p></li>
+    </ol>
+    <a class="more" href="#how">See each step in detail &darr;</a>
+  </div>
+</section>
 
 <section class="band stone" id="what">
   <div class="wrap">
@@ -281,7 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="band" id="work">
   <div class="wrap">
     <h2>Example sites</h2>
-    <p>Five sample sites for made-up Chicago businesses, so you can see what yours could look like. Open them on your phone too. Features like booking connect to the tools you already use, such as Square, Booksy or Calendly.</p>
+    <p>Five sample sites for made-up Chicago businesses, so you can see what yours could look like. On a computer, hover a card to glide through the whole site. Open them on your phone too. Features like booking connect to the tools you already use, such as Square, Booksy or Calendly.</p>
     <p class="swipe" aria-hidden="true">Swipe to see all five &rarr;</p>
     <div class="demos">
       <article class="demo">
@@ -305,6 +427,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <div class="meta"><h3>Sheffield Corner Diner</h3><p>A restaurant site with a daily specials board, a filterable menu, order-ahead buttons and a catering request form.</p><a class="btn ghost" href="demos/diner/">Open example</a></div>
       </article>
     </div>
+    <div class="lib" id="lib">
+      <div class="lib-head">
+        <div><h3>More ideas from the examples library</h3><p>Layouts, color schemes and features you can mix into your site. New ones are added often.</p></div>
+        <a class="btn" href="examples/" id="libAll">See all examples</a>
+      </div>
+      <div class="lib-grid" id="libGrid"></div>
+    </div>
     <div class="dash-band">
       <div class="txt">
         <span class="tag">Sample data</span>
@@ -313,7 +442,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <ul class="ticks"><li>A live bay board and service reminders for the auto shop</li><li>Pickup orders and a sold-out switch that updates the taquería menu</li><li>Bookings, busy hours and no-shows for the barbershop</li><li>Quote requests, win rate and crew routes for the lawn company</li><li>A specials board the diner owner edits from their phone</li><li>Calls, directions and Google searches that found the site</li></ul>
         <div class="ctas"><a class="btn" href="demos/auto/dashboard/">Auto shop</a><a class="btn ghost" href="demos/taqueria/dashboard/">Taquería</a><a class="btn ghost" href="demos/barber/dashboard/">Barber</a><a class="btn ghost" href="demos/lawn/dashboard/">Lawn &amp; snow</a><a class="btn ghost" href="demos/diner/dashboard/">Diner</a></div>
         <p class="note" style="color:#aebbb4;margin-top:14px">Want something like this for your business? Ask and I'll tell you what's possible with the tools you already use.</p>
-        <p class="note" style="color:#aebbb4;margin-top:6px">More ideas, layouts and color schemes: <a href="gallery/" style="color:#fff">see the design gallery</a>.</p>
+        <p class="note" style="color:#aebbb4;margin-top:6px">More dashboards, layouts and color schemes: <a href="examples/?kind=dashboard" style="color:#fff">browse all examples</a>.</p>
       </div>
       <div class="shot" aria-hidden="true" inert><iframe src="demos/auto/dashboard/" title="Preview of the sample auto shop dashboard" loading="lazy" tabindex="-1"></iframe></div>
     </div>
@@ -326,11 +455,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div>
         <span class="tag">Free · 30 seconds</span>
         <h2>Is your business easy to find online?</h2>
-        <p>Answer six quick questions. You'll get a score and the first things worth fixing, whether or not you hire me.</p>
+        <p>Answer seven quick questions. You'll get a score and the first things worth fixing, whether or not you hire me.</p>
         <ol class="qs" id="qs"></ol>
       </div>
       <div class="result" aria-live="polite">
-        <div class="score"><span id="score">0</span><small>/6</small></div>
+        <div class="score"><span id="score">0</span><small>/7</small></div>
         <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
         <p class="verdict" id="verdict">Answer the questions to see your score.</p>
         <ul class="tips" id="tips"></ul>
@@ -421,7 +550,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <section class="band ink" id="how">
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2>Each step, in detail</h2>
     <ol class="steps">
       <li><h3>Free mockup</h3><p>Tell me your business name and what you do. I'll send a mockup of your homepage within a few days, free and with no obligation.</p></li>
       <li><h3>Build it together</h3><p>If you like it, I build the full site with your photos, services and prices. You get two rounds of changes.</p></li>
@@ -497,6 +626,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </main>
 
 <footer><div class="wrap"><span><span class="star" aria-hidden="true">✶</span> Nodefront, websites for Chicago small businesses</span><span><a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a> · Built by Leo in Chicago</span></div></footer>
+<div class="progress" aria-hidden="true"><i id="progFill"></i></div>
+<nav class="rail" id="rail" aria-label="Page sections"></nav>
 <div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="#contact" tabindex="-1">Get a free mockup</a><a class="btn ghost" href="#pricing" style="background:var(--white)" tabindex="-1">Pricing</a></div>
 
 <script>
@@ -508,7 +639,9 @@ biz.addEventListener("input",()=>{ sign.textContent=biz.value.trim()||"Your Busi
 document.getElementById("fBiz").addEventListener("input",e=>e.target.dataset.touched="1");
 
 // scale the example-site previews to fit their cards
-function fitFrames(){document.querySelectorAll(".frame").forEach(f=>{const i=f.querySelector("iframe"),k=f.clientWidth/1280;i.style.transform="scale("+k+")";i.style.height=Math.ceil(f.clientHeight/k)+"px";});}
+// Each preview shows a tall slice of the site; hovering a card glides down through it (see .frame CSS).
+function fitFrames(){document.querySelectorAll(".frame").forEach(f=>{const i=f.querySelector("iframe"),k=f.clientWidth/1280,H=2400;i.style.setProperty("--k",k);i.style.height=H+"px";f.style.setProperty("--shift",-Math.max(0,H*k-f.clientHeight)+"px");});
+  document.querySelectorAll(".dash-band .shot").forEach(s=>{const i=s.querySelector("iframe"),k=Math.max(.42,s.clientWidth/1280);i.style.transform="scale("+k+")";});}
 fitFrames(); addEventListener("resize",fitFrames);
 
 // 30-second online check
@@ -516,6 +649,7 @@ const QS=[
   ["Do you have a website?","Get a simple site with your hours, services and a call button. It's what people check before they visit."],
   ["Does it work well on a phone?","Most visitors are on phones. Make the text readable and the call button easy to tap."],
   ["Are your hours, services and prices on it and current?","Wrong hours cost visits. Put current hours and prices front and center."],
+  ["Is your menu or price list on your site as text, not a photo or PDF?","Type your menu or prices onto the page. Google can read text, it loads fast on phones, and it's easy to change."],
   ["Do you show up on Google Maps with photos and current hours?","Claim and fill in your free Google Business Profile, with photos and hours."],
   ["Can customers call, book or ask for a quote in one tap?","Add tap-to-call and a booking or quote button at the top."],
   ["Has anything on it been updated in the last 3 months?","Fresh info signals you're open and active. Update photos, specials or hours."]
@@ -525,20 +659,20 @@ QS.forEach(([q],i)=>{
   const li=document.createElement("li"), sp=document.createElement("span"); sp.id="q"+i; sp.textContent=q;
   const g=document.createElement("span"); g.className="yn"; g.setAttribute("role","group"); g.setAttribute("aria-labelledby","q"+i);
   ["Yes","No"].forEach(l=>{const b=document.createElement("button"); b.type="button"; b.className=l==="Yes"?"y":"n"; b.textContent=l; b.setAttribute("aria-pressed","false");
-    b.addEventListener("click",()=>{ans[i]=l==="Yes"; g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); if(i===0&&l==="No"){[1,2,5].forEach(k=>{ans[k]=false; qs.children[k].querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.className==="n"));});} check();}); g.append(b);});
+    b.addEventListener("click",()=>{ans[i]=l==="Yes"; g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); if(i===0&&l==="No"){[1,2,3,6].forEach(k=>{ans[k]=false; qs.children[k].querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.className==="n"));});} check();}); g.append(b);});
   li.append(sp,g); qs.append(li);
 });
 function check(){
   const done=ans.filter(a=>a!==null).length, yes=ans.filter(a=>a===true).length;
-  document.getElementById("score").textContent=yes;
-  document.getElementById("meterFill").style.width=(yes/6*100)+"%";
+  const N=QS.length; countTo(document.getElementById("score"),yes);
+  document.getElementById("meterFill").style.width=(yes/N*100)+"%";
   const tips=document.getElementById("tips"); tips.replaceChildren();
   ans.forEach((a,i)=>{ if(a===false&&tips.children.length<3){const li=document.createElement("li"); li.textContent=QS[i][1]; tips.append(li);} });
-  document.getElementById("verdict").textContent= done<6 ? `${6-done} question${6-done>1?"s":""} to go.` : yes===6 ? "Nice, you're in great shape online." : yes>=4 ? "Pretty good, with a few easy wins:" : yes>=2 ? "Customers are probably missing you. Start here:" : "You're close to invisible online. Start here:";
+  document.getElementById("verdict").textContent= done<N ? `${N-done} question${N-done>1?"s":""} to go.` : yes===N ? "Nice, you're in great shape online." : yes>=5 ? "Pretty good, with a few easy wins:" : yes>=3 ? "Customers are probably missing you. Start here:" : "You're close to invisible online. Start here:";
 }
 document.getElementById("chkGo").addEventListener("click",()=>{
   const m=document.getElementById("fMsg"), yes=ans.filter(a=>a===true).length;
-  if(ans.every(a=>a!==null)&&!m.value) m.value=`My online check score was ${yes}/6.`;
+  if(ans.every(a=>a!==null)&&!m.value) m.value=`My online check score was ${yes}/${QS.length}.`;
 });
 
 // From the design gallery: /?ask=<option name>#contact puts the option in the request
@@ -550,7 +684,7 @@ const calc=document.getElementById("calc"); let pages=0;
 function total(){
   let t=199+pages*40; calc.querySelectorAll("input[type=checkbox]:checked").forEach(c=>t+=+c.value);
   document.getElementById("pages").textContent=pages;
-  document.getElementById("calcTotal").textContent="$"+t;
+  countTo(document.getElementById("calcTotal"),t,"$");
   document.getElementById("calcYear").textContent="First year all in: $"+(t+348)+" (build plus 12 months)";
 }
 calc.addEventListener("change",total);
@@ -605,6 +739,94 @@ document.getElementById("copyBtn").addEventListener("click",async()=>{
   try{ await navigator.clipboard.writeText(t); out.textContent="Copied. Paste it into an email or text to "+CONTACT_EMAIL+"."; }
   catch(err){ out.textContent="Couldn't copy automatically. Select the text above and copy it."; }
 });
+
+// ---------- motion (Dec 7) ----------
+// Small, dependency-free. Turns itself off when the visitor's device asks for reduced motion.
+function countTo(el,to,prefix=""){
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const from=+(el.dataset.v||String(el.textContent).replace(/[^0-9]/g,"")||0); el.dataset.v=to;
+  if(still||from===to){el.textContent=prefix+to;return;}
+  const t0=performance.now(),dur=450;
+  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=prefix+Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step);})(t0);
+}
+(()=>{
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reveal on scroll. Siblings in the same group come in one after another.
+  const groups=[".cols>div",".demos>.demo",".qs li",".plans>.plan",".addons>div",".compare tbody tr",".steps li",".faqcol details",".included li",".lib-grid>*"];
+  const singles=["section h2","section .wrap>p",".dash-band",".founding",".calc",".result",".founder","form#lead",".lib-head",".chk>div>p",".compare",".src",".ink h3"];
+  const rv=new Set();
+  singles.forEach(sel=>document.querySelectorAll(sel).forEach(el=>rv.add(el)));
+  groups.forEach(sel=>{const seen=new Map();document.querySelectorAll(sel).forEach(el=>{const p=el.parentElement,n=seen.get(p)||0;seen.set(p,n+1);el.style.setProperty("--d",Math.min(n,6)*80+"ms");rv.add(el);});});
+  document.querySelectorAll("#steps h2,#steps .kick").forEach(el=>rv.delete(el));
+  rv.forEach(el=>el.classList.add("rv"));
+  const bands=document.querySelectorAll(".band.stone,.band.ink,.stops");
+  if(still||!("IntersectionObserver" in window)){rv.forEach(el=>el.classList.add("in"));bands.forEach(b=>b.classList.add("in"));}
+  else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>t.style.setProperty("--d","0ms"),1300);}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+    rv.forEach(el=>io.observe(el)); bands.forEach(el=>io.observe(el));
+    // things added later (library cards, check tips) and anything reached by a jump link
+    addEventListener("hashchange",()=>{const t=document.querySelector(location.hash);if(t)t.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));});
+  }
+
+  // Scroll progress (phones) and the section rail (wide screens).
+  const SECTIONS=[["top","Start"],["steps","How it works"],["what","What you get"],["work","Examples"],["check","Online check"],["pricing","Pricing"],["compare","Compare"],["how","The details"],["about","About"],["contact","Free mockup"]];
+  const rail=document.getElementById("rail"), fill=document.getElementById("progFill");
+  SECTIONS.forEach(([id,label])=>{const a=document.createElement("a");a.href="#"+id;a.dataset.id=id;a.setAttribute("aria-label",label);const s=document.createElement("span");s.textContent=label;a.append(s);rail.append(a);});
+  const dots=[...rail.children];
+  const secEls=SECTIONS.map(([id])=>id==="top"?document.querySelector(".hero"):document.getElementById(id));
+  let ticking=false;
+  function onScroll(){
+    ticking=false;
+    const max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,scrollY/max):0;
+    fill.style.setProperty("--p",p); rail.style.setProperty("--p",p);
+    const mid=innerHeight*.45; let cur=0;
+    secEls.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=mid)cur=i;});
+    dots.forEach((d,i)=>{d.classList.toggle("on",i===cur);d.classList.toggle("done",i<cur);if(i===cur)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current");});
+    const r=secEls[cur]; rail.classList.toggle("dark",!!(r&&r.classList.contains("ink")));
+  }
+  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  addEventListener("resize",onScroll); onScroll();
+
+  // Hero sign tries on a few kinds of business until the visitor types their own name.
+  const NAMES=["Your Barbershop","Your Taquería","Your Auto Shop","Your Salon","Your Lawn Crew","Your Diner","Your Business"];
+  let typed=false, timer=null;
+  const signEl=document.getElementById("signName");
+  function stopCycle(){if(typed)return;typed=true;clearTimeout(timer);signEl.classList.remove("typing");signEl.textContent=biz.value.trim()||"Your Business";document.getElementById("sign").setAttribute("aria-live","polite");}
+  biz.addEventListener("input",stopCycle); biz.addEventListener("focus",stopCycle);
+  if(!still){
+    let n=0;
+    const typeTo=(word,cb)=>{let t=signEl.textContent;signEl.classList.add("typing");
+      const back=()=>{if(typed)return; if(t.length>5){t=t.slice(0,-1);signEl.textContent=t;timer=setTimeout(back,35);} else fwd(5);};
+      const fwd=i=>{if(typed)return; if(i<=word.length){signEl.textContent=word.slice(0,i);timer=setTimeout(()=>fwd(i+1),70);} else {signEl.classList.remove("typing");cb();}};
+      back();};
+    const next=()=>{if(typed||n>=NAMES.length)return; const w=NAMES[n++]; timer=setTimeout(()=>typeTo(w,next),n===1?1700:1500);};
+    next();
+  }
+
+  // Examples library: newest sample designs from the gallery data, so the home page grows with it.
+  fetch("gallery/options.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+    const all=d.options||[], LABEL={layout:"Layout",colors:"Colors",feature:"Feature",dashboard:"Dashboard",site:"Full site"};
+    // newest gallery designs first; if there are fewer than 3, top up with features from the example sites
+    const picks=all.map((o,i)=>({...o,_i:i})).filter(o=>o.source==="gallery"||o.type==="feature").sort((a,b)=>(a.source==="gallery"?0:1)-(b.source==="gallery"?0:1)||b.date.localeCompare(a.date)||b._i-a._i).slice(0,3);
+    document.getElementById("libAll").textContent="See all "+all.length+" examples";
+    const g=document.getElementById("libGrid");
+    picks.forEach((o,i)=>{
+      const a=document.createElement("a"); a.className="mini-card rv"; a.href=o.preview; a.style.setProperty("--d",i*90+"ms");
+      a.innerHTML='<div class="frame" inert><iframe loading="lazy" tabindex="-1"></iframe></div><div class="mc"><span></span><b></b></div>';
+      const f=a.querySelector("iframe"); f.src=o.preview; f.title="Preview of "+o.name;
+      a.querySelector("span").textContent=(LABEL[o.type]||o.type)+(o.source==="gallery"?" · sample design":" · from an example site"); a.querySelector("b").textContent=o.name;
+      g.append(a);
+    });
+    fitFrames();
+    requestAnimationFrame(()=>g.querySelectorAll(".rv").forEach(el=>{
+      if(still||!("IntersectionObserver" in window)) el.classList.add("in");
+      else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.classList.add("in");o.disconnect();}}),{threshold:.1}).observe(el);
+    }));
+  }).catch(()=>{});
+})();
+
 </script>
 </body>
 </html>
