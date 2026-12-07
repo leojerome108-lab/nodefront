@@ -189,11 +189,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:900px){nav.main{display:none}.hero .wrap,.checker,.track,.wgrid,.book{grid-template-columns:1fr}.ticket{transform:none}}
 @media(max-width:640px){.gauge .read b{font-size:15px}.gauge .read div{padding:8px}.call{display:none}.sticky{display:flex}footer{padding-bottom:84px}.stages{grid-template-columns:repeat(3,1fr);row-gap:14px}.find{grid-template-columns:64px 1fr}.find .yn{grid-column:1/-1;justify-content:flex-end}.days{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a>Example site made by <a href="../../">Nodefront</a>. Torque &amp; Tread Auto Care is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
+<div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Torque &amp; Tread Auto Care is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <header><div class="wrap">
   <a class="logo" href="#main"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#ffc21a" stroke-width="3"/><circle cx="17" cy="17" r="3" fill="#ffc21a"/><path d="M17 17l7-7" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/></svg>Torque &amp; Tread</a>
   <nav class="main" aria-label="Sections"><a href="#noise">Noise checker</a><a href="#track">Track my car</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
@@ -320,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </div></section>
 </main>
 <footer><div class="wrap"><span>Torque &amp; Tread Auto Care is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff, tickets and prices are made up.</span><span class="mono">Mon–Fri 7:30–6 · Sat 8–2</span></div></footer>
-<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+17735550129">Call</a><a class="btn ghost" href="#book" style="background:#121417">Book</a></nav>
+<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+17735550129">Call</a><a class="btn ghost" href="#book" style="background:#121417">Book</a><button class="btn ghost" type="button" id="mapGo" style="background:#121417;flex:.8">Map</button></nav>
 <div class="toast" role="status" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -434,6 +435,8 @@ $("bForm").addEventListener("submit",e=>{e.preventDefault();const m=$("bMsg");m.
   if(!slot){m.style.color="var(--y)";m.textContent="Pick a drop-off time.";return;}
   if(!$("bName").value.trim()||!$("bPhone").value.trim()){m.style.color="var(--y)";m.textContent="Add your name and mobile number so we can text you.";($("bName").value.trim()?$("bPhone"):$("bName")).focus();return;}
   m.textContent=`Booked (example only): ${day.textContent.replace(/(\d+)$/," $1")} at ${slot}${$("bShuttle").checked?", shuttle requested":""}. Your ticket would be texted to you. Nothing was sent.`;$("bForm").reset();});
+
+$("mapGo").onclick=()=>toast("Example site: on a real site this opens Google Maps directions to the shop.");
 </script>
 </body>
 </html>

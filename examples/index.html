@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examples: sample sites and design ideas | Nodefront</title>
+<link rel="canonical" href="https://nodefront.com.co/examples/">
+<meta name="description" content="Full example websites, owner dashboards, layouts, color schemes and features for Chicago small businesses. All samples for made-up businesses. New ideas are added often.">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Cg stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M9 9l14 7M9 23l14-7M9 9v14'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3Ccircle cx='9' cy='23' r='3.4'/%3E%3Ccircle cx='23' cy='16' r='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="Examples | Nodefront">
+<meta property="og:description" content="Full example sites, dashboards, layouts and colors you can ask for on your website.">
+<meta property="og:image" content="https://nodefront.com.co/og.png">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Nodefront examples: full example sites, owner dashboards and the nightly gallery's sample designs, all in one place.
+   Cards come from /gallery/options.json (the nightly loop adds one sample design per run; see gallery/LOOP.md). */
+:root{--green:#0b5d3b;--green-dk:#084a2f;--white:#fff;--stone:#e3e1db;--stone-dk:#c9c6bd;--ink:#15201b;--mute:#58625d;--blue:#9cccea;--red:#d6232a;--cond:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:clip;font:17px/1.6 "Archivo",system-ui,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+h1,h2,h3{font-family:var(--cond);font-variation-settings:"wdth" 72;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px)}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:64ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--cond);font-variation-settings:"wdth" 72;font-weight:800;font-size:22px}
+.brand .mark{width:30px;height:30px;border-radius:5px;background:var(--green);display:grid;place-items:center}
+.bar nav{display:flex;align-items:center;gap:20px;font-weight:600;font-size:15px}
+.bar nav a:not(.btn){color:var(--ink);text-decoration:none}
+.bar nav a:not(.btn):hover{color:var(--green);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:6px;background:var(--green);color:var(--white);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,transform .15s}
+.btn:hover{background:var(--green-dk)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--white)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.hero{padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(18px,3vw,28px)}
+.sign{display:inline-block;background:var(--green);color:var(--white);border-radius:8px;padding:8px 16px;box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--green);transform:rotate(-1.2deg);font-family:var(--cond);font-variation-settings:"wdth" 68;font-weight:800;font-size:22px;margin-bottom:22px}
+.lede{font-size:19px;color:var(--mute)}
+.lede strong{color:var(--ink)}
+.counts{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;padding:0;margin:8px 0 0;font-weight:600;font-size:15px;color:var(--mute)}
+.counts b{font-family:var(--cond);font-variation-settings:"wdth" 70;font-size:26px;color:var(--ink);margin-right:4px}
+
+/* filters */
+.filterbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--stone);margin-bottom:26px}
+.filterbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:12px;padding-bottom:12px}
+.chips{display:flex;min-width:0;max-width:100%;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-size:15px;font-weight:700;padding:7px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chips button small{font-weight:600;opacity:.65;margin-left:4px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.chips button:disabled{opacity:.35;cursor:default}
+.biz{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--mute)}
+.biz select{font:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:7px 34px 7px 12px;border-radius:999px;border:2px solid var(--stone-dk);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2315201b' stroke-width='2'/%3E%3C/svg%3E") right 12px center/12px no-repeat;appearance:none;cursor:pointer}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));grid-auto-flow:dense;gap:26px;padding-bottom:64px}
+.card{border:1px solid var(--stone-dk);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--white);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(21,32,27,.35)}
+.card.site{grid-column:span 2}
+@media (max-width:760px){.card.site{grid-column:auto}}
+.frame{position:relative;height:240px;overflow:hidden;background:#f3f3f1;border-bottom:1px solid var(--stone-dk)}
+.card.site .frame{height:300px}
+.frame iframe{position:absolute;top:0;left:0;width:1280px;height:2400px;border:0;transform:translateY(0) scale(var(--k,.28));transform-origin:0 0;pointer-events:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.frame .look{position:absolute;right:12px;bottom:12px;z-index:1;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;background:var(--ink);color:var(--white);font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card:hover .frame iframe,.card:focus-within .frame iframe{transform:translateY(var(--shift,0)) scale(var(--k,.28));transition:transform 7s cubic-bezier(.45,0,.55,1)}
+  .card:hover .look{opacity:1;transform:none}
+}
+.meta{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:var(--ink);color:var(--white)}
+.tag.t-site{background:var(--green)}
+.tag.t-dashboard{background:var(--blue);color:var(--ink)}
+.tag.sample{background:#fff3c4;color:#5a4500}
+.tag.new{background:var(--red);color:var(--white)}
+.meta p{color:var(--mute);font-size:16px}
+.fits{font-size:14px;color:var(--mute);margin-bottom:14px}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts .lnk{font-size:15px;font-weight:700;margin-left:4px}
+#empty{color:var(--mute);padding-bottom:48px}
+.honest{background:var(--stone);padding:clamp(36px,6vw,64px) 0}
+.honest p{color:var(--ink)}
+footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--stone)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.star{color:var(--red)}
+.sr{position:absolute;left:-9999px}
+
+/* try-it preview: phone or desktop, fully clickable */
+dialog.pv{border:0;padding:0;width:min(1180px,96vw);height:min(900px,94vh);max-width:none;max-height:none;border-radius:16px;background:var(--ink);color:var(--white);overflow:hidden}
+dialog.pv::backdrop{background:rgba(10,16,13,.72);backdrop-filter:blur(3px)}
+.pv-in{display:flex;flex-direction:column;height:100%}
+.pv-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px 12px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.pv-top h2{font-size:22px;margin:0;flex:1;min-width:12ch}
+.pv-top h2 small{display:block;font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:13px;font-weight:600;color:#aebbb4;letter-spacing:0}
+.seg{display:inline-flex;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:#cfd8d3;font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+.pv .btn.ghost{color:var(--white);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.pv .btn.ghost:hover{background:var(--white);color:var(--ink)}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--white);font-size:24px;line-height:1;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.25)}
+.stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,#22312a,#121a16)}
+.device{position:relative;background:#0b0f0d;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;transition:width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),border-radius .5s}
+.device iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+.device.phone{border-radius:40px}
+.device.phone iframe{top:12px;left:12px;border-radius:28px}
+.device.desk{border-radius:10px}
+.pv-note{font-size:13px;color:#aebbb4;text-align:center;padding:8px 12px;margin:0;max-width:none}
+@media (prefers-reduced-motion:no-preference){
+  dialog.pv[open]{animation:pvIn .35s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pvIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+  @view-transition{navigation:auto}
+  .brand{view-transition-name:brand}
+  .js .card{animation:cardIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--n),8)*60ms)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(22px)}}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+}
+@media (max-width:760px){
+  .bar nav .hide-sm{display:none}
+  .filterbar .wrap{flex-direction:column;align-items:stretch;gap:8px}
+  .biz{justify-content:space-between}
+  dialog.pv{width:100vw;height:100dvh;border-radius:0}
+  .pv-top{padding:10px 12px}
+  .pv-top .open-full{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap bar">
+  <a class="brand" href="/" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#fff"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></span>Nodefront</a>
+  <nav aria-label="Main"><a class="hide-sm" href="/#steps">How it works</a><a class="hide-sm" href="/#pricing">Pricing</a><a class="btn ghost sm" href="/#contact">Free mockup</a></nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="sign">Examples</div>
+  <h1>See what your site could do.</h1>
+  <p class="lede">Full example websites, the owner dashboards that come with them, and sample layouts, colors and features you can mix in. <strong>Every one is for a made-up business</strong>, not a real client. Tap <strong>Try it</strong> to use one like a customer would, on a phone or a computer.</p>
+  <ul class="counts" id="counts" aria-live="polite"></ul>
+</section>
+
+<div class="filterbar">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Show" id="kinds"></div>
+    <label class="biz">For <select id="biz" aria-label="Kind of business">
+      <option value="all">any business</option>
+      <option value="food">restaurants and food</option>
+      <option value="auto">auto shops</option>
+      <option value="beauty">barbers and salons</option>
+      <option value="home">home services</option>
+      <option value="shop">shops and boutiques</option>
+    </select></label>
+  </div>
+</div>
+
+<section class="wrap" aria-label="Examples">
+  <h2 class="sr" id="gridTitle">Examples</h2>
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden>Nothing here for that combination yet. New designs are added often, or <a href="/#contact">ask me for one</a>.</p>
+</section>
+
+<section class="honest">
+  <div class="wrap">
+    <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:14px">What's included</h2>
+    <p>Colors and layouts are included in the $199 build. Simple features usually are too. Bigger ones, like booking or a dashboard, may be an add-on (booking is $49). I'll tell you the price before anything is built, and you only pay when your site is live.</p>
+    <a class="btn" href="/#contact">Get a free mockup</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><span class="star" aria-hidden="true">✶</span> Nodefront, websites for Chicago small businesses</span><span><a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a> · <a href="/">Back to the main site</a></span></div></footer>
+
+<dialog class="pv" id="pv" aria-labelledby="pvName">
+  <div class="pv-in">
+    <div class="pv-top">
+      <h2 id="pvName">Example<small>Sample for a made-up business</small></h2>
+      <div class="seg" role="group" aria-label="Screen size"><button type="button" data-dev="phone" aria-pressed="true">Phone</button><button type="button" data-dev="desk" aria-pressed="false">Computer</button></div>
+      <a class="btn ghost sm open-full" id="pvOpen" href="#">Open full page</a>
+      <a class="btn sm" id="pvAsk" href="#">Ask for this</a>
+      <button class="x" type="button" id="pvClose" aria-label="Close preview">&times;</button>
+    </div>
+    <div class="stage" id="stage"><div class="device phone" id="device"><iframe id="pvFrame" title="Interactive preview"></iframe></div></div>
+    <p class="pv-note">Everything here works like the real thing, with made-up data. Buttons that would call or pay show a note instead.</p>
+  </div>
+</dialog>
+
+<script>
+const KINDS=[["all","All"],["site","Full sites"],["dashboard","Dashboards"],["feature","Features"],["layout","Layouts"],["colors","Colors"]];
+const LABEL={site:"Full site",layout:"Layout",colors:"Colors",feature:"Feature",dashboard:"Dashboard"};
+const ORDER={site:0,dashboard:1,feature:2,layout:3,colors:4};
+const grid=document.getElementById("grid"), empty=document.getElementById("empty"), bizSel=document.getElementById("biz"), kindsEl=document.getElementById("kinds");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let all=[], state={kind:"all",biz:"all"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isNew=d=>(Date.now()-new Date(d+"T12:00:00").getTime())<8*864e5;
+const fitsBiz=o=>state.biz==="all"||(o.niches||[]).includes(state.biz);
+
+// read ?kind=&biz= so links like /examples/?biz=food can be sent to a restaurant owner
+const q=new URLSearchParams(location.search);
+if(KINDS.some(k=>k[0]===q.get("kind"))) state.kind=q.get("kind");
+if([...bizSel.options].some(o=>o.value===q.get("biz"))) state.biz=q.get("biz");
+bizSel.value=state.biz;
+
+function chips(){
+  kindsEl.replaceChildren(...KINDS.map(([k,l])=>{
+    const n=all.filter(o=>(k==="all"||o.type===k)&&fitsBiz(o)).length;
+    const b=document.createElement("button"); b.type="button"; b.dataset.k=k; b.setAttribute("aria-pressed",state.kind===k);
+    b.innerHTML=esc(l)+`<small>${n}</small>`; b.disabled=n===0&&state.kind!==k;
+    b.addEventListener("click",()=>{state.kind=k;update();}); return b;}));
+}
+function fit(){
+  grid.querySelectorAll(".frame").forEach(f=>{const i=f.querySelector("iframe"),k=f.clientWidth/1280;i.style.setProperty("--k",k);f.style.setProperty("--shift",-Math.max(0,2400*k-f.clientHeight)+"px");});
+}
+function render(){
+  let list=all.filter(o=>(state.kind==="all"||o.type===state.kind)&&fitsBiz(o));
+  // In "All", each full site sits next to its own owner dashboard.
+  if(state.kind==="all"){const out=[],used=new Set();list.forEach(o=>{if(used.has(o))return;if(o.type==="site"){out.push(o);used.add(o);const d=list.find(x=>x.type==="dashboard"&&x.preview===o.dashboard);if(d&&!used.has(d)){out.push(d);used.add(d);}}});list.forEach(o=>{if(!used.has(o))out.push(o);});list=out;}
+  grid.innerHTML=list.map((o,n)=>`
+    <article class="card${o.type==="site"?" site":""}" style="--n:${n};view-transition-name:c-${esc(o.id)}">
+      <div class="frame" inert><iframe src="${esc(o.preview)}" title="Preview of ${esc(o.name)}" loading="lazy" tabindex="-1"></iframe><span class="look" aria-hidden="true">Scrolling through the page</span></div>
+      <div class="meta">
+        <div class="tags"><span class="tag t-${esc(o.type)}">${esc(LABEL[o.type]||o.type)}</span><span class="tag sample">${o.type==="site"?"Example site":o.type==="dashboard"?"Sample data":"Sample design"}</span>${isNew(o.date)&&o.source==="gallery"?'<span class="tag new">New</span>':""}</div>
+        <h3>${esc(o.name)}</h3>
+        <p>${esc(o.description)}</p>
+        ${o.fits&&o.fits.length?`<div class="fits">Good for: ${o.fits.map(esc).join(", ")}</div>`:""}
+        <div class="acts"><button class="btn sm" type="button" data-try="${esc(o.id)}">Try it</button><a class="btn ghost sm" href="${esc(o.preview)}">Open</a><a class="lnk" href="/?ask=${encodeURIComponent(o.name)}#contact">Ask for this</a>${o.dashboard?`<a class="lnk" href="${esc(o.dashboard)}">Owner dashboard &rarr;</a>`:""}</div>
+      </div>
+    </article>`).join("");
+  empty.hidden=list.length>0;
+  fit();
+}
+function update(push=true){
+  const go=()=>{chips();render();};
+  // filtering glides cards into their new spots where the browser supports it
+  if(document.startViewTransition&&!still&&grid.children.length){document.documentElement.classList.remove("js");document.startViewTransition(go);}else go();
+  if(push){const u=new URLSearchParams();if(state.kind!=="all")u.set("kind",state.kind);if(state.biz!=="all")u.set("biz",state.biz);history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:""));}
+}
+bizSel.addEventListener("change",()=>{state.biz=bizSel.value;if(state.kind!=="all"&&!all.some(o=>o.type===state.kind&&fitsBiz(o)))state.kind="all";update();});
+addEventListener("resize",fit);
+
+// Try it: the real page in a phone or computer frame
+const pv=document.getElementById("pv"), dev=document.getElementById("device"), pf=document.getElementById("pvFrame"), stage=document.getElementById("stage");
+let mode="phone";
+function size(){
+  const W=stage.clientWidth-32, H=stage.clientHeight-32;
+  const vw=mode==="phone"?390:1280, vh=mode==="phone"?844:800;
+  const k=Math.min(1,W/vw,H/vh);
+  const pad=mode==="phone"?24:0, k2=Math.min(1,(W-pad)/vw,(H-pad)/vh);
+  dev.className="device "+mode; dev.style.width=Math.round(vw*k2+pad)+"px"; dev.style.height=Math.round(vh*k2+pad)+"px";
+  pf.style.width=vw+"px"; pf.style.height=vh+"px"; pf.style.transform=`scale(${k2})`;
+}
+function openPv(o){
+  document.getElementById("pvName").firstChild.textContent=o.name;
+  document.getElementById("pvOpen").href=o.preview;
+  document.getElementById("pvAsk").href="/?ask="+encodeURIComponent(o.name)+"#contact";
+  pf.src=o.preview; pf.title="Interactive preview of "+o.name;
+  pv.showModal(); size();
+}
+pv.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.dev;pv.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));size();}));
+document.getElementById("pvClose").addEventListener("click",()=>pv.close());
+pv.addEventListener("click",e=>{if(e.target===pv)pv.close();});
+pv.addEventListener("close",()=>{pf.src="about:blank";});
+addEventListener("resize",()=>{if(pv.open)size();});
+// On a phone the visitor already has a phone screen, so Try it just opens the page.
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-try]");if(!b)return;const o=all.find(x=>x.id===b.dataset.try);if(matchMedia("(max-width:760px)").matches){location.href=o.preview;return;}openPv(o);});
+
+fetch("/gallery/options.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  all=(d.options||[]).map((o,i)=>({...o,_i:i})).sort((a,b)=>(ORDER[a.type]??9)-(ORDER[b.type]??9)||(a.source===b.source?0:a.source==="gallery"?-1:1)||b.date.localeCompare(a.date)||b._i-a._i);
+  const c=t=>all.filter(o=>o.type===t).length;
+  document.getElementById("counts").innerHTML=`<li><b>${c("site")}</b>full example sites</li><li><b>${c("dashboard")}</b>owner dashboards</li><li><b>${all.length-c("site")-c("dashboard")}</b>layouts, colors and features</li>`;
+  update(false);
+}).catch(()=>{empty.textContent="The examples didn't load. Refresh the page, or email hello@nodefront.com.co.";empty.hidden=false;});
+</script>
+</body>
+</html>

@@ -173,11 +173,12 @@ body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{trans
 @media(max-width:900px){.hero .main,.builder,.split,.visit .wrap{grid-template-columns:1fr}.plate{max-width:320px}}
 @media(max-width:640px){.sticky{display:flex}footer{padding-bottom:84px}.week{grid-template-columns:repeat(7,72%)}.sticker{width:96px;height:96px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a>Example site made by <a href="../../">Nodefront</a>. Taquería Cielo Rojo is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
+<div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Taquería Cielo Rojo is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <div class="hero">
   <div class="stars" aria-hidden="true"></div>
   <div class="picado" aria-hidden="true" id="picado"></div>
@@ -266,7 +267,7 @@ body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{trans
   <div class="owner"><p><b style="color:var(--ink)">For restaurant owners:</b> a site like this can come with an owner dashboard: live pickup orders, a sold-out switch that updates the menu instantly, best sellers, and your busiest hours.</p><a class="btn sm" href="dashboard/">See the sample dashboard</a></div>
 </div></section>
 <footer><div class="wrap">Taquería Cielo Rojo is an example business made by <a href="../../">Nodefront</a>. Address, phone, menu and prices are made up.</div></footer>
-<nav class="sticky" aria-label="Quick actions"><a class="btn gold" href="tel:+17735550174">Call</a><button class="btn" type="button" id="stickyCart" style="gap:0">Order (<span id="cartN2">0</span>)</button></nav>
+<nav class="sticky" aria-label="Quick actions"><a class="btn gold" href="tel:+17735550174">Call</a><button class="btn" type="button" id="stickyCart" style="gap:0;white-space:nowrap;padding:0 12px">Order (<span id="cartN2">0</span>)</button><a class="btn map" href="#visit" style="flex:.8;background:#fff;color:#15201b;box-shadow:inset 0 0 0 2px #15201b,0 6px 18px rgba(0,0,0,.2)">Map</a></nav>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">

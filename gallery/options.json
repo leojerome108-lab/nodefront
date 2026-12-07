@@ -1,6 +1,144 @@
 {
-  "about": "Design gallery for nodefront.com.co/gallery/. Every entry is a sample design for a made-up business. The nightly improvement loop adds one entry per run (see gallery/LOOP.md). Newest last.",
+  "about": "Everything on nodefront.com.co/examples/ (the old /gallery/ URL redirects there). Full example sites (type site) and their dashboards come from demos/ (source demo); sample designs come from the nightly gallery loop (source gallery, one per run, see gallery/LOOP.md). Every entry is for a made-up business. Newest gallery entries go last.",
   "options": [
+    {
+      "id": "auto-site",
+      "name": "Torque & Tread Auto Care",
+      "type": "site",
+      "date": "2026-12-06",
+      "preview": "/demos/auto/",
+      "dashboard": "/demos/auto/dashboard/",
+      "description": "A full auto shop site: a \"what's that noise?\" checker, a repair tracker where customers approve work from their phone, and a winter-ready checklist.",
+      "fits": [
+        "Auto repair",
+        "Body shop",
+        "Tire shop"
+      ],
+      "niches": [
+        "auto"
+      ],
+      "source": "demo"
+    },
+    {
+      "id": "taqueria-site",
+      "name": "Taquería Cielo Rojo",
+      "type": "site",
+      "date": "2026-12-06",
+      "preview": "/demos/taqueria/",
+      "dashboard": "/demos/taqueria/dashboard/",
+      "description": "A full late-night taquería site with a build-your-own taco tool, order-ahead pickup, a weekly specials strip and a party tray calculator.",
+      "fits": [
+        "Restaurant, cafe or food",
+        "Food truck",
+        "Catering"
+      ],
+      "niches": [
+        "food"
+      ],
+      "source": "demo"
+    },
+    {
+      "id": "diner-site",
+      "name": "Sheffield Corner Diner",
+      "type": "site",
+      "date": "2026-12-06",
+      "preview": "/demos/diner/",
+      "dashboard": "/demos/diner/dashboard/",
+      "description": "A full restaurant site with a daily specials board, a menu you can filter, order-ahead buttons and a catering request form.",
+      "fits": [
+        "Restaurant, cafe or food",
+        "Bakery",
+        "Bar"
+      ],
+      "niches": [
+        "food"
+      ],
+      "source": "demo"
+    },
+    {
+      "id": "barber-site",
+      "name": "Northbound Barber Co.",
+      "type": "site",
+      "date": "2026-12-05",
+      "preview": "/demos/barber/",
+      "dashboard": "/demos/barber/dashboard/",
+      "description": "A full barbershop site with a price board, live \"open now\" hours, the team's chairs and step-by-step booking.",
+      "fits": [
+        "Barber or salon",
+        "Nail or beauty",
+        "Tattoo"
+      ],
+      "niches": [
+        "beauty"
+      ],
+      "source": "demo"
+    },
+    {
+      "id": "lawn-site",
+      "name": "Ravenswood Lawn & Snow",
+      "type": "site",
+      "date": "2026-12-05",
+      "preview": "/demos/lawn/",
+      "dashboard": "/demos/lawn/dashboard/",
+      "description": "A full home-service site that repaints itself for summer or winter, with plans, a before/after slider and an instant estimate.",
+      "fits": [
+        "Home services",
+        "Cleaning",
+        "Painting or repairs"
+      ],
+      "niches": [
+        "home"
+      ],
+      "source": "demo"
+    },
+    {
+      "id": "auto-dashboard",
+      "name": "Owner dashboard: live bay board",
+      "type": "dashboard",
+      "date": "2026-12-06",
+      "preview": "/demos/auto/dashboard/",
+      "description": "See which car is in which bay, parts on order, how often customers approve work, and service reminders that bring people back.",
+      "fits": [
+        "Auto repair",
+        "Body shop"
+      ],
+      "niches": [
+        "auto"
+      ],
+      "source": "demo"
+    },
+    {
+      "id": "taqueria-dashboard",
+      "name": "Owner dashboard: orders and sold-out switch",
+      "type": "dashboard",
+      "date": "2026-12-06",
+      "preview": "/demos/taqueria/dashboard/",
+      "description": "Pickup orders as they come in, plus a switch that marks a dish sold out on the website in one tap.",
+      "fits": [
+        "Restaurant, cafe or food",
+        "Food truck"
+      ],
+      "niches": [
+        "food"
+      ],
+      "source": "demo"
+    },
+    {
+      "id": "lawn-dashboard",
+      "name": "Owner dashboard: quotes and crew routes",
+      "type": "dashboard",
+      "date": "2026-12-05",
+      "preview": "/demos/lawn/dashboard/",
+      "description": "Quote requests, how many turn into jobs, and the day's crew routes in one place.",
+      "fits": [
+        "Home services",
+        "Cleaning"
+      ],
+      "niches": [
+        "home"
+      ],
+      "source": "demo"
+    },
     {
       "id": "barber-booking",
       "name": "Step-by-step booking",
@@ -8,8 +146,15 @@
       "date": "2026-12-05",
       "preview": "/demos/barber/",
       "description": "Pick a service, a barber and a time in three taps. Works with Square, Booksy or Calendly behind the scenes.",
-      "fits": ["Barber or salon", "Fitness", "Any appointment business"],
-      "source": "demo"
+      "fits": [
+        "Barber or salon",
+        "Fitness",
+        "Any appointment business"
+      ],
+      "source": "demo",
+      "niches": [
+        "beauty"
+      ]
     },
     {
       "id": "lawn-estimator",
@@ -18,8 +163,15 @@
       "date": "2026-12-05",
       "preview": "/demos/lawn/",
       "description": "Visitors pick yard size and services and see a ballpark price before they ask for a quote. Includes a summer/winter switch.",
-      "fits": ["Home services", "Cleaning", "Auto repair"],
-      "source": "demo"
+      "fits": [
+        "Home services",
+        "Cleaning",
+        "Auto repair"
+      ],
+      "source": "demo",
+      "niches": [
+        "home"
+      ]
     },
     {
       "id": "diner-specials-board",
@@ -28,8 +180,15 @@
       "date": "2026-12-06",
       "preview": "/demos/diner/dashboard/",
       "description": "The owner types today's specials on their phone and they show up on the site right away. No calling the web person.",
-      "fits": ["Restaurant, cafe or food", "Bakery", "Bar"],
-      "source": "demo"
+      "fits": [
+        "Restaurant, cafe or food",
+        "Bakery",
+        "Bar"
+      ],
+      "source": "demo",
+      "niches": [
+        "food"
+      ]
     },
     {
       "id": "barber-dashboard",
@@ -38,8 +197,14 @@
       "date": "2026-12-05",
       "preview": "/demos/barber/dashboard/",
       "description": "One page that shows bookings, busy hours, no-shows and how people found the site.",
-      "fits": ["Barber or salon", "Any appointment business"],
-      "source": "demo"
+      "fits": [
+        "Barber or salon",
+        "Any appointment business"
+      ],
+      "source": "demo",
+      "niches": [
+        "beauty"
+      ]
     },
     {
       "id": "lakefront-colors",
@@ -48,8 +213,17 @@
       "date": "2026-12-06",
       "preview": "/gallery/options/lakefront-colors/",
       "description": "Calm lake blues with a warm sand accent. Shown on a sample homepage top for a made-up cafe, with the exact colors listed.",
-      "fits": ["Cafe", "Salon or spa", "Boutique"],
-      "source": "gallery"
+      "fits": [
+        "Cafe",
+        "Salon or spa",
+        "Boutique"
+      ],
+      "source": "gallery",
+      "niches": [
+        "food",
+        "beauty",
+        "shop"
+      ]
     },
     {
       "id": "menu-first-layout",
@@ -58,8 +232,15 @@
       "date": "2026-12-06",
       "preview": "/gallery/options/menu-first-layout/",
       "description": "The menu is the homepage: hours, phone and the full menu show on the first screen, with tabs that stay at the top. On phones, Call, Order and Directions buttons sit at the bottom of the screen.",
-      "fits": ["Restaurant, cafe or food", "Food truck", "Bakery"],
-      "source": "gallery"
+      "fits": [
+        "Restaurant, cafe or food",
+        "Food truck",
+        "Bakery"
+      ],
+      "source": "gallery",
+      "niches": [
+        "food"
+      ]
     }
   ]
 }
