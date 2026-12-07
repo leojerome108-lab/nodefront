@@ -241,6 +241,25 @@
       "niches": [
         "food"
       ]
+    },
+    {
+      "id": "walk-in-wait-board",
+      "name": "Walk-in wait board",
+      "type": "feature",
+      "date": "2026-12-07",
+      "preview": "/gallery/options/walk-in-wait-board/",
+      "description": "Shows how long the wait is right now for each job, lets customers save a spot in line from their phone, and shows the quieter times of the week. The owner updates it with two taps.",
+      "fits": [
+        "Tire shop",
+        "Quick oil change",
+        "Car wash",
+        "Walk-in barber"
+      ],
+      "niches": [
+        "auto",
+        "beauty"
+      ],
+      "source": "gallery"
     }
   ]
 }
