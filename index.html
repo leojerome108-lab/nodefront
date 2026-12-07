@@ -136,7 +136,8 @@ section.band{padding:clamp(56px,8vw,96px) 0}
 .plan.alt{border-color:var(--stone-dk)}
 .plan .amt{font-family:var(--cond);font-variation-settings:"wdth" 70;font-weight:800;font-size:64px;line-height:1;margin:8px 0 4px}
 .plan .amt small{font-size:22px;font-weight:600;color:var(--mute)}
-.plan ul{padding-left:20px;margin:16px 0 0}
+.plan ul{padding-left:20px;margin:8px 0 0}
+.plan .sub{margin:18px 0 0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 .plan li{margin-bottom:8px}
 .founding{margin-top:24px;background:var(--white);border:2px dashed var(--green);border-radius:10px;padding:20px 24px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
 .founding h3{margin:0 0 4px}
@@ -382,7 +383,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <a class="skip" href="#top">Skip to content</a>
 <header class="wrap bar">
   <a class="brand" href="#top" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#fff"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></span>Nodefront</a>
-  <nav aria-label="Sections"><a href="#steps">How it works</a><a href="#work">Examples</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#pricing">Pricing</a><a href="#steps">How it works</a><a href="#work">Examples</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
   <a class="btn mini" href="#contact">Free mockup</a>
 </header>
 
@@ -402,29 +403,84 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </figure>
 </div>
 
+<section class="band stone" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p>One simple price. No contracts: stop the monthly plan whenever you want and keep your site's files.</p>
+    <!-- Founding offer: lower the spots number as clients sign up; delete this block when it hits 0. -->
+    <div class="founding" id="founding">
+      <div>
+        <h3>Founding client offer: $15/month for your first year</h3>
+        <p>The first 5 businesses pay <strong>$15 a month instead of $29</strong> for their first 12 months, then the regular $29. In return, you let me show your site and a short quote from you as an example of my work. Same site, same updates, same $199 build.</p>
+      </div>
+      <div class="spots">5 of 5<small>spots open</small></div>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Website</h3>
+        <div class="amt">$199 <small>one time</small></div>
+        <p>Then <strong>$29/month</strong> for hosting and updates.</p>
+        <p class="sub">The $199 build</p>
+        <ul>
+          <li>Up to 4 pages (home, services and prices, about, contact)</li>
+          <li>Made for phones: tap to call, directions and a quote or booking button</li>
+          <li>Written so people searching nearby find you on Google</li>
+          <li>Fast, simple pages that load even on a weak signal</li>
+          <li>Set up on your own web address, with two rounds of changes before it goes live</li>
+        </ul>
+        <p class="sub">The $29 a month</p>
+        <ul>
+          <li>Fast, secure hosting</li>
+          <li>Up to 5 small updates a month (prices, hours, photos, menu items), then $40 a page</li>
+          <li>Holiday hours posted, and checks that links and forms still work</li>
+          <li>Help keeping your Google listing in sync</li>
+          <li>A real person to text, not a support ticket</li>
+        </ul>
+      </div>
+      <div class="plan alt">
+        <h3>Add-ons</h3>
+        <div class="addons">
+          <div><span>Extra page</span><strong>$40</strong></div>
+          <div><span>Online booking set up (Square, Booksy, Calendly)</span><strong>$49</strong></div>
+          <div><span>Google Business Profile cleanup</span><strong>$39</strong></div>
+          <div><span>Photo gallery</span><strong>$29</strong></div>
+        </div>
+        <p class="note">Your web address (like yourshop.com) costs about $12–20 a year from the registrar, paid by you so it's always yours.</p>
+      </div>
+    </div>
+
+    <div class="calc" id="calc">
+      <div class="opts">
+        <h3>Price your site</h3>
+        <p class="note" style="margin-top:0">Tick what you need. Nothing is charged until your site is live.</p>
+        <div class="row"><span><strong>Website, up to 4 pages</strong></span><strong>$199</strong></div>
+        <div class="row"><span>Extra pages</span><span class="stepper"><button type="button" data-d="-1" aria-label="One fewer extra page">−</button><output id="pages" aria-live="polite">0</output><button type="button" data-d="1" aria-label="One more extra page">+</button></span></div>
+        <div class="row"><label><input type="checkbox" value="49"> Online booking set up</label><span>$49</span></div>
+        <div class="row"><label><input type="checkbox" value="39"> Google Business Profile cleanup</label><span>$39</span></div>
+        <div class="row"><label><input type="checkbox" value="29"> Photo gallery</label><span>$29</span></div>
+      </div>
+      <div class="tot" aria-live="polite">
+        <p>One time, when it's live</p>
+        <div class="big" id="calcTotal">$199</div>
+        <p>then <strong>$29/month</strong> for hosting and updates</p>
+        <p style="font-size:15px">Founding clients: $15/month for the first year</p>
+        <p style="margin-top:8px;font-size:15px" id="calcYear">First year all in: $547</p>
+        <a class="btn" href="#contact" id="calcGo">Start with a free mockup</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="route" id="steps" aria-labelledby="stepsH">
   <div class="wrap">
     <span class="kick">How it works</span>
     <h2 id="stepsH">From free mockup to a live site in four stops.</h2>
     <ol class="stops">
-      <li style="--i:0"><span class="node" aria-hidden="true">1</span><span class="sn">Stop 1</span><h3>Free mockup</h3><p>Tell me about your business. Within a few days you see a mockup of your homepage, free, no strings.</p></li>
-      <li style="--i:1"><span class="node" aria-hidden="true">2</span><span class="sn">Stop 2</span><h3>You approve</h3><p>Ask for changes, two rounds included. Nothing gets built until you say it looks right.</p></li>
-      <li style="--i:2"><span class="node" aria-hidden="true">3</span><span class="sn">Stop 3</span><h3>Go live</h3><p>I put it on your own web address, connect it to Google and check it on phones.</p></li>
-      <li style="--i:3"><span class="node" aria-hidden="true">✓</span><span class="sn">Last stop</span><h3>Pay when it's live</h3><p>$199 once it's up and you're happy, then $29 a month. Stop anytime.</p></li>
+      <li style="--i:0"><span class="node" aria-hidden="true">1</span><span class="sn">Stop 1</span><h3>Free mockup</h3><p>Tell me your business name and what you do. Within a few days you see a mockup of your homepage, free, no strings.</p></li>
+      <li style="--i:1"><span class="node" aria-hidden="true">2</span><span class="sn">Stop 2</span><h3>You approve</h3><p>I build the full site with your photos, services and prices. Two rounds of changes are included.</p></li>
+      <li style="--i:2"><span class="node" aria-hidden="true">3</span><span class="sn">Stop 3</span><h3>Go live, then pay</h3><p>I put it on your own web address and connect it to Google. You pay the $199 once it's live and you're happy.</p></li>
+      <li style="--i:3"><span class="node" aria-hidden="true">✓</span><span class="sn">Every month</span><h3>I keep it current</h3><p>Text me changes and I update the site. $29 a month, stop anytime and keep your files.</p></li>
     </ol>
-    <a class="more" href="#how">See each step in detail &darr;</a>
-  </div>
-</section>
-
-<section class="band stone" id="what">
-  <div class="wrap">
-    <h2>What you get</h2>
-    <p>Built for businesses that live on phone calls, walk-ins and word of mouth.</p>
-    <div class="cols">
-      <div><h3>Found on Google</h3><p>Your hours, services, prices and neighborhood written so people searching nearby find you. I'll also help tidy your Google Business Profile.</p></div>
-      <div><h3>Made for phones</h3><p>Most customers will see your site on a phone. Tap to call, tap for directions, and a quote or booking button that's always in reach.</p></div>
-      <div><h3>Fast and simple</h3><p>No bloated templates or slow plugins. Pages load quickly, even on a weak signal.</p></div>
-    </div>
   </div>
 </section>
 
@@ -477,127 +533,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 
-<section class="band" id="check">
-  <div class="wrap">
-    <div class="chk">
-      <div>
-        <span class="tag">Free · 30 seconds</span>
-        <h2>Is your business easy to find online?</h2>
-        <p>Answer seven quick questions. You'll get a score and the first things worth fixing, whether or not you hire me.</p>
-        <ol class="qs" id="qs"></ol>
-      </div>
-      <div class="result" aria-live="polite">
-        <div class="score"><span id="score">0</span><small>/7</small></div>
-        <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
-        <p class="verdict" id="verdict">Answer the questions to see your score.</p>
-        <ul class="tips" id="tips"></ul>
-        <a class="btn" href="#contact" id="chkGo">Get a free mockup</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band stone" id="pricing">
-  <div class="wrap">
-    <h2>Pricing</h2>
-    <p>One simple price. No contracts: stop the monthly plan whenever you want and keep your site's files.</p>
-    <!-- Founding offer: lower the spots number as clients sign up; delete this block when it hits 0. -->
-    <div class="founding" id="founding">
-      <div>
-        <h3>Founding client offer: $15/month for your first year</h3>
-        <p>The first 5 businesses pay <strong>$15 a month instead of $29</strong> for their first 12 months, then the regular $29. In return, you let me show your site and a short quote from you as an example of my work. Same site, same updates, same $199 build.</p>
-      </div>
-      <div class="spots">5 of 5<small>spots open</small></div>
-    </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Website</h3>
-        <div class="amt">$199 <small>one time</small></div>
-        <p>Then <strong>$29/month</strong> for hosting and updates.</p>
-        <ul>
-          <li>Up to 4 pages (home, services and prices, about, contact)</li>
-          <li>Works on phones, tablets and computers</li>
-          <li>Tap-to-call, directions and a quote or booking button</li>
-          <li>Set up on your own web address</li>
-          <li>Two rounds of changes before it goes live</li>
-          <li>Monthly plan: up to 5 small updates a month</li>
-        </ul>
-      </div>
-      <div class="plan alt">
-        <h3>Add-ons</h3>
-        <div class="addons">
-          <div><span>Extra page</span><strong>$40</strong></div>
-          <div><span>Online booking set up (Square, Booksy, Calendly)</span><strong>$49</strong></div>
-          <div><span>Google Business Profile cleanup</span><strong>$39</strong></div>
-          <div><span>Photo gallery</span><strong>$29</strong></div>
-        </div>
-        <p class="note">Your web address (like yourshop.com) costs about $12–20 a year from the registrar, paid by you so it's always yours.</p>
-      </div>
-    </div>
-
-    <div class="calc" id="calc">
-      <div class="opts">
-        <h3>Price your site</h3>
-        <p class="note" style="margin-top:0">Tick what you need. Nothing is charged until your site is live.</p>
-        <div class="row"><span><strong>Website, up to 4 pages</strong></span><strong>$199</strong></div>
-        <div class="row"><span>Extra pages</span><span class="stepper"><button type="button" data-d="-1" aria-label="One fewer extra page">−</button><output id="pages" aria-live="polite">0</output><button type="button" data-d="1" aria-label="One more extra page">+</button></span></div>
-        <div class="row"><label><input type="checkbox" value="49"> Online booking set up</label><span>$49</span></div>
-        <div class="row"><label><input type="checkbox" value="39"> Google Business Profile cleanup</label><span>$39</span></div>
-        <div class="row"><label><input type="checkbox" value="29"> Photo gallery</label><span>$29</span></div>
-      </div>
-      <div class="tot" aria-live="polite">
-        <p>One time, when it's live</p>
-        <div class="big" id="calcTotal">$199</div>
-        <p>then <strong>$29/month</strong> for hosting and updates</p>
-        <p style="font-size:15px">Founding clients: $15/month for the first year</p>
-        <p style="margin-top:8px;font-size:15px" id="calcYear">First year all in: $547</p>
-        <a class="btn" href="#contact" id="calcGo">Start with a free mockup</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="compare">
-  <div class="wrap">
-    <h2>How it compares</h2>
-    <p>Three common ways a small business gets a website.</p>
-    <table class="compare">
-      <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-999px">Feature</span></th><th scope="col" class="us">Nodefront</th><th scope="col">Do it yourself (Wix, Squarespace)</th><th scope="col">Typical agency</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Up-front cost</th><td class="us" data-l="Nodefront">$199, paid when it's live</td><td data-l="Do it yourself">$0, plus your time</td><td data-l="Typical agency">Often $2,000 or more</td></tr>
-        <tr><th scope="row">Monthly cost</th><td class="us" data-l="Nodefront">$29, updates included</td><td data-l="Do it yourself">About $17–39 on yearly plans</td><td data-l="Typical agency">Hosting plus hourly charges for changes</td></tr>
-        <tr><th scope="row">Who builds it</th><td class="us" data-l="Nodefront">I do, from your info and photos</td><td data-l="Do it yourself">You do</td><td data-l="Typical agency">A team, after meetings and a contract</td></tr>
-        <tr><th scope="row">Changing prices or hours</th><td class="us" data-l="Nodefront">Text me, usually same day</td><td data-l="Do it yourself">You log in and edit it</td><td data-l="Typical agency">Request it, often billed by the hour</td></tr>
-        <tr><th scope="row">See it before you pay</th><td class="us" data-l="Nodefront">Yes, free mockup</td><td data-l="Do it yourself">Free trial, you build it</td><td data-l="Typical agency">Usually a deposit first</td></tr>
-        <tr><th scope="row">Leaving</th><td class="us" data-l="Nodefront">Anytime, you keep your files and domain</td><td data-l="Do it yourself">Hard to move off the platform</td><td data-l="Typical agency">Depends on the contract</td></tr>
-      </tbody>
-    </table>
-    <p class="src">Builder prices are the published yearly-billing rates for Wix's Light to Business plans as of late 2026. Agency costs vary a lot; $2,000+ is a common starting point for a custom small-business site.</p>
-  </div>
-</section>
-
-<section class="band ink" id="how">
-  <div class="wrap">
-    <h2>Each step, in detail</h2>
-    <ol class="steps">
-      <li><h3>Free mockup</h3><p>Tell me your business name and what you do. I'll send a mockup of your homepage within a few days, free and with no obligation.</p></li>
-      <li><h3>Build it together</h3><p>If you like it, I build the full site with your photos, services and prices. You get two rounds of changes.</p></li>
-      <li><h3>Go live</h3><p>I put it on your web address and connect it to Google. You pay the $199 once it's live and you're happy.</p></li>
-      <li><h3>I keep it current</h3><p>Text or email me changes and I'll update the site, up to 5 small changes a month. $29 a month covers hosting and updates.</p></li>
-    </ol>
-    <h3 style="margin-top:48px">What the $29 a month covers</h3>
-    <ul class="included" style="color:#c9d2cd">
-      <li>Fast, secure hosting with https</li>
-      <li>Up to 5 small updates a month: prices, hours, photos, menu items</li>
-      <li>Need more, like a whole new page? $40 a page</li>
-      <li>Holiday hours and closures posted for you</li>
-      <li>Checks that the site, links and forms still work</li>
-      <li>Help keeping your Google listing in sync</li>
-      <li>A real person to text, not a support ticket</li>
-    </ul>
-  </div>
-</section>
-
 <section class="band" id="about">
   <div class="wrap about">
     <div>
@@ -614,8 +549,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         </div>
       </div>
     </div>
-    <div class="faqcol">
+    <div class="faqcol" id="faq">
       <h2>Questions</h2>
+      <details><summary>How is this different from Wix, Squarespace or an agency?</summary><p>With Wix or Squarespace you pay about $17–39 a month on yearly plans and build and update the site yourself. An agency often charges $2,000 or more up front, plus hourly fees for changes. With me it's $199 once it's live and $29 a month, I do the building and the updates, you see a free mockup first, and you can leave anytime with your files and web address.</p></details>
       <details><summary>Why is it so affordable?</summary><p>I keep sites simple and fast, and I'm building up my list of local clients. Prices may go up later, but your monthly rate stays the same.</p></details>
       <details><summary>Do I have to pay before I see anything?</summary><p>No. The mockup is free, and you pay for the site once it's live and you're happy with it.</p></details>
       <details><summary>What do you need from me?</summary><p>Your services and prices, hours, a few photos (phone photos are fine) and your logo if you have one. If you don't have photos, I can use simple ones for now.</p></details>
@@ -682,37 +618,6 @@ biz.addEventListener("input",()=>{ sign.textContent=biz.value.trim()||"Your Busi
 function fitFrames(){document.querySelectorAll(".frame").forEach(f=>{const i=f.querySelector("iframe"),k=f.clientWidth/1280,H=2400;i.style.setProperty("--k",k);i.style.height=H+"px";f.style.setProperty("--shift",-Math.max(0,H*k-f.clientHeight)+"px");});
   document.querySelectorAll(".dash-band .shot").forEach(s=>{const i=s.querySelector("iframe"),k=Math.max(.42,s.clientWidth/1280);i.style.transform="scale("+k+")";});}
 fitFrames(); addEventListener("resize",fitFrames);
-
-// 30-second online check
-const QS=[
-  ["Do you have a website?","Get a simple site with your hours, services and a call button. It's what people check before they visit."],
-  ["Does it work well on a phone?","Most visitors are on phones. Make the text readable and the call button easy to tap."],
-  ["Are your hours, services and prices on it and current?","Wrong hours cost visits. Put current hours and prices front and center."],
-  ["Is your menu or price list on your site as text, not a photo or PDF?","Type your menu or prices onto the page. Google can read text, it loads fast on phones, and it's easy to change."],
-  ["Do you show up on Google Maps with photos and current hours?","Claim and fill in your free Google Business Profile, with photos and hours."],
-  ["Can customers call, book or ask for a quote in one tap?","Add tap-to-call and a booking or quote button at the top."],
-  ["Has anything on it been updated in the last 3 months?","Fresh info signals you're open and active. Update photos, specials or hours."]
-];
-const ans=QS.map(()=>null), qs=document.getElementById("qs");
-QS.forEach(([q],i)=>{
-  const li=document.createElement("li"), sp=document.createElement("span"); sp.id="q"+i; sp.textContent=q;
-  const g=document.createElement("span"); g.className="yn"; g.setAttribute("role","group"); g.setAttribute("aria-labelledby","q"+i);
-  ["Yes","No"].forEach(l=>{const b=document.createElement("button"); b.type="button"; b.className=l==="Yes"?"y":"n"; b.textContent=l; b.setAttribute("aria-pressed","false");
-    b.addEventListener("click",()=>{ans[i]=l==="Yes"; g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); if(i===0&&l==="No"){[1,2,3,6].forEach(k=>{ans[k]=false; qs.children[k].querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.className==="n"));});} check();}); g.append(b);});
-  li.append(sp,g); qs.append(li);
-});
-function check(){
-  const done=ans.filter(a=>a!==null).length, yes=ans.filter(a=>a===true).length;
-  const N=QS.length; countTo(document.getElementById("score"),yes);
-  document.getElementById("meterFill").style.width=(yes/N*100)+"%";
-  const tips=document.getElementById("tips"); tips.replaceChildren();
-  ans.forEach((a,i)=>{ if(a===false&&tips.children.length<3){const li=document.createElement("li"); li.textContent=QS[i][1]; tips.append(li);} });
-  document.getElementById("verdict").textContent= done<N ? `${N-done} question${N-done>1?"s":""} to go.` : yes===N ? "Nice, you're in great shape online." : yes>=5 ? "Pretty good, with a few easy wins:" : yes>=3 ? "Customers are probably missing you. Start here:" : "You're close to invisible online. Start here:";
-}
-document.getElementById("chkGo").addEventListener("click",()=>{
-  const m=document.getElementById("fMsg"), yes=ans.filter(a=>a===true).length;
-  if(ans.every(a=>a!==null)&&!m.value) m.value=`My online check score was ${yes}/${QS.length}.`;
-});
 
 // From the design gallery: /?ask=<option name>#contact puts the option in the request
 (()=>{const ask=new URLSearchParams(location.search).get("ask"); const m=document.getElementById("fMsg");
@@ -859,7 +764,7 @@ function countTo(el,to,prefix=""){
   }
 
   // Scroll progress (phones) and the section rail (wide screens).
-  const SECTIONS=[["top","Start"],["steps","How it works"],["what","What you get"],["work","Examples"],["check","Online check"],["pricing","Pricing"],["compare","Compare"],["how","The details"],["about","About"],["contact","Free mockup"]];
+  const SECTIONS=[["top","Start"],["pricing","Pricing"],["steps","How it works"],["work","Examples"],["about","About and FAQ"],["contact","Free mockup"]];
   const rail=document.getElementById("rail"), fill=document.getElementById("progFill");
   SECTIONS.forEach(([id,label])=>{const a=document.createElement("a");a.href="#"+id;a.dataset.id=id;a.setAttribute("aria-label",label);const s=document.createElement("span");s.textContent=label;a.append(s);rail.append(a);});
   const dots=[...rail.children];
