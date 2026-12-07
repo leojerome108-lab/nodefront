@@ -86,31 +86,28 @@ p{margin:0 0 14px;max-width:62ch}
 @media (max-width:820px){.contact-grid{grid-template-columns:1fr}.contact-grid .signbox{position:static;order:-1}.signbox .sign2,.signbox .pole{display:none}.signbox .note{margin-top:14px}}
 
 /* hero L map (Dec 7): lines spread out from the Loop like a web; green signs mark the neighborhoods served */
-.lbox{margin:0;display:flex;flex-direction:column;gap:10px}
-.lmap{display:block;width:100%;height:auto;max-height:min(80vh,640px);border-radius:14px;box-shadow:0 0 0 1px var(--stone-dk),0 18px 40px rgba(21,32,27,.12)}
-.lm-land{fill:#f5f4f0}
+.lbox{margin:0;display:flex;flex-direction:column;gap:6px}
+.lmap{display:block;width:100%;height:auto;max-height:min(80vh,640px);overflow:visible;-webkit-tap-highlight-color:transparent}
+.js .lmap{cursor:pointer}
+.lmap:focus{outline:none}
+.lmap:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:12px}
 .lm-web circle{fill:none;stroke:#c9c6bd;stroke-width:1;stroke-dasharray:2 5}
-.lm-zone{fill:rgba(11,93,59,.09);stroke:var(--green);stroke-width:1.2;stroke-dasharray:4 4;stroke-opacity:.45}
-.lm-lake{fill:#cfe5f2}
+.lm-zone{fill:rgba(11,93,59,.08);stroke:var(--green);stroke-width:1.2;stroke-dasharray:4 4;stroke-opacity:.4}
+.lm-lake{fill:#d7e9f4}
 .lm-water{font:700 10px var(--cond);letter-spacing:.35em;fill:#7aa9c6}
 .lm-lines path{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .lm-loop{fill:var(--white);stroke:var(--ink);stroke-width:2.5}
+.lm-term{fill:var(--white);stroke-width:3}
 .lm-ends text{font:600 8.5px "Archivo",system-ui,sans-serif;fill:var(--mute)}
 .lm-ends .lm-looplbl{font-weight:800;font-size:9px;letter-spacing:.12em;fill:var(--ink)}
 .lm-stop circle{fill:var(--white);stroke:var(--ink);stroke-width:2}
 .lm-sign rect{fill:var(--green);stroke:var(--white);stroke-width:1.1}
 .lm-sign text{font-family:var(--cond);font-variation-settings:"wdth" 70;font-weight:800;font-size:9.5px;fill:var(--white)}
-.lm-loop,.lm-stop circle,.lm-sign,.lm-web circle{transform-box:fill-box;transform-origin:center}
-.lmap.lm-wait :is(.lm-web,.lm-zone,.lm-lines,.lm-loop,.lm-ends,.lm-stops){opacity:0}
-.lcap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:14px;color:var(--mute)}
+.lm-loop,.lm-stop circle,.lm-term,.lm-sign,.lm-web circle{transform-box:fill-box;transform-origin:center}
+.lmap.lm-wait :is(.lm-web,.lm-zone,.lm-lines,.lm-loop,.lm-ends,.lm-stops,.lm-terms){opacity:0}
+.lcap{font-size:14px;color:var(--mute);text-align:center}
 .lcap b{color:var(--green)}
-.lbtns{display:flex;gap:8px}
-.lbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:6px;border:2px solid var(--stone-dk);background:var(--white);color:var(--ink);font:600 14px "Archivo",system-ui,sans-serif;cursor:pointer}
-.lbtn:hover{border-color:var(--green);color:var(--green)}
-.lbtn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--white)}
-.lbtn .wave{display:none}.lbtn[aria-pressed=true] .wave{display:inline}.lbtn[aria-pressed=true] .mute{display:none}
-html:not(.js) .lbtns{display:none}
-.lbtn[hidden]{display:none}
+.lhint{display:none}.js .lhint{display:inline}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:6px;border:2px solid var(--stone-dk);background:var(--white);color:var(--ink)}
 input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
 
@@ -400,9 +397,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <ul class="promise"><li>Free mockup first</li><li>Pay when it's live</li><li>No contracts</li></ul>
   </div>
   <figure class="lbox" id="lbox">
-    <svg class="lmap" id="lmap" viewBox="0 0 440 500" role="img" aria-labelledby="lmapT"><title id="lmapT">Map of the Chicago L. Train lines spread out from the Loop, and the North Side neighborhoods Nodefront serves are marked with green street signs: Rogers Park, Edgewater, Andersonville, Uptown, Lakeview, Lincoln Park, Old Town, Roscoe Village, North Center, Ravenswood, Lincoln Square, Albany Park, West Town · Ukrainian Village, Wicker Park · Bucktown, Logan Square, Avondale, Irving Park.</title><defs><clipPath id="lmClip"><rect width="440" height="500" rx="14"/></clipPath></defs><g clip-path="url(#lmClip)"><rect class="lm-land" width="440" height="500"/><g class="lm-web"><circle cx="300" cy="330" r="55"/><circle cx="300" cy="330" r="110"/><circle cx="300" cy="330" r="165"/><circle cx="300" cy="330" r="220"/><circle cx="300" cy="330" r="275"/><circle cx="300" cy="330" r="330"/></g><path class="lm-zone" d="M298 300L236 300L118 182L118 88L156 62L230 30L298 22L300 140L314 230L326 292Z"/><path class="lm-lake" d="M300 -10L298 60L306 140L318 220L330 280L344 330L352 380L378 460L404 510L450 510L450 -10Z"/><text class="lm-water" x="392" y="160" transform="rotate(90 392 160)">LAKE MICHIGAN</text><g class="lm-lines"><path data-line="red-n" data-len="302" stroke="#c60c30" d="M300 318L300 262L276 238L276 26"/><path data-line="purple" data-len="334" stroke="#522398" d="M308 318L308 258L284 234L284 -6"/><path data-line="brown" data-len="313" stroke="#62361b" d="M292 318L292 264L266 238L266 192L250 176L250 118L236 104L160 104"/><path data-line="blue-n" data-len="359" stroke="#00a1de" d="M284 320L30 66"/><path data-line="green-w" data-len="290" stroke="#009b3a" d="M284 324L-6 324"/><path data-line="pink" data-len="233" stroke="#e27ea6" d="M284 330L238 330L212 356L212 404L110 404"/><path data-line="blue-w" data-len="290" stroke="#00a1de" d="M284 338L-6 338"/><path data-line="orange" data-len="162" stroke="#f9461c" d="M292 342L292 372L230 434L186 434"/><path data-line="red-s" data-len="164" stroke="#c60c30" d="M300 342L300 506"/><path data-line="green-s" data-len="164" stroke="#009b3a" d="M308 342L308 506"/><path data-line="yellow" data-len="68" stroke="#f9e300" d="M276 40L250 14L226 -6"/></g><rect class="lm-loop" x="283" y="317" width="34" height="26" rx="3"/><g class="lm-ends"><text x="36" y="58" text-anchor="start">to O'Hare</text><text x="290" y="10" text-anchor="start">to Evanston</text><text x="214" y="10" text-anchor="end">to Skokie</text><text x="6" y="352" text-anchor="start">to Forest Park</text><text x="6" y="318" text-anchor="start">to Harlem</text><text x="184" y="450" text-anchor="start">to Midway</text><text x="110" y="420" text-anchor="start">to 54th/Cermak</text><text x="318" y="494" text-anchor="start">to 95th</text><text class="lm-looplbl" x="300" y="360" text-anchor="middle">THE LOOP</text></g><g class="lm-stops"><g class="lm-stop" data-line="red-n" data-at="274" data-side="r" data-x="276"><circle cx="276" cy="54" r="4.2"/><g class="lm-sign"><rect x="289" y="46.5" width="68" height="15" rx="2.5"/><text x="323" y="57.1" text-anchor="middle">Rogers Park</text></g></g><g class="lm-stop" data-line="red-n" data-at="248" data-side="r" data-x="276"><circle cx="276" cy="80" r="4.2"/><g class="lm-sign"><rect x="289" y="72.5" width="57" height="15" rx="2.5"/><text x="317.5" y="83.1" text-anchor="middle">Edgewater</text></g></g><g class="lm-stop" data-line="red-n" data-at="224" data-side="r" data-x="276"><circle cx="276" cy="104" r="4.2"/><g class="lm-sign"><rect x="289" y="96.5" width="78" height="15" rx="2.5"/><text x="328" y="107.1" text-anchor="middle">Andersonville</text></g></g><g class="lm-stop" data-line="red-n" data-at="196" data-side="r" data-x="276"><circle cx="276" cy="132" r="4.2"/><g class="lm-sign"><rect x="289" y="124.5" width="42" height="15" rx="2.5"/><text x="310" y="135.1" text-anchor="middle">Uptown</text></g></g><g class="lm-stop" data-line="red-n" data-at="138" data-side="r" data-x="276"><circle cx="276" cy="190" r="4.2"/><g class="lm-sign"><rect x="289" y="182.5" width="52" height="15" rx="2.5"/><text x="315" y="193.1" text-anchor="middle">Lakeview</text></g></g><g class="lm-stop" data-line="red-n" data-at="108" data-side="r" data-x="276"><circle cx="276" cy="220" r="4.2"/><g class="lm-sign"><rect x="289" y="212.5" width="73" height="15" rx="2.5"/><text x="325.5" y="223.1" text-anchor="middle">Lincoln Park</text></g></g><g class="lm-stop" data-line="brown" data-at="34" data-side="r" data-x="292"><circle cx="292" cy="284" r="4.2"/><g class="lm-sign"><rect x="305" y="276.5" width="52" height="15" rx="2.5"/><text x="331" y="287.1" text-anchor="middle">Old Town</text></g></g><g class="lm-stop" data-line="brown" data-at="165" data-side="l" data-x="250"><circle cx="250" cy="170" r="4.2"/><g class="lm-sign"><rect x="154" y="166.5" width="83" height="15" rx="2.5"/><text x="195.5" y="177.1" text-anchor="middle">Roscoe Village</text></g></g><g class="lm-stop" data-line="brown" data-at="189" data-side="l" data-x="250"><circle cx="250" cy="146" r="4.2"/><g class="lm-sign"><rect x="164" y="142.5" width="73" height="15" rx="2.5"/><text x="200.5" y="153.1" text-anchor="middle">North Center</text></g></g><g class="lm-stop" data-line="brown" data-at="213" data-side="l" data-x="250"><circle cx="250" cy="122" r="4.2"/><g class="lm-sign"><rect x="175" y="118.5" width="62" height="15" rx="2.5"/><text x="206" y="129.1" text-anchor="middle">Ravenswood</text></g></g><g class="lm-stop" data-line="brown" data-at="261" data-side="t" data-x="212"><circle cx="212" cy="104" r="4.2"/><g class="lm-sign"><rect x="170.5" y="81" width="83" height="15" rx="2.5"/><text x="212" y="91.6" text-anchor="middle">Lincoln Square</text></g></g><g class="lm-stop" data-line="brown" data-at="309" data-side="l" data-x="164"><circle cx="164" cy="104" r="4.2"/><g class="lm-sign"><rect x="83" y="100.5" width="68" height="15" rx="2.5"/><text x="117" y="111.1" text-anchor="middle">Albany Park</text></g></g><g class="lm-stop" data-line="blue-n" data-at="42" data-side="l" data-x="254"><circle cx="254" cy="290" r="4.2"/><g class="lm-sign"><rect x="83" y="286.5" width="158" height="15" rx="2.5"/><text x="162" y="297.1" text-anchor="middle">West Town · Ukrainian Village</text></g></g><g class="lm-stop" data-line="blue-n" data-at="85" data-side="l" data-x="224"><circle cx="224" cy="260" r="4.2"/><g class="lm-sign"><rect x="88" y="256.5" width="123" height="15" rx="2.5"/><text x="149.5" y="267.1" text-anchor="middle">Wicker Park · Bucktown</text></g></g><g class="lm-stop" data-line="blue-n" data-at="127" data-side="l" data-x="194"><circle cx="194" cy="230" r="4.2"/><g class="lm-sign"><rect x="108" y="226.5" width="73" height="15" rx="2.5"/><text x="144.5" y="237.1" text-anchor="middle">Logan Square</text></g></g><g class="lm-stop" data-line="blue-n" data-at="161" data-side="l" data-x="170"><circle cx="170" cy="206" r="4.2"/><g class="lm-sign"><rect x="105" y="202.5" width="52" height="15" rx="2.5"/><text x="131" y="213.1" text-anchor="middle">Avondale</text></g></g><g class="lm-stop" data-line="blue-n" data-at="198" data-side="l" data-x="144"><circle cx="144" cy="180" r="4.2"/><g class="lm-sign"><rect x="63" y="176.5" width="68" height="15" rx="2.5"/><text x="97" y="187.1" text-anchor="middle">Irving Park</text></g></g></g></g></svg>
-    <figcaption class="lcap"><span>The L, spreading out from the Loop. <b>Green signs</b> are the North Side neighborhoods I serve.</span>
-      <span class="lbtns"><button type="button" class="lbtn" id="lReplay">&#8635; Replay</button><button type="button" class="lbtn" id="lChime" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/></svg><span>Door chime: off</span></button></span></figcaption>
+    <svg class="lmap" id="lmap" tabindex="0" viewBox="0 0 440 500" role="img" aria-labelledby="lmapT"><title id="lmapT">Map of the Chicago L. Train lines spread out from the Loop, and the North Side neighborhoods Nodefront serves are marked with green street signs: Rogers Park, Edgewater, Andersonville, Uptown, Lakeview, Lincoln Park, Old Town, Roscoe Village, North Center, Ravenswood, Lincoln Square, Albany Park, West Town · Ukrainian Village, Wicker Park · Bucktown, Logan Square, Avondale, Irving Park.</title><defs><radialGradient id="lmFadeG" gradientUnits="userSpaceOnUse" cx="250" cy="285" r="192"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="lmFade"><rect x="-20" y="-20" width="480" height="540" fill="url(#lmFadeG)"/></mask></defs><g class="lm-bg" mask="url(#lmFade)"><g class="lm-web"><circle cx="300" cy="330" r="55"/><circle cx="300" cy="330" r="110"/><circle cx="300" cy="330" r="165"/><circle cx="300" cy="330" r="220"/><circle cx="300" cy="330" r="275"/><circle cx="300" cy="330" r="330"/></g><path class="lm-zone" d="M298 300L236 300L118 182L118 88L156 62L230 30L298 22L300 140L314 230L326 292Z"/><path class="lm-lake" d="M300 -10L298 60L306 140L318 220L330 280L344 330L352 380L378 460L404 510L450 510L450 -10Z"/><text class="lm-water" x="356" y="232" transform="rotate(72 356 232)">LAKE MICHIGAN</text></g><g class="lm-lines"><path data-line="red-n" data-len="288" stroke="#c60c30" d="M300 318L300 262L276 238L276 40"/><path data-line="purple" data-len="304" stroke="#522398" d="M308 318L308 258L284 234L284 24"/><path data-line="brown" data-len="323" stroke="#62361b" d="M292 318L292 264L266 238L266 192L250 176L250 118L236 104L150 104"/><path data-line="blue-n" data-len="243" stroke="#00a1de" d="M284 320L112 148"/><path data-line="green-w" data-len="188" stroke="#009b3a" d="M284 324L96 324"/><path data-line="pink" data-len="203" stroke="#e27ea6" d="M284 330L238 330L212 356L212 404L140 404"/><path data-line="blue-w" data-len="174" stroke="#00a1de" d="M284 338L110 338"/><path data-line="orange" data-len="140" stroke="#f9461c" d="M292 342L292 372L240 424L204 424"/><path data-line="red-s" data-len="128" stroke="#c60c30" d="M300 342L300 470"/><path data-line="green-s" data-len="106" stroke="#009b3a" d="M308 342L308 448"/><path data-line="yellow" data-len="51" stroke="#f9e300" d="M276 40L258 22L232 22"/></g><rect class="lm-loop" x="283" y="317" width="34" height="26" rx="3"/><g class="lm-ends"><text x="293" y="27" text-anchor="start">Linden</text><text x="103" y="151" text-anchor="end">O’Hare</text><text x="87" y="327" text-anchor="end">Harlem</text><text x="131" y="407" text-anchor="end">54th/Cermak</text><text x="101" y="341" text-anchor="end">Forest Park</text><text x="195" y="427" text-anchor="end">Midway</text><text x="309" y="473" text-anchor="start">95th</text><text x="317" y="451" text-anchor="start">63rd</text><text x="223" y="25" text-anchor="end">Skokie</text><text class="lm-looplbl" x="300" y="360" text-anchor="middle">THE LOOP</text></g><g class="lm-terms"><circle class="lm-term" data-line="red-n" data-at="288" cx="276" cy="40" r="4.6" stroke="#c60c30"/><circle class="lm-term" data-line="purple" data-at="304" cx="284" cy="24" r="4.6" stroke="#522398"/><circle class="lm-term" data-line="blue-n" data-at="243" cx="112" cy="148" r="4.6" stroke="#00a1de"/><circle class="lm-term" data-line="green-w" data-at="188" cx="96" cy="324" r="4.6" stroke="#009b3a"/><circle class="lm-term" data-line="pink" data-at="203" cx="140" cy="404" r="4.6" stroke="#e27ea6"/><circle class="lm-term" data-line="blue-w" data-at="174" cx="110" cy="338" r="4.6" stroke="#00a1de"/><circle class="lm-term" data-line="orange" data-at="140" cx="204" cy="424" r="4.6" stroke="#f9461c"/><circle class="lm-term" data-line="red-s" data-at="128" cx="300" cy="470" r="4.6" stroke="#c60c30"/><circle class="lm-term" data-line="green-s" data-at="106" cx="308" cy="448" r="4.6" stroke="#009b3a"/><circle class="lm-term" data-line="yellow" data-at="51" cx="232" cy="22" r="4.6" stroke="#f9e300"/></g><g class="lm-stops"><g class="lm-stop" data-line="red-n" data-at="274" data-side="r" data-x="276"><circle cx="276" cy="54" r="4.2"/><g class="lm-sign"><rect x="289" y="46.5" width="68" height="15" rx="2.5"/><text x="323" y="57.1" text-anchor="middle">Rogers Park</text></g></g><g class="lm-stop" data-line="red-n" data-at="248" data-side="r" data-x="276"><circle cx="276" cy="80" r="4.2"/><g class="lm-sign"><rect x="289" y="72.5" width="57" height="15" rx="2.5"/><text x="317.5" y="83.1" text-anchor="middle">Edgewater</text></g></g><g class="lm-stop" data-line="red-n" data-at="224" data-side="r" data-x="276"><circle cx="276" cy="104" r="4.2"/><g class="lm-sign"><rect x="289" y="96.5" width="78" height="15" rx="2.5"/><text x="328" y="107.1" text-anchor="middle">Andersonville</text></g></g><g class="lm-stop" data-line="red-n" data-at="196" data-side="r" data-x="276"><circle cx="276" cy="132" r="4.2"/><g class="lm-sign"><rect x="289" y="124.5" width="42" height="15" rx="2.5"/><text x="310" y="135.1" text-anchor="middle">Uptown</text></g></g><g class="lm-stop" data-line="red-n" data-at="138" data-side="r" data-x="276"><circle cx="276" cy="190" r="4.2"/><g class="lm-sign"><rect x="289" y="182.5" width="52" height="15" rx="2.5"/><text x="315" y="193.1" text-anchor="middle">Lakeview</text></g></g><g class="lm-stop" data-line="red-n" data-at="108" data-side="r" data-x="276"><circle cx="276" cy="220" r="4.2"/><g class="lm-sign"><rect x="289" y="212.5" width="73" height="15" rx="2.5"/><text x="325.5" y="223.1" text-anchor="middle">Lincoln Park</text></g></g><g class="lm-stop" data-line="brown" data-at="34" data-side="r" data-x="292"><circle cx="292" cy="284" r="4.2"/><g class="lm-sign"><rect x="305" y="276.5" width="52" height="15" rx="2.5"/><text x="331" y="287.1" text-anchor="middle">Old Town</text></g></g><g class="lm-stop" data-line="brown" data-at="165" data-side="l" data-x="250"><circle cx="250" cy="170" r="4.2"/><g class="lm-sign"><rect x="154" y="166.5" width="83" height="15" rx="2.5"/><text x="195.5" y="177.1" text-anchor="middle">Roscoe Village</text></g></g><g class="lm-stop" data-line="brown" data-at="189" data-side="l" data-x="250"><circle cx="250" cy="146" r="4.2"/><g class="lm-sign"><rect x="164" y="142.5" width="73" height="15" rx="2.5"/><text x="200.5" y="153.1" text-anchor="middle">North Center</text></g></g><g class="lm-stop" data-line="brown" data-at="213" data-side="l" data-x="250"><circle cx="250" cy="122" r="4.2"/><g class="lm-sign"><rect x="175" y="118.5" width="62" height="15" rx="2.5"/><text x="206" y="129.1" text-anchor="middle">Ravenswood</text></g></g><g class="lm-stop" data-line="brown" data-at="261" data-side="t" data-x="212"><circle cx="212" cy="104" r="4.2"/><g class="lm-sign"><rect x="170.5" y="81" width="83" height="15" rx="2.5"/><text x="212" y="91.6" text-anchor="middle">Lincoln Square</text></g></g><g class="lm-stop" data-line="brown" data-at="323" data-side="l" data-x="150"><circle cx="150" cy="104" r="4.2"/><g class="lm-sign"><rect x="69" y="100.5" width="68" height="15" rx="2.5"/><text x="103" y="111.1" text-anchor="middle">Albany Park</text></g></g><g class="lm-stop" data-line="blue-n" data-at="42" data-side="l" data-x="254"><circle cx="254" cy="290" r="4.2"/><g class="lm-sign"><rect x="83" y="286.5" width="158" height="15" rx="2.5"/><text x="162" y="297.1" text-anchor="middle">West Town · Ukrainian Village</text></g></g><g class="lm-stop" data-line="blue-n" data-at="85" data-side="l" data-x="224"><circle cx="224" cy="260" r="4.2"/><g class="lm-sign"><rect x="88" y="256.5" width="123" height="15" rx="2.5"/><text x="149.5" y="267.1" text-anchor="middle">Wicker Park · Bucktown</text></g></g><g class="lm-stop" data-line="blue-n" data-at="127" data-side="l" data-x="194"><circle cx="194" cy="230" r="4.2"/><g class="lm-sign"><rect x="108" y="226.5" width="73" height="15" rx="2.5"/><text x="144.5" y="237.1" text-anchor="middle">Logan Square</text></g></g><g class="lm-stop" data-line="blue-n" data-at="161" data-side="l" data-x="170"><circle cx="170" cy="206" r="4.2"/><g class="lm-sign"><rect x="105" y="202.5" width="52" height="15" rx="2.5"/><text x="131" y="213.1" text-anchor="middle">Avondale</text></g></g><g class="lm-stop" data-line="blue-n" data-at="198" data-side="l" data-x="144"><circle cx="144" cy="180" r="4.2"/><g class="lm-sign"><rect x="63" y="176.5" width="68" height="15" rx="2.5"/><text x="97" y="187.1" text-anchor="middle">Irving Park</text></g></g></g></svg>
+    <figcaption class="lcap">The L, spreading out from the Loop. <b>Green signs</b> are the North Side neighborhoods I serve. <span class="lhint" id="lmapHint">Tap the map to ride it again.</span></figcaption>
   </figure>
 </div>
 
@@ -785,10 +781,10 @@ document.getElementById("copyBtn").addEventListener("click",async()=>{
 
 // ---------- hero L map (Dec 7) ----------
 // The train lines draw outward from the Loop like a spider web, each stop pops in as its line reaches it,
-// then the served neighborhoods' street signs light up. About 3 seconds. Reduced motion: the finished map, no animation.
-// Door chime: an original two-tone chime made with the Web Audio API. Off by default; browsers only allow sound after a tap.
+// every line ends at a terminal dot, then the served neighborhoods' street signs light up. About 3 seconds.
+// Click or tap the map (or press Enter on it) to replay. Reduced motion: the finished map, no animation.
 (()=>{
-  const svg=document.getElementById("lmap"), replay=document.getElementById("lReplay"), chimeBtn=document.getElementById("lChime");
+  const svg=document.getElementById("lmap");
   if(!svg) return;
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches, canAnim=!!svg.animate;
   // size each street sign to its text once the font is in
@@ -796,15 +792,16 @@ document.getElementById("copyBtn").addEventListener("click",async()=>{
     const t=g.querySelector("text"), r=g.querySelector("rect"), w=Math.ceil(t.getComputedTextLength())+12, x=+g.dataset.x, side=g.dataset.side;
     const rx=side==="r"?x+13:side==="l"?x-13-w:x-w/2; r.setAttribute("x",rx); r.setAttribute("width",w); t.setAttribute("x",rx+w/2);});
   (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);
+  if(still||!canAnim){svg.removeAttribute("tabindex"); return;}
 
-  const SPEED=.22; // map units per millisecond
+  const SPEED=.2; // map units per millisecond
   const lines=[...svg.querySelectorAll(".lm-lines path")], delay={};
   lines.forEach((p,i)=>delay[p.dataset.line]=250+i*70);
   delay.yellow=delay["red-n"]+288/SPEED; // the Yellow line leaves from Howard, the end of the Red line
-  let anims=[], chimeTimer=null, sound=false, ctx=null;
+  let anims=[];
 
   function play(){
-    anims.forEach(a=>a.cancel()); anims=[]; clearTimeout(chimeTimer);
+    anims.forEach(a=>a.cancel()); anims=[];
     const A=(el,kf,o)=>anims.push(el.animate(kf,Object.assign({fill:"backwards",easing:"cubic-bezier(.2,.7,.2,1)"},o)));
     const loop=svg.querySelector(".lm-loop");
     A(loop,[{transform:"scale(0)"},{transform:"scale(1)"}],{duration:450,easing:"cubic-bezier(.3,1.6,.5,1)"});
@@ -812,35 +809,21 @@ document.getElementById("copyBtn").addEventListener("click",async()=>{
     let end=0;
     lines.forEach(p=>{const L=+p.dataset.len, d=delay[p.dataset.line], dur=L/SPEED, da=L+" "+(L+12); end=Math.max(end,d+dur);
       A(p,[{strokeDasharray:da,strokeDashoffset:L+6},{strokeDasharray:da,strokeDashoffset:0}],{duration:dur,delay:d,easing:"linear"});});
+    const pop=(el,t)=>A(el,[{transform:"scale(0)"},{transform:"scale(1)"}],{duration:380,delay:t,easing:"cubic-bezier(.3,1.8,.5,1)"});
+    svg.querySelectorAll(".lm-term").forEach(c=>pop(c,delay[c.dataset.line]+c.dataset.at/SPEED-40));
     svg.querySelectorAll(".lm-stop").forEach(g=>{const t=delay[g.dataset.line]+g.dataset.at/SPEED;
-      A(g.querySelector("circle"),[{transform:"scale(0)"},{transform:"scale(1)"}],{duration:380,delay:t,easing:"cubic-bezier(.3,1.8,.5,1)"});
+      pop(g.querySelector("circle"),t);
       A(g.querySelector(".lm-sign"),[{opacity:0,transform:"translateY(4px) scale(.85)"},{opacity:1,transform:"none"}],{duration:420,delay:t+90});});
     A(svg.querySelector(".lm-zone"),[{opacity:0},{opacity:1}],{duration:800,delay:end-400});
     A(svg.querySelector(".lm-ends"),[{opacity:0},{opacity:1}],{duration:600,delay:end-300});
-    // the doors close: the Loop gives a little pulse and, if sound is on, the chime plays
     anims.push(loop.animate([{transform:"scale(1)"},{transform:"scale(1.3)"},{transform:"scale(1)"}],{duration:520,delay:end+150,easing:"ease-in-out"}));
-    chimeTimer=setTimeout(()=>{if(sound)chime();},end+150);
   }
-  function chime(){
-    if(!ctx) return; const t0=ctx.currentTime+.03;
-    // two bell-like tones, high then low; each is a sine plus two quiet overtones that fade out
-    [[740,0],[587,.42]].forEach(([f,dt])=>[[1,.2],[2,.05],[3.01,.025]].forEach(([m,g])=>{
-      const o=ctx.createOscillator(), v=ctx.createGain(), t=t0+dt; o.type="sine"; o.frequency.value=f*m;
-      v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+.008); v.gain.exponentialRampToValueAtTime(.0001,t+1.25);
-      o.connect(v).connect(ctx.destination); o.start(t); o.stop(t+1.3);}));
-  }
-  chimeBtn.addEventListener("click",()=>{
-    sound=!sound; chimeBtn.setAttribute("aria-pressed",sound); chimeBtn.querySelector("span").textContent="Door chime: "+(sound?"on":"off");
-    if(!sound) return;
-    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-    ctx=ctx||new AC(); ctx.resume();
-    if(still||!canAnim) chime(); else play(); // replay the map so the chime lands as the doors close
-  });
-  if(still||!canAnim){replay.hidden=true; return;}
-  replay.addEventListener("click",play);
+  svg.setAttribute("aria-describedby","lmapHint");
+  svg.addEventListener("click",play);
+  svg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play();}});
   // start when the map is on screen (on phones it sits below the headline)
   if("IntersectionObserver" in window){
-    svg.classList.add("lm-wait"); // only land and lake until it plays
+    svg.classList.add("lm-wait"); // nothing drawn until it plays
     new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();play();svg.classList.remove("lm-wait");}},{threshold:.3}).observe(svg);
   } else play();
 })();
