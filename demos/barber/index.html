@@ -10,13 +10,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318243f'/%3E%3Cpath d='M9 6h4v20H9zM19 6h4v20h-4z' fill='%23c8102e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: the price board is the hero. Big Shoulders (a typeface drawn for Chicago) on white tile, navy and barber-pole red. */
 :root{--navy:#18243f;--red:#c8102e;--blue:#2a5ea8;--tile:#f7f7f5;--grout:#e6e6e2;--mute:#5d6577}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 "Public Sans",system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
+body{margin:0;font:17px/1.6 "Source Sans 3",system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:.005em}
 a{color:var(--blue)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
@@ -34,8 +34,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .open.yes{color:#0b6b2e}.open.yes::before{background:#18a34a;box-shadow:0 0 0 3px rgba(24,163,74,.2)}
 .call{font-weight:700;text-decoration:none;color:var(--navy)}
 .hero{background:var(--tile);background-image:linear-gradient(var(--grout) 1px,transparent 1px),linear-gradient(90deg,var(--grout) 1px,transparent 1px);background-size:56px 28px;border-top:1px solid var(--grout);border-bottom:1px solid var(--grout)}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px);align-items:center}
-h1{font-size:clamp(60px,10vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(24px,3.5vw,48px);align-items:center}
+h1{font-size:clamp(54px,7.6vw,96px)}
 .sub{font-size:19px;color:var(--mute);margin:18px 0 24px;max-width:40ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn:hover{background:#a50d26}
@@ -51,13 +51,14 @@ h1{font-size:clamp(60px,10vw,120px)}
 .row small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-weight:600;font-size:15px;padding:0;list-style:none}
 .facts li::before{content:"✓ ";color:var(--red)}
-section{padding:clamp(52px,8vw,88px) 0}
-section h2{font-size:clamp(40px,6vw,60px);margin-bottom:18px}
+section{padding:clamp(36px,5vw,60px) 0}
+section h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:12px}
 .chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:24px}
-.chair .ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#dfe4ee,#c3cbdb);display:grid;place-items:end start;padding:14px;color:var(--navy);font-weight:600;font-size:14px;position:relative;overflow:hidden}
+.chair .ph{aspect-ratio:4/3;border-radius:6px;background:linear-gradient(160deg,#dfe4ee,#c3cbdb);display:grid;place-items:end start;padding:14px;color:var(--navy);font-weight:600;font-size:14px;position:relative;overflow:hidden}
 .chair .ph svg{position:absolute;inset:18% 22% auto;width:56%;opacity:.35}
 .chair h3{font-size:30px;margin-top:12px}
 .chair p{margin:2px 0 0;color:var(--mute)}
+@media(max-width:640px){.chairs{grid-template-columns:repeat(3,1fr);gap:10px}.chair .ph{aspect-ratio:3/4;padding:8px;font-size:11px}.chair h3{font-size:26px}.chair p{font-size:14px;line-height:1.35}}
 /* booking widget */
 .booker{margin-top:36px;border:3px solid var(--navy);border-radius:8px;box-shadow:8px 8px 0 var(--navy);background:#fff;overflow:hidden}
 .bk-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:14px 20px}

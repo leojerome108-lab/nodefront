@@ -10,15 +10,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffc21a' stroke-width='3'/%3E%3Cpath d='M16 16l5-5' stroke='%23ff5a1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: a garage you can trust because you can see inside it. Dark shop floor, safety yellow,
    a live repair tracker with photo approvals, and a "what's that noise?" checker. Every name, price and number is made up. */
 :root{--bg:#121417;--panel:#1b1e23;--panel2:#23272e;--line:#2f343c;--ink:#eef0f3;--mute:#9aa3ad;--y:#ffc21a;--o:#ff5a1f;--g:#3ddc84;--b:#5ab0ff;--r:#ff4d5e;
-  --head:"Chakra Petch",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+  --head:"Saira Condensed",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body{margin:0;font:16px/1.6 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em}
 a{color:var(--y)}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
@@ -37,7 +37,7 @@ nav.main{display:flex;gap:4px}
 nav.main a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:6px}
 nav.main a:hover{color:var(--ink);background:var(--panel)}
 .call{font-family:var(--mono);font-weight:700;color:var(--y);text-decoration:none;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:8px;background:var(--y);color:#121417;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:8px;background:var(--y);color:#121417;font:700 16px Barlow,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--y)}
@@ -46,10 +46,10 @@ nav.main a:hover{color:var(--ink);background:var(--panel)}
 .hero{position:relative;overflow:hidden;background:
   linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px,
   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(24px,3.5vw,48px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;color:var(--y);border:1px solid rgba(255,194,26,.35);padding:4px 10px;border-radius:999px;margin-bottom:18px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(61,220,132,.18)}
-h1{font-size:clamp(44px,7vw,86px)}
+h1{font-size:clamp(40px,5.4vw,68px)}
 h1 em{font-style:normal;color:var(--y)}
 .sub{font-size:19px;color:var(--mute);max-width:46ch;margin:18px 0 26px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
@@ -65,16 +65,16 @@ h1 em{font-style:normal;color:var(--y)}
 .gauge .read b{font-family:var(--mono);font-size:20px}
 #needle{transform-origin:150px 150px;transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
 /* sections */
-section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
 .kicker{font-family:var(--mono);font-size:13px;color:var(--o);letter-spacing:.06em;margin-bottom:10px;display:block}
-section h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
+section h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:10px}
 .lead{color:var(--mute);max-width:60ch;margin:0 0 30px;font-size:18px}
 /* noise checker */
 .checker{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
 .step h3{font-size:16px;color:var(--mute);margin-bottom:12px;letter-spacing:.06em}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:600 15px Inter,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
+.chips button{font:600 15px Barlow,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
 .chips button:hover{border-color:var(--y)}
 .chips button[aria-pressed="true"]{background:var(--y);color:#121417;border-color:var(--y)}
 .chips .ico{font-size:18px}
@@ -121,7 +121,7 @@ section h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
 .tag.now{background:rgba(255,77,94,.18);color:#ff8a95}.tag.soon{background:rgba(255,194,26,.15);color:var(--y)}.tag.ok{background:rgba(61,220,132,.15);color:var(--g)}
 .yn{display:flex;gap:6px;align-items:center}
 .yn .amt{font-family:var(--mono);font-weight:700;min-width:62px;text-align:right}
-.yn button{font:700 13px Inter,sans-serif;border-radius:8px;padding:8px 10px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:38px}
+.yn button{font:700 13px Barlow,sans-serif;border-radius:8px;padding:8px 10px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:38px}
 .yn button[aria-pressed="true"].ok{background:var(--g);color:#06210f;border-color:var(--g)}
 .yn button[aria-pressed="true"].no{background:var(--panel);color:var(--mute);border-color:var(--mute)}
 .total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-weight:700}
@@ -132,7 +132,7 @@ section h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
 .ptabs button[aria-selected="true"]{background:var(--ink);color:#121417;border-color:var(--ink)}
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
 .pc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.pc h3{font-size:18px;text-transform:none;font-family:Inter,sans-serif;font-weight:700;letter-spacing:0}
+.pc h3{font-size:18px;text-transform:none;font-family:Barlow,sans-serif;font-weight:700;letter-spacing:0}
 .pc .amt{font:700 30px var(--mono);color:var(--y);margin:8px 0 10px}
 .pc .split{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:6px}
 .pc .split .p{background:var(--b)}.pc .split .l{background:var(--o)}
@@ -159,7 +159,7 @@ section h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
 /* booking */
 .book{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.days button,.slots button{font:600 14px Inter,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 4px;cursor:pointer;min-height:56px}
+.days button,.slots button{font:600 14px Barlow,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 4px;cursor:pointer;min-height:56px}
 .days button b{display:block;font:700 18px var(--mono)}
 .days button[aria-pressed="true"],.slots button[aria-pressed="true"]{background:var(--y);color:#121417;border-color:var(--y)}
 .days button:disabled{opacity:.35;cursor:not-allowed}
@@ -171,7 +171,7 @@ section h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
 .toggles input{width:20px;height:20px;accent-color:var(--y)}
 .field{margin-top:12px}
 .field label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:5px}
-.field input,.field select{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+.field input,.field select{width:100%;font:16px Barlow,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .field input:focus,.field select:focus{border-color:var(--y);outline:none}
 #bMsg{min-height:1.5em;font-weight:700;color:var(--g);margin-top:10px}
 /* reviews-free promise row */
@@ -206,7 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div>
     <span class="eyebrow" id="openTag"><i></i>Open · bays filling up</span>
     <h1>We show you <em>the problem</em> before we fix it.</h1>
-    <p class="sub">Honest repairs for Avondale and the Northwest Side. Every inspection comes with photos, a clear price, and nothing gets done until you tap approve.</p>
+    <p class="sub">Repairs for Avondale and the Northwest Side. You get photos and a price after every inspection, and we don't start until you tap approve.</p>
     <div class="ctas"><a class="btn" href="#book">Book a drop-off</a><a class="btn ghost" href="#noise">What's that noise?</a></div>
     <div class="trust"><span><b>12 mo / 12k mi</b> parts &amp; labor warranty</span><span><b>Photos</b> with every estimate</span><span><b>Same-day</b> oil &amp; brakes</span></div>
   </div>
@@ -218,7 +218,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="url(#arcG)" stroke-width="18" stroke-linecap="round" opacity=".9"/>
       <g id="ticks"></g>
       <g id="needle"><path d="M150 150L150 46" stroke="#eef0f3" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="11" fill="#eef0f3"/><circle cx="150" cy="150" r="4" fill="#121417"/></g>
-      <text x="30" y="176" fill="#9aa3ad" font-size="12" font-family="JetBrains Mono">EMPTY</text><text x="270" y="176" fill="#9aa3ad" font-size="12" font-family="JetBrains Mono" text-anchor="end">FULL</text>
+      <text x="30" y="176" fill="#9aa3ad" font-size="12" font-family="IBM Plex Mono">EMPTY</text><text x="270" y="176" fill="#9aa3ad" font-size="12" font-family="IBM Plex Mono" text-anchor="end">FULL</text>
     </svg>
     <p id="gDesc" class="sr" style="position:absolute;left:-9999px"></p>
     <div class="read"><div><small>Open bays</small><b id="gBays">2 of 5</b></div><div><small>Oil change wait</small><b id="gWait">~35 min</b></div><div><small>Next drop-off</small><b id="gNext">Today</b></div></div>
@@ -260,7 +260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section id="prices"><div class="wrap">
   <span class="kicker">// 03 · PRICE BOARD</span>
-  <h2>Prices on the wall, not in our heads</h2>
+  <h2>What it usually costs</h2>
   <p class="lead">Typical prices for common cars, split into parts and labor so you can see where the money goes.</p>
   <div class="ptabs" role="tablist" aria-label="Price categories" id="ptabs"></div>
   <div class="prices" id="plist" role="tabpanel"></div>
