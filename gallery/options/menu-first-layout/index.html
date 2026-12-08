@@ -20,10 +20,12 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1
 .sample{background:#fff3c4;color:#5a4500;text-align:center;font-size:14px;font-weight:700;padding:8px 12px}
 .sample a{color:inherit}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 10px}
-.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;letter-spacing:.01em}
+.logo{white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;letter-spacing:.01em}
 .logo span{color:var(--chili)}
 .open{font-size:15px;font-weight:700;color:var(--jade);display:flex;align-items:center;gap:8px}
 .open::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--jade)}
+.open.closed{color:var(--mute)}
+.open.closed::before{background:var(--mute)}
 .intro{padding:6px 0 14px}
 .intro h1{font-size:clamp(30px,4.2vw,46px)}
 .intro p{margin:8px 0 0;color:var(--mute);max-width:60ch}
@@ -80,7 +82,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
 <div class="wrap">
   <header class="top">
     <div class="logo">Lucky Alley <span>Noodles</span></div>
-    <div class="open">Open now, until 9pm</div>
+    <div class="open" id="openNow">Mon–Sat 11am to 9pm, Sun noon to 8pm</div>
   </header>
   <div class="intro">
     <h1>The menu is the homepage.</h1>
@@ -170,6 +172,14 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
 const tabs=[...document.querySelectorAll(".tabs a")];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(t=>t.classList.toggle("on",t.getAttribute("href")==="#"+e.target.id));}})},{rootMargin:"-80px 0px -60% 0px"});
 document.querySelectorAll(".cat").forEach(s=>io.observe(s));
+// "Open now" uses the listed hours in Chicago time, so it never says open at 2am.
+(function(){
+  const el=document.getElementById("openNow");
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const sun=p.weekday==="Sun", h=+p.hour+(+p.minute)/60, open=sun?12:11, close=sun?20:21;
+  if(h>=open&&h<close){el.textContent="Open now, until "+(close-12)+"pm";}
+  else{el.classList.add("closed");el.textContent="Closed, opens "+(h<open?(sun?"noon":"11am"):(p.weekday==="Sat"?"Sun noon":"11am"));}
+})();
 </script>
 </body>
 </html>
