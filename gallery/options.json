@@ -260,6 +260,23 @@
         "beauty"
       ],
       "source": "gallery"
+    },
+    {
+      "id": "catering-requests-dashboard",
+      "name": "Catering requests dashboard",
+      "type": "dashboard",
+      "date": "2026-12-08",
+      "preview": "/gallery/options/catering-requests-dashboard/",
+      "description": "Every catering and party tray request from your website lands in one list. You see how full the kitchen already is that day, set a price per guest, and send the quote in one tap.",
+      "fits": [
+        "Restaurant that caters",
+        "Taqueria or party trays",
+        "Bakery or deli"
+      ],
+      "niches": [
+        "food"
+      ],
+      "source": "gallery"
     }
   ]
 }

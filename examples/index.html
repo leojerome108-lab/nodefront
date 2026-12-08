@@ -126,6 +126,8 @@ dialog.pv::backdrop{background:rgba(10,16,13,.72);backdrop-filter:blur(3px)}
   .bar nav .hide-sm{display:none}
   .filterbar .wrap{flex-direction:column;align-items:stretch;gap:8px}
   .biz{justify-content:space-between}
+  /* fade on the right edge hints that the chips swipe; extra end padding lets the last chip clear the fade */
+  .chips{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);padding-right:36px}
   dialog.pv{width:100vw;height:100dvh;border-radius:0}
   .pv-top{padding:10px 12px}
   .pv-top .open-full{display:none}

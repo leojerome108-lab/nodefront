@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catering requests dashboard (sample design) | Nodefront examples</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sample design: an owner dashboard where a restaurant sees catering and party tray requests from its website, checks kitchen space by day, and sends a quote. Made-up business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Gallery option: Catering requests dashboard (dashboard). Made-up business "Bramble & Rye Kitchen". */
+:root{--bg:#f6f1e7;--ink:#2a1f1a;--mute:#6a5c52;--card:#fffdf8;--line:#e3d8c6;--plum:#5b2a45;--plum-lt:#f1e4ec;--sage:#2f6b4f;--sage-lt:#e2efe7;--amber:#a65e00;--amber-lt:#fbeed6;--red:#a3302a;--red-lt:#f8e1df}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Archivo",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+h1,h2,h3{font-variation-settings:"wdth" 80;font-weight:850;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.sample{background:#fff3c4;color:#5a4500;text-align:center;font-size:14px;font-weight:700;padding:8px 12px}
+.sample a{color:inherit}
+header.top{background:var(--plum);color:#fff}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:900;font-size:21px;font-variation-settings:"wdth" 75}
+.logo small{font-weight:600;font-size:14px;opacity:.8;margin-left:8px}
+.today{font-size:14px;font-weight:600;opacity:.9}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px 0 14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:28px;font-variation-settings:"wdth" 75;line-height:1.1}
+.tile span{font-size:13px;color:var(--mute);font-weight:600}
+.tile.hot{border-color:var(--plum);box-shadow:inset 4px 0 0 var(--plum)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start;padding-bottom:26px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.panel h2{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.panel h2 small{font-size:13px;font-weight:600;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.reqs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.req{width:100%;text-align:left;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink)}
+.req[aria-current="true"]{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum)}
+.date{text-align:center;background:var(--plum-lt);color:var(--plum);border-radius:8px;padding:4px 0;line-height:1.05}
+.date small{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.date b{font-size:22px}
+.req .who b{display:block;font-size:16px}
+.req .who span{font-size:13px;color:var(--mute)}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.s-new{background:var(--amber-lt);color:var(--amber)}
+.s-quoted{background:var(--plum-lt);color:var(--plum)}
+.s-confirmed{background:var(--sage-lt);color:var(--sage)}
+.s-declined{background:#eee;color:#555}
+.empty{color:var(--mute);font-size:14px;padding:8px 2px}
+/* kitchen space strip */
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:4px 0 6px}
+.day{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);font-weight:700}
+.day .bar{width:100%;height:58px;background:#efe7da;border-radius:5px;position:relative;overflow:hidden}
+.day .bar i{position:absolute;left:0;right:0;bottom:0;background:var(--sage);border-radius:5px 5px 0 0}
+.day .bar i.near{background:var(--amber)}
+.day .bar i.over{background:var(--red)}
+.day.sel .bar{outline:2px solid var(--plum);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* detail */
+.detail h3{font-size:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 10px}
+.meta b{color:var(--ink)}
+.note{background:#fff;border-left:4px solid var(--line);padding:8px 10px;font-size:14px;margin:0 0 10px}
+.warn{border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600;margin:0 0 10px}
+.warn.ok{background:var(--sage-lt);color:var(--sage)}
+.warn.near{background:var(--amber-lt);color:#7a4500}
+.warn.over{background:var(--red-lt);color:var(--red)}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:end;margin-bottom:10px}
+.quote label{font-size:13px;font-weight:800;display:block}
+.quote select,.quote input{width:100%;font:inherit;font-size:15px;padding:7px 8px;border:1px solid #cbbfae;border-radius:8px;background:#fff;color:var(--ink)}
+.total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px;font-size:14px;color:var(--mute)}
+.total b{font-size:26px;color:var(--ink);font-variation-settings:"wdth" 75}
+.msg{width:100%;font:inherit;font-size:14px;line-height:1.45;border:1px solid #cbbfae;border-radius:8px;padding:8px;background:#fff;color:var(--ink);resize:vertical;min-height:92px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:2px solid var(--plum);background:var(--plum);color:#fff;font-weight:800;border-radius:9px;padding:8px 14px;font-size:15px}
+.btn.alt{background:#fff;color:var(--plum)}
+.btn.ghost{background:#fff;color:#555;border-color:#bbb}
+.toast{font-size:14px;font-weight:700;color:var(--sage);min-height:21px;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:14px;color:var(--mute)}
+footer a{color:var(--ink);font-weight:700}
+@media (max-width:860px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .day{font-size:10px}
+  .day .bar{height:46px}
+}
+@media (max-width:420px){.quote{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sample">Sample design for a made-up restaurant, Bramble &amp; Rye Kitchen. See more in <a href="/examples/">Nodefront examples</a>.</div>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">Bramble &amp; Rye Kitchen <small>Owner view: catering</small></div>
+    <div class="today" id="today"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="tiles" aria-label="Summary">
+    <div class="tile hot"><b id="t-new">0</b><span>New requests to answer</span></div>
+    <div class="tile"><b id="t-quoted">0</b><span>Quotes sent, waiting to hear back</span></div>
+    <div class="tile"><b id="t-booked">$0</b><span>Confirmed for the next 2 weeks</span></div>
+    <div class="tile"><b id="t-next">None</b><span>Next confirmed event</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-reqs">
+      <h2 id="h-reqs">Requests from your website <small>tap one to answer</small></h2>
+      <div class="tabs" role="group" aria-label="Show">
+        <button type="button" data-f="open" aria-pressed="true">Needs you</button>
+        <button type="button" data-f="confirmed" aria-pressed="false">Confirmed</button>
+        <button type="button" data-f="all" aria-pressed="false">All</button>
+      </div>
+      <ul class="reqs" id="reqs"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="h-space">
+      <h2 id="h-space">Kitchen space, next 14 days <small>guests already booked, out of 120 a day</small></h2>
+      <div class="days" id="days"></div>
+      <div class="legend"><span><i style="background:var(--sage)"></i>Room to spare</span><span><i style="background:var(--amber)"></i>Getting full</span><span><i style="background:var(--red)"></i>Over the limit</span></div>
+      <div class="detail" id="detail"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Sample design by Nodefront. The restaurant, customers, dates and prices are made up, and nothing is sent. Want catering requests to land in one place like this? <a href="/?ask=Catering%20requests%20dashboard#contact">Ask for this on your site</a>.</div>
+</footer>
+
+<script>
+const LIMIT=120;
+const PRICES={"Taco bar":16,"Family-style dinner":24,"Sandwich and salad trays":13};
+// Made-up requests. `in` = days from today, so the sample never looks out of date.
+const reqs=[
+  {id:1,name:"Marisol",what:"Graduation party",in:4,guests:45,menu:"Taco bar",how:"Pickup, 1 pm",status:"new",note:"Two guests are vegetarian. Can we get extra salsa verde?"},
+  {id:2,name:"Dev",what:"Office lunch",in:2,guests:30,menu:"Sandwich and salad trays",how:"Delivery to West Loop, 11:45 am",status:"new",note:"Need it labeled for allergies (nuts)."},
+  {id:3,name:"Paulina",what:"Baby shower",in:9,guests:60,menu:"Family-style dinner",how:"Pickup, 4 pm",status:"quoted",price:24,note:"Fine with any sides."},
+  {id:4,name:"Tom",what:"Church dinner",in:4,guests:55,menu:"Family-style dinner",how:"Delivery, 5 pm",status:"confirmed",price:22},
+  {id:5,name:"Keisha",what:"Birthday",in:4,guests:35,menu:"Taco bar",how:"Pickup, 6 pm",status:"new",note:"First time ordering, saw you on Google."},
+  {id:6,name:"Andre",what:"Team banquet",in:11,guests:80,menu:"Taco bar",how:"Delivery to a park district gym, 6 pm",status:"confirmed",price:15},
+  {id:7,name:"Lena",what:"Book club",in:6,guests:12,menu:"Sandwich and salad trays",how:"Pickup, noon",status:"quoted",price:13}
+];
+const $=s=>document.querySelector(s);
+const tz="America/Chicago";
+const now=new Date();
+const dayDate=n=>new Date(now.getTime()+n*864e5);
+const fmt=(n,o)=>dayDate(n).toLocaleDateString("en-US",{timeZone:tz,...o});
+const money=v=>"$"+v.toLocaleString("en-US");
+let filter="open",sel=null,selDay=null;
+
+const booked=n=>reqs.filter(r=>r.in===n&&r.status==="confirmed").reduce((a,r)=>a+r.guests,0);
+const level=g=>g>LIMIT?"over":g>=LIMIT*.7?"near":"ok";
+
+function tiles(){
+  $("#t-new").textContent=reqs.filter(r=>r.status==="new").length;
+  $("#t-quoted").textContent=reqs.filter(r=>r.status==="quoted").length;
+  const c=reqs.filter(r=>r.status==="confirmed"&&r.in<14);
+  $("#t-booked").textContent=money(c.reduce((a,r)=>a+r.guests*r.price,0));
+  const nx=c.sort((a,b)=>a.in-b.in)[0];
+  $("#t-next").textContent=nx?fmt(nx.in,{weekday:"short"})+", "+nx.guests+" guests":"None";
+}
+function list(){
+  const rows=reqs.filter(r=>filter==="all"||(filter==="open"?r.status==="new"||r.status==="quoted":r.status===filter))
+    .filter(r=>selDay===null||r.in===selDay).sort((a,b)=>a.in-b.in);
+  const label={new:"New",quoted:"Quote sent",confirmed:"Confirmed",declined:"Said no"};
+  $("#reqs").innerHTML=rows.length?rows.map(r=>`<li><button type="button" class="req" data-id="${r.id}" aria-current="${sel===r.id}">
+    <span class="date"><small>${fmt(r.in,{weekday:"short"})}</small><b>${fmt(r.in,{day:"numeric"})}</b></span>
+    <span class="who"><b>${r.name}: ${r.what}</b><span>${r.guests} guests · ${r.menu}</span></span>
+    <span class="pill s-${r.status}">${label[r.status]}</span></button></li>`).join("")
+    :`<li class="empty">Nothing here${selDay!==null?" on "+fmt(selDay,{weekday:"long"}):""}. <button type="button" class="btn ghost" id="clr">Show every day</button></li>`;
+}
+function days(){
+  let h="";
+  for(let n=0;n<14;n++){
+    const g=booked(n),pct=Math.min(g/LIMIT,1)*100;
+    h+=`<button type="button" class="day${selDay===n?" sel":""}" data-day="${n}" style="border:0;background:none;padding:0" aria-label="${fmt(n,{weekday:"long",month:"short",day:"numeric"})}: ${g} of ${LIMIT} guests booked">
+      <span class="bar"><i class="${level(g)}" style="height:${pct}%"></i></span>${fmt(n,{weekday:"narrow"})}<br>${fmt(n,{day:"numeric"})}</button>`;
+  }
+  $("#days").innerHTML=h;
+}
+function detail(){
+  const r=reqs.find(x=>x.id===sel);
+  if(!r){$("#detail").innerHTML=`<p class="empty">Pick a request on the left to see if the kitchen has room and send a quote. Tap a day above to see only that day.</p>`;return}
+  const others=booked(r.in)-(r.status==="confirmed"?r.guests:0), after=others+r.guests, lv=level(after);
+  const warn={ok:`Room to spare: ${others} guests already booked that day, ${after} with this one.`,
+    near:`Getting full: ${others} already booked that day, ${after} of ${LIMIT} with this one.`,
+    over:`Over your limit: ${others} already booked that day. This would make ${after} of ${LIMIT}.`}[lv];
+  const price=r.price||PRICES[r.menu];
+  $("#detail").innerHTML=`<h3>${r.name}: ${r.what}</h3>
+    <div class="meta"><span><b>${fmt(r.in,{weekday:"long",month:"long",day:"numeric"})}</b></span><span><b>${r.guests}</b> guests</span><span>${r.how}</span></div>
+    ${r.note?`<p class="note">“${r.note}”</p>`:""}
+    <p class="warn ${lv}">${warn}</p>
+    <div class="quote">
+      <div><label for="q-menu">Menu</label><select id="q-menu">${Object.keys(PRICES).map(m=>`<option${m===r.menu?" selected":""}>${m}</option>`).join("")}</select></div>
+      <div><label for="q-pp">Price per guest ($)</label><input id="q-pp" type="number" min="5" max="80" step="1" value="${price}"></div>
+      <div class="total"><span>${r.guests} guests × <span id="q-each">${money(price)}</span></span><b id="q-total">${money(price*r.guests)}</b></div>
+    </div>
+    <label for="q-msg" style="font-size:13px;font-weight:800">Text to send ${r.name}</label>
+    <textarea class="msg" id="q-msg"></textarea>
+    <div class="actions">
+      ${r.status==="confirmed"?"":`<button type="button" class="btn" data-act="quoted">${r.status==="quoted"?"Resend quote":"Send quote"}</button>
+      <button type="button" class="btn alt" data-act="confirmed">Mark confirmed</button>
+      <button type="button" class="btn ghost" data-act="declined">Can't do this date</button>`}
+    </div>
+    <div class="toast" id="toast" role="status"></div>`;
+  const upd=()=>{
+    const pp=Math.max(0,parseInt($("#q-pp").value,10)||0),tot=pp*r.guests;
+    $("#q-each").textContent=money(pp);$("#q-total").textContent=money(tot);
+    $("#q-msg").value=`Hi ${r.name}, thanks for thinking of us! ${$("#q-menu").value} for ${r.guests} on ${fmt(r.in,{weekday:"long",month:"short",day:"numeric"})} comes to ${money(tot)} (${money(pp)} a guest). ${r.how}. Reply YES and we'll hold the date. - Bramble & Rye`;
+  };
+  $("#q-menu").onchange=()=>{$("#q-pp").value=PRICES[$("#q-menu").value];upd()};
+  $("#q-pp").oninput=upd;upd();
+}
+function all(){tiles();days();list();detail()}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.f){filter=t.dataset.f;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b===t));list();}
+  else if(t.dataset.id){sel=+t.dataset.id;list();detail();if(innerWidth<=860)$("#detail").scrollIntoView({behavior:"smooth",block:"start"});}
+  else if(t.dataset.day){const d=+t.dataset.day;selDay=selDay===d?null:d;filter="all";document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==="all"));days();list();}
+  else if(t.id==="clr"){selDay=null;days();list();}
+  else if(t.dataset.act){
+    const r=reqs.find(x=>x.id===sel);r.status=t.dataset.act;r.price=Math.max(0,parseInt($("#q-pp").value,10)||0);r.menu=$("#q-menu").value;
+    const msg={quoted:"Quote saved. In the real version this texts "+r.name+".",confirmed:"Booked. The kitchen bar for that day went up.",declined:"Marked as a no. In the real version "+r.name+" gets a polite note."}[r.status];
+    all();const ts=$("#toast");if(ts)ts.textContent=msg;
+  }
+});
+$("#today").textContent="Today: "+fmt(0,{weekday:"long",month:"long",day:"numeric"});
+sel=1;all();
+</script>
+</body>
+</html>
