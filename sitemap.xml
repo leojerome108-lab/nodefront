@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nodefront.com.co/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://nodefront.com.co/examples/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nodefront.com.co/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nodefront.com.co/barbershop-websites/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nodefront.com.co/restaurant-websites/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nodefront.com.co/auto-repair-websites/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nodefront.com.co/home-service-websites/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nodefront.com.co/areas/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nodefront.com.co/examples/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
