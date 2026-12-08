@@ -24,7 +24,7 @@ A scheduled Claude task runs this once a night (about 1:40 AM Chicago time). Eac
 
 ## Leo's rules
 - Nodefront: Chicago street-sign look, Archivo font, sign green `#0b5d3b`. Gallery options may use their own colors (that's the point) but the gallery page itself keeps the brand.
-- Prices (don't change them): $199 build (up to 4 pages), $29/month, add-ons page $40, booking $49, Google profile cleanup $39, gallery $29.
+- Prices (don't change them): $349 build (up to 4 pages), $39/month, add-ons page $40, booking $49, Google profile cleanup $39, gallery $29.
 - Plain words. Leo is a student and clients are small shop owners.
 - Don't edit `demos/`, `mockup/` or the main `index.html` in a loop run; other work happens there. Suggest instead.
 - Keep `/gallery/index.html` as the forwarding page to `/examples/`.
