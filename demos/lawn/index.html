@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: one business, two seasons. A summer/winter switch repaints the whole site: the illustrated yard,
    the services, plans, prices and tools. Every name, price and number is made up. */
@@ -20,7 +20,7 @@ body.winter{--bg:#eef4fa;--ink:#12233a;--main:#1f4f86;--main-dk:#143761;--pop:#c
   --sky1:#8fa9c9;--sky2:#dfe8f3;--grass:#f4f8fc;--grass2:#dfe9f4;--roof:#7b8ea6;--wall:#e8dcc8;--tree:#5a6f62}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"opsz" 14;color:var(--ink);background:var(--bg);transition:background .5s,color .5s}
+body{margin:0;font:17px/1.6 "Libre Franklin",system-ui,sans-serif;font-variation-settings:"opsz" 14;color:var(--ink);background:var(--bg);transition:background .5s,color .5s}
 h1,h2,h3{font-variation-settings:"opsz" 96;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
 a{color:var(--main)}
 .wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
@@ -202,7 +202,7 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 <div class="hero"><div class="wrap hgrid">
   <div>
     <span class="status" id="status"><b id="statusTag">Today</b><span id="statusTxt">Crews mowing in Lincoln Square</span></span>
-    <h1 id="headline">Your yard, handled all season.</h1>
+    <h1 id="headline">Mowed every week, all summer long.</h1>
     <p class="sub" id="subline">Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.</p>
     <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn alt" href="#estimate">Price it in 10 seconds</a></div>
   </div>
@@ -340,7 +340,7 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 <script>
 const $=id=>document.getElementById(id);
 const S={
-  summer:{h:"Your yard, handled all season.",s:"Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.",t:"Summer services",tag:"Today",st:"Crews mowing in Lincoln Square and North Center",
+  summer:{h:"Mowed every week, all summer long.",s:"Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.",t:"Summer services",tag:"Today",st:"Crews mowing in Lincoln Square and North Center",
     facts:[["Weekly","same mow day, every week"],["Photo","texted after every visit"],["8","North Side neighborhoods"],["1 day","to get your quote"]],
     list:[["🌱","Weekly mowing","Mow, edge and blow, same day every week.","From $45 a visit"],["🍂","Spring and fall cleanup","Leaves, branches and beds cleared out.","From $160"],["🪣","Gutter cleaning","Cleared and flushed, debris hauled away.","From $120"],["🌷","Mulch and planting","Fresh mulch, shrubs and seasonal flowers.","Priced by bed size"]],
     plans:[["Basic","Mowing every 2 weeks",120,["Mow, edge, blow","Text + photo after each visit","Spring cleanup","Fall leaf cleanup","Gutters twice a year"],[1,1,0,0,0]],
