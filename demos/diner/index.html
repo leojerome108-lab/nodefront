@@ -10,14 +10,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3261e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff7e8' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,600;0,700;1,600;1,700&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: a corner diner's counter. Cream paper, cherry red, mustard, a checkered edge, and a specials board that changes every day. */
 :root{--cream:#fff7e8;--paper:#fffdf7;--red:#b3261e;--red-dk:#8f1d17;--mustard:#f2b632;--ink:#2a1a14;--mute:#6b5a50;--line:#ead9bd}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 "Karla",system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+body{margin:0;font:17px/1.6 "Cabin",system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
 a{color:var(--red)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
 :focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
@@ -25,7 +25,7 @@ a{color:var(--red)}
 .demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 12px}.demo a{color:#fff;font-weight:700}
 .check{height:14px;background:repeating-conic-gradient(var(--red) 0 25%,var(--cream) 0 50%) 0 0/14px 14px}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,36px)}
-.logo{font-family:"Fraunces";font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font-family:"Zilla Slab";font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo i{width:30px;height:30px;border-radius:50%;border:5px solid var(--red);display:inline-block}
 .hdr-r{display:flex;align-items:center;gap:16px;font-weight:700;font-size:15px}
 .open{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
@@ -42,15 +42,15 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 h1{font-size:clamp(50px,8vw,96px)}
 h1 em{font-style:italic;color:var(--red)}
 .sub{font-size:20px;color:var(--mute);margin:18px 0 26px;max-width:42ch}
-.board{background:#23302a;color:#f4f1e6;border-radius:10px;padding:24px 26px;border:10px solid #8a5a35;box-shadow:0 14px 30px rgba(42,26,20,.25);font-family:"Fraunces";transform:rotate(1deg)}
-.board .day{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);font-family:"Karla";font-weight:700}
+.board{background:#23302a;color:#f4f1e6;border-radius:10px;padding:24px 26px;border:10px solid #8a5a35;box-shadow:0 14px 30px rgba(42,26,20,.25);font-family:"Zilla Slab";transform:rotate(1deg)}
+.board .day{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);font-family:"Cabin";font-weight:700}
 .board h2{font-size:34px;margin:4px 0 14px;font-weight:600}
 .board ul{list-style:none;padding:0;margin:0}
 .board li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(244,241,230,.25);font-size:19px;font-weight:600}
 .board li span:last-child{color:var(--mustard)}
 .board .so{text-decoration:line-through;opacity:.55}
 .notice{background:var(--mustard);color:var(--ink);text-align:center;font-weight:700;padding:10px 16px}
-.board small{display:block;font-family:"Karla";font-size:13px;opacity:.75;margin-top:12px}
+.board small{display:block;font-family:"Cabin";font-size:13px;opacity:.75;margin-top:12px}
 section{padding:clamp(52px,7vw,84px) 0}
 section h2{font-size:clamp(38px,5vw,56px);margin-bottom:12px}
 .menu-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
@@ -64,8 +64,8 @@ section h2{font-size:clamp(38px,5vw,56px);margin-bottom:12px}
 .item{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
 .item h3{font-size:21px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .item p{margin:2px 0 0;color:var(--mute);font-size:15px}
-.item .pr{font-family:"Fraunces";font-weight:800;font-size:20px;white-space:nowrap}
-.tag{font-family:"Karla";font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.item .pr{font-family:"Zilla Slab";font-weight:800;font-size:20px;white-space:nowrap}
+.tag{font-family:"Cabin";font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
 .tag.pop{background:var(--red);color:#fff;box-shadow:none}
 .empty{padding:24px 0;color:var(--mute)}
 .order{background:var(--red);color:#fff}
