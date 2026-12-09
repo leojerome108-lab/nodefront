@@ -172,12 +172,13 @@ summary::after{color:var(--brass)}
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
 
+<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Northbound Barber Co. is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <div class="pole" aria-hidden="true"></div>
-<header><div class="wrap"><a class="logo" href="#main">Northbound Barber Co.</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+13125550142">(312) 555-0142</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="#main" style="display:flex;align-items:center;gap:10px"><img class="nf-seal" src="/demos/assets/emblems/mark-barber.png" width="40" height="40" alt="">Northbound Barber Co.</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+13125550142">(312) 555-0142</a></div></div></header>
 
 <main id="main">
 <div class="hero"><div class="wrap">
@@ -230,6 +231,10 @@ summary::after{color:var(--brass)}
   </div>
 </div></section>
 
+<section class="shelf" id="shelf" style="--sh-ink:#350d16;--sh-paper:#f6f5f2;--sh-accent:#8a5a1c"><div class="wrap">
+  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/brush.glb" data-ink="#350d16" data-paper="#f6f5f2" data-yaw="0.4" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-barber.png" alt="" loading="lazy"><figcaption><b>Badger shaving brush</b> · $34</figcaption></figure>
+  <div class="shelf-copy"><p class="shelf-k">On the shelf</p><h2 data-words>Take the chair home with you.</h2><p>The same stuff we use at the station, sold at the front counter. Ask your barber which one suits your hair.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-tin.png" alt="Tin of matte pomade" loading="lazy" width="72" height="86"><h3>Matte pomade</h3><b>$18</b><p>3 oz tin. Medium hold, no shine, rinses out with water.</p></li><li><img src="/demos/assets/emblems/p-oil.png" alt="Dropper bottle of beard oil" loading="lazy" width="72" height="86"><h3>Beard oil</h3><b>$16</b><p>1 oz, cedar and bergamot. Three drops after a shower.</p></li><li class="noimg"><h3>Gift card</h3><b>$25+</b><p>Any amount, printed at the counter or texted to them.</p></li></ul></div>
+</div></section>
 <section class="faq-s" style="background:var(--tile);border-top:1px solid var(--grout)"><div class="wrap faq">
   <div><h2>Good to know</h2><p>Questions people ask at the front desk.</p></div>
   <div>
@@ -348,6 +353,6 @@ summary();
 <script>window.demoMotion=function(g){
   g.from(".board .row",{x:-14,autoAlpha:0,duration:.6,ease:"power2.out",stagger:.06,delay:.55});
 };</script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
 </body>
 </html>

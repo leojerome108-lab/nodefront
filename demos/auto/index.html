@@ -221,12 +221,13 @@ header{background:rgba(11,29,51,.9)}
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
 
+<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Torque &amp; Tread Auto Care is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <header><div class="wrap">
-  <a class="logo" href="#main"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#ff6a2b" stroke-width="3"/><circle cx="17" cy="17" r="3" fill="#ff6a2b"/><path d="M17 17l7-7" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/></svg>Torque &amp; Tread</a>
+  <a class="logo" href="#main"><img class="nf-seal" src="/demos/assets/emblems/mark-auto.png" width="40" height="40" alt="">Torque &amp; Tread</a>
   <nav class="main" aria-label="Sections"><a href="#noise">Noise checker</a><a href="#track">Track my car</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
   <a class="call" href="tel:+17735550129">(773) 555-0129</a>
 </div></header>
@@ -297,6 +298,10 @@ header{background:rgba(11,29,51,.9)}
   <p class="fine">Example prices only. Trucks, European cars and hybrids can cost more. We always confirm before starting.</p>
 </div></section>
 
+<section class="shelf" id="shelf" style="--sh-ink:#0b1d33;--sh-paper:#eef4fb;--sh-accent:#d9480f"><div class="wrap">
+  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/plug.glb" data-ink="#0b1d33" data-paper="#eef4fb" data-yaw="0.5" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-auto.png" alt="" loading="lazy"><figcaption><b>Iridium spark plugs</b> · from $89 installed</figcaption></figure>
+  <div class="shelf-copy"><p class="shelf-k">Parts counter</p><h2 data-words>Parts we keep on the shelf.</h2><p>These are in stock most days, so the job can start the same morning. Prices include the part and the labor.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-quart.png" alt="Quart of motor oil" loading="lazy" width="72" height="86"><h3>Full synthetic oil change</h3><b>$79</b><p>Up to 5 quarts, new filter, and a 20-point look-over.</p></li><li class="noimg"><h3>Wiper blades, pair</h3><b>$36</b><p>Winter blades, fitted in the lot while you wait.</p></li><li class="noimg"><h3>Battery test and swap</h3><b>from $189</b><p>Free test. New battery with 3-year warranty, installed.</p></li></ul></div>
+</div></section>
 <section class="winter" id="winter"><div class="wrap wgrid">
   <div>
     <span class="kicker" style="color:var(--b)">// 04 · CHICAGO WINTER CHECK</span>
@@ -468,7 +473,7 @@ $("bForm").addEventListener("submit",e=>{e.preventDefault();const m=$("bMsg");m.
 
 $("mapGo").onclick=()=>toast("Example site: on a real site this opens Google Maps directions to the shop.");
 </script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
 <script type="module">
 const c=document.querySelector(".wheel3d"),n=navigator.connection;
 if(matchMedia("(min-width:900px)").matches&&!(n&&n.saveData)&&document.createElement("canvas").getContext("webgl2")){

@@ -217,12 +217,13 @@ body.winter .mowpass{background:repeating-linear-gradient(90deg,rgba(255,255,255
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
 
+<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Ravenswood Lawn &amp; Snow is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <header><div class="wrap">
-  <a class="logo" href="#main"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 17c3-7 5-11 8-13 3 2 5 6 8 13z" fill="#fff"/></svg></i>Ravenswood</a>
+  <a class="logo" href="#main"><img class="nf-seal" src="/demos/assets/emblems/mark-lawn.png" width="40" height="40" alt="">Ravenswood</a>
   <nav class="main" aria-label="Sections"><a href="#services">Services</a><a href="#plans">Plans</a><a href="#estimate">Prices</a><a href="#area">Area</a><a href="#quote">Quote</a></nav>
   <div class="switch" role="group" aria-label="Season"><span class="knob" aria-hidden="true"></span><button type="button" data-s="summer" aria-pressed="true">☀️ Summer</button><button type="button" data-s="winter" aria-pressed="false">❄️ Winter</button></div>
 </div></header>
@@ -275,6 +276,10 @@ body.winter .mowpass{background:repeating-linear-gradient(90deg,rgba(255,255,255
   <div class="year"><div class="yr" id="yr"></div></div>
 </div></section>
 
+<section class="shelf" id="shelf" style="--sh-ink:#14301f;--sh-paper:#f2f5ec;--sh-accent:#2e6b34"><div class="wrap">
+  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/acorn.glb" data-ink="#14301f" data-paper="#f2f5ec" data-yaw="0.5" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-lawn.png" alt="" loading="lazy"><figcaption><b>Ravenswood</b> · North Side yards</figcaption></figure>
+  <div class="shelf-copy"><p class="shelf-k">Add-ons</p><h2 data-words>A few extras while the crew is there.</h2><p>Ask when you get your quote, or text the crew lead on mow day. Prices are for a standard city lot.</p><ul class="shelf-items"><li class="noimg"><h3>Shredded hardwood mulch</h3><b>$68/yd</b><p>Delivered and spread, edges cut clean.</p></li><li class="noimg"><h3>Core aeration</h3><b>$85</b><p>Spring or fall, one pass over the whole lawn.</p></li><li class="noimg"><h3>Overseeding</h3><b>$60</b><p>Sun or shade mix, right after aeration.</p></li><li class="noimg"><h3>Shrub and hedge trim</h3><b>from $45</b><p>Shaped by hand, clippings hauled away.</p></li></ul></div>
+</div></section>
 <section id="estimate" style="padding-top:0"><div class="wrap">
   <h2>Ballpark price in 10 seconds</h2>
   <div class="est">
@@ -479,6 +484,6 @@ set([11,0,1,2].includes(new Date().getMonth())?"winter":"summer");
 <script>window.demoMotion=function(g){
   g.fromTo(".mowpass",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:1.8,ease:"power2.inOut",delay:.2});
 };</script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
 </body>
 </html>
