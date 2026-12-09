@@ -6,28 +6,28 @@
 <title>Owner dashboard (sample data) · Torque &amp; Tread Auto Care example</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Example owner dashboard for a made-up auto repair shop, built by Nodefront. All numbers are sample data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffc21a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff6a2b' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/dash.css">
 <style>
 /* Dark "shop floor" theme on top of the shared kit. Every number, name and car here is sample data. */
-:root{color-scheme:dark;--surface:#1b1e23;--plane:#121417;--ink:#eef0f3;--ink2:#9aa3ad;--grid:#2c3138;--axis:#3a404a;--ring:rgba(255,255,255,.07);
-  --s1:#ffc21a;--s2:#5ab0ff;--s3:#3ddc84;--good:#3ddc84;--bad:#ff6b78;--warn:#ffc21a;--accent:#ffc21a;--accent-ink:#121417;--mono:"IBM Plex Mono",ui-monospace,monospace}
-body{background:#121417}
-.sample{background:#ffc21a;color:#121417;border:0}.sample a{color:#121417}
-.haz{height:8px;background:repeating-linear-gradient(-45deg,#ffc21a 0 12px,#121417 12px 24px)}
-.who .logo{background:#ffc21a;color:#121417;font-family:"Saira Condensed",sans-serif}
-.who h1{font-family:"Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.seg button[aria-pressed="true"],.tview[aria-pressed="true"]{background:#ffc21a;color:#121417;border-color:#ffc21a}
+:root{color-scheme:dark;--surface:#112840;--plane:#0b1d33;--font:"IBM Plex Sans",system-ui,sans-serif;--ink:#eef0f3;--ink2:#9aa3ad;--grid:#1f3e5e;--axis:#2c5378;--ring:rgba(255,255,255,.07);
+  --s1:#ff6a2b;--s2:#5ab0ff;--s3:#3ddc84;--good:#3ddc84;--bad:#ff6b78;--warn:#ff6a2b;--accent:#ff6a2b;--accent-ink:#121417;--mono:"IBM Plex Mono",ui-monospace,monospace}
+body{background:#0b1d33}
+.sample{background:#ff6a2b;color:#121417;border:0}.sample a{color:#121417}
+.haz{height:8px;background:repeating-linear-gradient(-45deg,#ff6a2b 0 12px,#121417 12px 24px)}
+.who .logo{background:#ff6a2b;color:#121417;font-family:"Chakra Petch",sans-serif}
+.who h1{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.seg button[aria-pressed="true"],.tview[aria-pressed="true"]{background:#ff6a2b;color:#121417;border-color:#ff6a2b}
 .seg button:hover:not([aria-pressed="true"]){background:#23272e}
 .back{background:#1b1e23;color:var(--ink)}
-.tabs button{font-family:"Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
-.card-h h2{font-family:"Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.tabs button{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.card-h h2{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
 .stat .value{font-family:var(--mono)}
 #tip{background:#23272e;color:var(--ink)}
-.chip{background:#23272e}.chip.ok{background:rgba(61,220,132,.14)}.chip.wait{background:rgba(255,194,26,.14);color:#ffc21a}.chip.alert{background:rgba(255,107,120,.14)}.chip.info{background:rgba(90,176,255,.14);color:#5ab0ff}
+.chip{background:#23272e}.chip.ok{background:rgba(61,220,132,.14)}.chip.wait{background:rgba(255,194,26,.14);color:#ff6a2b}.chip.alert{background:rgba(255,107,120,.14)}.chip.info{background:rgba(90,176,255,.14);color:#5ab0ff}
 .toast{background:#eef0f3;color:#121417}
 .btn-sm.ghost{background:#23272e;color:var(--ink)}
 table.data th,table.data td{border-color:#2c3138}
@@ -37,7 +37,7 @@ table.data th,table.data td{border-color:#2c3138}
 .bay{background:#16191d;border:1px solid #2c3138;border-radius:12px;padding:10px;min-height:230px;display:flex;flex-direction:column;gap:8px}
 .bay .bh{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--mono);color:var(--ink2);letter-spacing:.06em}
 .bay .lift{height:6px;border-radius:3px;background:#2c3138;position:relative;overflow:hidden}
-.bay .lift i{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#ffc21a 0 6px,transparent 6px 12px);opacity:.6;animation:mv 1.2s linear infinite}
+.bay .lift i{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#ff6a2b 0 6px,transparent 6px 12px);opacity:.6;animation:mv 1.2s linear infinite}
 @keyframes mv{to{background-position:24px 0}}
 .car{background:#23272e;border-radius:10px;padding:10px;border-left:4px solid var(--c,#5ab0ff)}
 .car h3{font-size:14px;margin:0}
@@ -47,7 +47,7 @@ table.data th,table.data td{border-color:#2c3138}
 .car .timer.over{color:#ff6b78}
 .car .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .car .acts button{font:600 12px inherit;border:1px solid #3a404a;background:#1b1e23;color:var(--ink);border-radius:7px;padding:5px 8px;min-height:30px}
-.car .acts button:hover{border-color:#ffc21a}
+.car .acts button:hover{border-color:#ff6a2b}
 .empty-bay{flex:1;display:grid;place-items:center;color:#5d6570;font:700 12px var(--mono);border:2px dashed #2c3138;border-radius:10px}
 .lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 @media(max-width:900px){.lanes{grid-template-columns:1fr}}
@@ -60,7 +60,7 @@ table.data th,table.data td{border-color:#2c3138}
 .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#2c3138}
 .tl .ev{position:relative;padding:6px 0 10px}
 .tl .ev::before{content:"";position:absolute;left:-17px;top:11px;width:10px;height:10px;border-radius:50%;background:#3a404a;border:2px solid #121417}
-.tl .ev.done::before{background:#3ddc84}.tl .ev.next::before{background:#ffc21a;box-shadow:0 0 0 4px rgba(255,194,26,.2)}
+.tl .ev.done::before{background:#3ddc84}.tl .ev.next::before{background:#ff6a2b;box-shadow:0 0 0 4px rgba(255,194,26,.2)}
 .tl .t{font:700 12px var(--mono);color:var(--ink2)}
 .tl .ev.done{opacity:.55}
 .gaugebox{display:flex;align-items:center;gap:16px}
@@ -106,14 +106,14 @@ table.data th,table.data td{border-color:#2c3138}
 </main>
 <script src="../../assets/dash.js"></script>
 <script>
-const {h,money,num,pct,rng}=Dash, R=rng(4417), C={y:"#ffc21a",b:"#5ab0ff",g:"#3ddc84",o:"#ff7a45",m:"#b48cff"};
+const {h,money,num,pct,rng}=Dash, R=rng(4417), C={y:"#ff6a2b",b:"#5ab0ff",g:"#3ddc84",o:"#ff7a45",m:"#b48cff"};
 const now=new Date(); document.getElementById("asof").textContent="Owner dashboard · "+now.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
 const fmtT=d=>d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
 const ago=m=>new Date(Date.now()-m*60000);
 
 // ---------- shop floor ----------
 const ST=["Inspecting","Waiting approval","Repairing","Road test","Ready"];
-const STC={Inspecting:"#5ab0ff","Waiting approval":"#ffc21a",Repairing:"#ff7a45","Road test":"#b48cff",Ready:"#3ddc84"};
+const STC={Inspecting:"#5ab0ff","Waiting approval":"#ff6a2b",Repairing:"#ff7a45","Road test":"#b48cff",Ready:"#3ddc84"};
 let cars=[
   {bay:1,car:"2015 Honda CR-V",job:"Front brakes",tech:"M. Ortiz",st:"Waiting approval",since:ago(52),est:60,tk:"TT-1042"},
   {bay:2,car:"2018 Ford F-150",job:"Struts + alignment",tech:"D. Kim",st:"Repairing",since:ago(118),est:150,tk:"TT-1039"},

@@ -6,28 +6,28 @@
 <title>Owner dashboard (sample data) · Taquería Cielo Rojo example</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Example owner dashboard for a made-up taquería, built by Nodefront. All numbers are sample data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314205c'/%3E%3Cpath d='M5 21a11 11 0 0 1 22 0z' fill='%23ffb627'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314205c'/%3E%3Cpath d='M5 21a11 11 0 0 1 22 0z' fill='%23ffb81c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/dash.css">
 <style>
 /* Bright "kitchen pass" theme on top of the shared kit. Every number, order and item here is sample data. */
-:root{--plane:#fff6e9;--surface:#fff;--ink:#1d1633;--ink2:#6a6180;--grid:#efe4d2;--ring:rgba(29,22,51,.08);--accent:#ff3e8a;--accent-ink:#fff;--s1:#ff3e8a;--s2:#19c3b1;--s3:#ffb627;--radius:18px;--font:"Rubik",system-ui,sans-serif}
-.sample{background:#14205c;color:#fff;border:0}.sample a{color:#ffb627}
-.picado{height:16px;background:linear-gradient(90deg,#ff3e8a 0 20%,#ffb627 0 40%,#19c3b1 0 60%,#9b6bff 0 80%,#fff 0) 0 0/240px 100%;clip-path:polygon(0 0,100% 0,100% 60%,98% 100%,96% 60%,94% 100%,92% 60%,90% 100%,88% 60%,86% 100%,84% 60%,82% 100%,80% 60%,78% 100%,76% 60%,74% 100%,72% 60%,70% 100%,68% 60%,66% 100%,64% 60%,62% 100%,60% 60%,58% 100%,56% 60%,54% 100%,52% 60%,50% 100%,48% 60%,46% 100%,44% 60%,42% 100%,40% 60%,38% 100%,36% 60%,34% 100%,32% 60%,30% 100%,28% 60%,26% 100%,24% 60%,22% 100%,20% 60%,18% 100%,16% 60%,14% 100%,12% 60%,10% 100%,8% 60%,6% 100%,4% 60%,2% 100%,0 60%)}
-.who .logo{background:#14205c;color:#ffb627;font-family:"Alfa Slab One",sans-serif;font-size:15px}
-.who h1{font-family:"Alfa Slab One",sans-serif;font-weight:400;font-size:22px}
+:root{--plane:#f6f7fb;--surface:#fff;--ink:#121b55;--ink2:#6a6180;--grid:#efe4d2;--ring:rgba(29,22,51,.08);--accent:#ff2e7e;--accent-ink:#fff;--s1:#ff2e7e;--s2:#14b8a6;--s3:#ffb81c;--radius:8px;--font:"Rubik",system-ui,sans-serif}
+.sample{background:#14205c;color:#fff;border:0}.sample a{color:#ffb81c}
+.picado{height:16px;background:linear-gradient(90deg,#ff2e7e 0 20%,#ffb81c 0 40%,#14b8a6 0 60%,#9b6bff 0 80%,#fff 0) 0 0/240px 100%;clip-path:polygon(0 0,100% 0,100% 60%,98% 100%,96% 60%,94% 100%,92% 60%,90% 100%,88% 60%,86% 100%,84% 60%,82% 100%,80% 60%,78% 100%,76% 60%,74% 100%,72% 60%,70% 100%,68% 60%,66% 100%,64% 60%,62% 100%,60% 60%,58% 100%,56% 60%,54% 100%,52% 60%,50% 100%,48% 60%,46% 100%,44% 60%,42% 100%,40% 60%,38% 100%,36% 60%,34% 100%,32% 60%,30% 100%,28% 60%,26% 100%,24% 60%,22% 100%,20% 60%,18% 100%,16% 60%,14% 100%,12% 60%,10% 100%,8% 60%,6% 100%,4% 60%,2% 100%,0 60%)}
+.who .logo{background:#14205c;color:#ffb81c;font-family:"Bungee",sans-serif;font-size:15px}
+.who h1{font-family:"Bungee",sans-serif;font-weight:400;font-size:22px}
 .tabs button{font-size:16px}
 .card-h h2{font-size:17px;font-weight:800}
-.stat .value{font-family:"Alfa Slab One",sans-serif;font-weight:400;font-size:28px}
-.seg button[aria-pressed="true"]{background:#ff3e8a}
+.stat .value{font-family:"Bungee",sans-serif;font-weight:400;font-size:28px}
+.seg button[aria-pressed="true"]{background:#ff2e7e}
 /* order rail */
 .rail{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x proximity;min-height:250px;align-items:flex-start}
-.tk{flex:0 0 210px;background:#fffdf7;border-radius:4px;box-shadow:0 2px 0 #e8dcc6,0 10px 24px rgba(29,22,51,.12);padding:12px 12px 14px;scroll-snap-align:start;position:relative;border-top:8px solid var(--c,#19c3b1);animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
+.tk{flex:0 0 210px;background:#fffdf7;border-radius:4px;box-shadow:0 2px 0 #e8dcc6,0 10px 24px rgba(29,22,51,.12);padding:12px 12px 14px;scroll-snap-align:start;position:relative;border-top:8px solid var(--c,#14b8a6);animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes drop{from{transform:translateY(-24px);opacity:0}}
 .tk .h{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
-.tk .no{font-family:"Alfa Slab One",sans-serif;font-size:18px}
+.tk .no{font-family:"Bungee",sans-serif;font-size:18px}
 .tk .tm{font:700 13px ui-monospace,monospace}
 .tk .tm.late{color:#c62828}
 .tk .src{font-size:12px;color:var(--ink2);margin:2px 0 8px}
@@ -35,7 +35,7 @@
 .tk li{margin:2px 0}
 .tk .pk{font-size:12px;font-weight:700;margin-top:8px;color:var(--ink2)}
 .tk .go{margin-top:10px;width:100%}
-.tk.new::after{content:"NEW";position:absolute;top:-8px;right:8px;background:#ff3e8a;color:#fff;font:800 10px var(--font);padding:2px 6px;border-radius:999px;letter-spacing:.08em}
+.tk.new::after{content:"NEW";position:absolute;top:-8px;right:8px;background:#ff2e7e;color:#fff;font:800 10px var(--font);padding:2px 6px;border-radius:999px;letter-spacing:.08em}
 .tk.from-site{border-top-color:#9b6bff}
 .rail .none{color:var(--ink2);padding:30px 10px}
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}
@@ -43,7 +43,7 @@
 .eighty{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .eighty label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--plane);font-weight:700;font-size:14px;cursor:pointer;border:2px solid transparent}
 .eighty label:has(input:checked){border-color:#c62828;background:#fdecec;color:#8c1d1d}
-.eighty input{appearance:none;width:42px;height:24px;border-radius:999px;background:#19c3b1;position:relative;cursor:pointer;flex:none;margin:0}
+.eighty input{appearance:none;width:42px;height:24px;border-radius:999px;background:#14b8a6;position:relative;cursor:pointer;flex:none;margin:0}
 .eighty input::after{content:"";position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
 .eighty input:checked{background:#c62828}.eighty input:checked::after{left:3px}
 .eighty input:focus-visible{outline:3px solid #14205c;outline-offset:2px}
@@ -51,7 +51,7 @@
 .hm .c{border-radius:4px;min-height:24px}
 .hm .rl{padding-right:6px;align-self:center;font-weight:700}
 .hm .cl{text-align:center}
-.ramp2{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-top:10px}.ramp2 i{flex:0 0 120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#fff0f5,#ffc2d9,#ff8ab6,#ff3e8a,#b3175a)}
+.ramp2{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-top:10px}.ramp2 i{flex:0 0 120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#fff0f5,#ffc2d9,#ff8ab6,#ff2e7e,#b3175a)}
 </style>
 </head>
 <body>
@@ -91,7 +91,7 @@
 </main>
 <script src="../../assets/dash.js"></script>
 <script>
-const {h,money,num,pct,rng}=Dash,R=rng(8821),C={p:"#ff3e8a",t:"#19c3b1",g:"#ffb627",v:"#9b6bff",n:"#14205c"};
+const {h,money,num,pct,rng}=Dash,R=rng(8821),C={p:"#ff2e7e",t:"#14b8a6",g:"#ffb81c",v:"#9b6bff",n:"#14205c"};
 const now=new Date();document.getElementById("asof").textContent="Owner dashboard · "+now.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
 const ITEMS=["Al pastor","Carne asada","Pollo asado","Hongos","Camarón","Birria","Burrito grande","Quesabirria plate","Enchiladas verdes","Veggie bowl","Elote","Chips + guac","Tostada de ceviche","Churros","Horchata","Agua de jamaica"];
 
@@ -160,7 +160,7 @@ Dash.segmented(document.getElementById("range"),v=>{P=+v;sales();});sales();
   const days=["Sun","Tue","Wed","Thu","Fri","Sat"],hrs=["11a","12p","1p","2p","3p","4p","5p","6p","7p","8p","9p","10p","11p","12a","1a"];
   const base=[.2,.6,.75,.45,.25,.3,.5,.8,1,.92,.72,.52,.38,.22,.15],dm=[.9,1.35,.8,.9,1.25,1.4];
   const vals=days.map((d,i)=>hrs.map((x,j)=>Math.round(40*base[j]*dm[i]*(j>=13&&i<4?.1:1)*(.85+R()*.3))));
-  Dash.card(g,{title:"Busiest hours",sub:"Average orders per hour · closed Mondays",cls:"span8",draw:b=>{const mx=Math.max(...vals.flat()),ramp=["#fff0f5","#ffd6e6","#ffb0cd","#ff8ab6","#ff5f9c","#ff3e8a","#d42a72","#b3175a"];
+  Dash.card(g,{title:"Busiest hours",sub:"Average orders per hour · closed Mondays",cls:"span8",draw:b=>{const mx=Math.max(...vals.flat()),ramp=["#fff0f5","#ffd6e6","#ffb0cd","#ff8ab6","#ff5f9c","#ff2e7e","#d42a72","#b3175a"];
       const hm=h("div",{class:"hm",role:"img","aria-label":"Heatmap of orders by day and hour. Busiest: Saturday and Tuesday evenings around 7 PM. Use the Table button for every value."},b);hm.style.gridTemplateColumns=`auto repeat(${hrs.length},1fr)`;h("div",{},hm);
       const step=b.clientWidth<560?3:1;hrs.forEach((x,i)=>h("div",{class:"cl"},hm,i%step?"":x));
       days.forEach((d,i)=>{h("div",{class:"rl"},hm,d);hrs.forEach((x,j)=>{const v=vals[i][j],c=h("div",{class:"c"},hm);c.style.background=ramp[Math.min(7,Math.floor(v/mx*7.99))];Dash.bindTip(c,()=>({title:d+" · "+x,rows:[{label:"Orders",value:num(v)}]}));});});

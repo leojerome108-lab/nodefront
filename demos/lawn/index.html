@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: one business, two seasons. A summer/winter switch repaints the whole site: the illustrated yard,
    the services, plans, prices and tools. Every name, price and number is made up. */
@@ -188,7 +188,35 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 @media(max-width:640px){.call{display:none}form#qForm{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}header .switch button{padding:8px 11px;font-size:14px}.ba{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* ---- Dec 9 redesign: "groundskeeper's field book" — Young Serif, mowing stripes that get cut in on load, framed plates instead of app cards ---- */
+:root{--bg:#f2f5ec;--ink:#14301f;--main:#2e6b34;--main-dk:#1c4a24;--pop:#e9a23b;--pop-ink:#14301f;--soft:#e2ead6;--mute:#4f5f52}
+body.winter{--bg:#eef3f8;--ink:#0f2238;--main:#1d4c80;--pop:#c8321e;--soft:#dce7f2;--mute:#4f5f74}
+body{font-family:"Figtree",system-ui,sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em}
+h1{line-height:1.02}
+.mowpass{position:absolute;inset:0;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--main) 7%,transparent) 0 90px,transparent 90px 180px);pointer-events:none}
+body.winter .mowpass{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 90px,transparent 90px 180px)}
+.hero>.wrap,.hero .hgrid{position:relative;z-index:1}
+.scene{border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),0 0 0 9px var(--card),0 0 0 10px color-mix(in srgb,var(--ink) 10%,transparent),0 40px 60px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
+.facts{gap:0;border-top:2px solid var(--ink);border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);margin-top:14px}
+.facts div{background:transparent;border-radius:0;box-shadow:none;border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.facts div:first-child{border-left:0}
+.facts b,.facts strong{font-family:"Young Serif",serif;font-weight:400}
+.svc div,.plan,.year,.box,.est,form#qForm,.owner,.steps li{border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent)}
+.svc div:hover{transform:translateY(-2px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent),0 16px 26px -18px color-mix(in srgb,var(--ink) 45%,transparent)}
+.svc .ic{border-radius:50%}
+.plan .rib,.svc .from,.status b,.bill small{border-radius:3px}
+.ba{border-radius:6px}
+.btn{border-radius:6px}
+.kick{display:none}
+.btn:hover{transform:none;filter:brightness(1.05)}
+@media(max-width:700px){.facts div{border-left:0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}}
+
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
+<link rel="stylesheet" href="../assets/motion.css">
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -199,10 +227,10 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
   <div class="switch" role="group" aria-label="Season"><span class="knob" aria-hidden="true"></span><button type="button" data-s="summer" aria-pressed="true">☀️ Summer</button><button type="button" data-s="winter" aria-pressed="false">❄️ Winter</button></div>
 </div></header>
 <main id="main">
-<div class="hero"><div class="wrap hgrid">
+<div class="hero"><div class="mowpass" aria-hidden="true"></div><div class="wrap hgrid">
   <div>
     <span class="status" id="status"><b id="statusTag">Today</b><span id="statusTxt">Crews mowing in Lincoln Square</span></span>
-    <h1 id="headline">Mowed every week, all summer long.</h1>
+    <h1 id="headline" data-words="load">Mowed every week, all summer long.</h1>
     <p class="sub" id="subline">Weekly mowing, cleanups and gutters for North Side homes and two-flats. Free quotes within a day.</p>
     <div class="ctas"><a class="btn" href="#quote">Get a free quote</a><a class="btn alt" href="#estimate">Price it in 10 seconds</a></div>
   </div>
@@ -231,27 +259,23 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 </div>
 
 <section id="services"><div class="wrap">
-  <span class="kick" id="svcKick">What we do</span>
   <h2 id="svcTitle">Summer services</h2>
   <div class="svc" id="svc"></div>
 </div></section>
 
 <section id="plans" style="padding-top:0"><div class="wrap">
-  <span class="kick">Plans</span>
   <h2 id="plansTitle">Pick a plan, forget about the yard</h2>
   <label class="bill"><input type="checkbox" id="billToggle"> <span id="billLbl">Pay for the season up front</span> <small>Save 10%</small></label>
   <div class="plans" id="planList"></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <span class="kick">Your year with us</span>
   <h2>One crew, twelve months</h2>
   <p class="lead">What we do when. The orange line is today.</p>
   <div class="year"><div class="yr" id="yr"></div></div>
 </div></section>
 
 <section id="estimate" style="padding-top:0"><div class="wrap">
-  <span class="kick">Instant estimate</span>
   <h2>Ballpark price in 10 seconds</h2>
   <div class="est">
     <div id="estForm">
@@ -264,7 +288,6 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <span class="kick" id="baKick">Before and after</span>
   <h2 id="baTitle">Drag to see the difference</h2>
   <div class="ba" id="ba">
     <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="baBefore"></svg>
@@ -292,7 +315,6 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 
 <section style="padding-top:0"><div class="wrap how">
   <div>
-    <span class="kick">How a visit works</span>
     <h2>You don't even need to be home</h2>
     <ol class="steps">
       <li><b>We text when we're on the way</b><span>With the crew lead's name and an arrival window.</span></li>
@@ -311,7 +333,7 @@ footer{padding:24px 0;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section id="quote"><div class="wrap quote">
-  <div><span class="kick">Free quote</span><h2>Get your price</h2><p class="lead">Tell us about your place and we'll text or email a price, usually the same day. No visit needed for most jobs.</p><p>Prefer to talk? Call <a href="tel:+17735550187">(773) 555-0187</a>.</p></div>
+  <div><h2>Get your price</h2><p class="lead">Tell us about your place and we'll text or email a price, usually the same day. No visit needed for most jobs.</p><p>Prefer to talk? Call <a href="tel:+17735550187">(773) 555-0187</a>.</p></div>
   <form id="qForm" novalidate>
     <div><label for="qName">Name</label><input id="qName" autocomplete="name"></div>
     <div><label for="qPhone">Phone</label><input id="qPhone" type="tel" autocomplete="tel"></div>
@@ -454,5 +476,9 @@ $("estForm").addEventListener("change",est);
 
 set([11,0,1,2].includes(new Date().getMonth())?"winter":"summer");
 </script>
+<script>window.demoMotion=function(g){
+  g.fromTo(".mowpass",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:1.8,ease:"power2.inOut",delay:.2});
+};</script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
 </body>
 </html>

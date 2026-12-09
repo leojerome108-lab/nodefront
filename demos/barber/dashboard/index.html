@@ -7,9 +7,11 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Example owner dashboard for a made-up barbershop, built by Nodefront. All numbers are sample data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318243f'/%3E%3Cpath d='M9 6h4v20H9zM19 6h4v20h-4z' fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/dash.css">
 <style>
-:root{--accent:#2a5ea8}
+:root{--accent:#4b1420;--s1:#4b1420;--s2:#c39a52;--s3:#2f6b68;--plane:#f3f1ed;--font:"Schibsted Grotesk",system-ui,sans-serif;--display:"Bodoni Moda",serif;--radius:6px}
 .who .logo{background:#18243f}
 .sched-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px}
 @media(max-width:900px){.sched-wrap{grid-template-columns:1fr}}
@@ -73,7 +75,7 @@
 <script src="../../assets/dash.js"></script>
 <script>
 const {money,num,pct,h}=Dash;
-const C={s1:"#257de0",s2:"#f47230",s3:"#00b894",s4:"#f2a600",s5:"#ee7fac",accent:"#2a5ea8"};
+const C={s1:"#7a1f2e",s2:"#c39a52",s3:"#2f6b68",s4:"#8a8f99",s5:"#d97c8a",accent:"#4b1420"};
 const R=Dash.rng(1847);
 
 // ---- made-up sample data: 180 days of appointments ----
