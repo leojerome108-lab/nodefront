@@ -37,7 +37,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;overflow-x:clip;font:17px/1.6 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip;font:17px/1.6 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;color:var(--ink);background:transparent;-webkit-font-smoothing:antialiased}
+html{background:var(--white)}
 a{color:var(--green)}
 h1,h2,h3{font-family:var(--cond);font-variation-settings:"wdth" 72;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.005em;text-wrap:balance}
 h1{font-size:clamp(40px,5.4vw,68px)}
@@ -112,7 +113,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
 
 /* sections */
 section.band{padding:clamp(40px,5vw,64px) 0}
-.stone{background:var(--stone)}
+.stone{background:rgba(227,225,219,.9)}
 .ink{background:var(--ink);color:var(--white)}
 .ink p{color:#c9d2cd}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 40px;margin-top:28px}
@@ -382,9 +383,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:8px 12px;z-index:30}.skip:focus{left:8px}
+/* Background scene (Dec 9): fixed canvas behind everything, see tools/scene/. Flat grid if it can't run. */
+.bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.bg3d.on{opacity:.4}
+html.no3d .bg3d{opacity:1;background:linear-gradient(#fff 35%,rgba(255,255,255,0)),repeating-linear-gradient(90deg,rgba(201,198,189,.35) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(201,198,189,.35) 0 1px,transparent 1px 28px)}
 </style>
 </head>
 <body>
+<canvas class="bg3d" id="bg3d" aria-hidden="true"></canvas>
 <a class="skip" href="#top">Skip to content</a>
 <header class="wrap bar">
   <a class="brand" href="#top" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#fff"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></span>Nodefront</a>
@@ -820,6 +826,17 @@ function countTo(el,to,prefix=""){
   }).catch(()=>{});
 })();
 
+</script>
+<script>
+/* Load the background scene once the page is idle. Skip it on low-memory or data-saver devices or without WebGL. */
+(function(){
+  var c=document.getElementById("bg3d"),n=navigator,d=document.documentElement;
+  var weak=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);
+  var gl=false;try{gl=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
+  if(weak||!gl){d.classList.add("no3d");return}
+  var go=function(){import("/assets/scene.js").then(function(m){if(!m.start(c,{still:matchMedia("(prefers-reduced-motion: reduce)").matches}))d.classList.add("no3d")}).catch(function(){d.classList.add("no3d")})};
+  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
+})();
 </script>
 </body>
 </html>
