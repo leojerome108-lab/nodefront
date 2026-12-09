@@ -185,6 +185,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:10px;transform:translateY(120%);transition:transform .25s}
 .mbar.on{transform:none}
 .mbar .btn{flex:1;white-space:nowrap;padding:0 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mbar .btn.ghost{background:var(--white);box-shadow:inset 0 0 0 2px var(--ink),0 8px 24px rgba(0,0,0,.25)}
+.mbar .btn.ghost:hover{background:var(--ink)}
 /* promise strip */
 .promise{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:18px 0 0;font-weight:600;font-size:15px}
 .promise li{display:flex;align-items:center;gap:8px}
@@ -598,7 +600,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer><div class="wrap"><span><span class="star" aria-hidden="true">✶</span> Nodefront, Chicago website design for small businesses</span><span>Websites for <a href="/barbershop-websites/">barbershops and salons</a> · <a href="/restaurant-websites/">restaurants</a> · <a href="/auto-repair-websites/">auto shops</a> · <a href="/home-service-websites/">home service crews</a> · <a href="/areas/">Chicago neighborhoods</a></span><span><a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a> · <a href="https://www.instagram.com/nodefront/" rel="me">Instagram @nodefront</a> · Built by Leo in Chicago</span></div></footer>
 <div class="progress" aria-hidden="true"><i id="progFill"></i></div>
 <nav class="rail" id="rail" aria-label="Page sections"></nav>
-<div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="#contact" tabindex="-1">Get a free mockup</a><a class="btn ghost" href="#pricing" style="background:var(--white)" tabindex="-1">Pricing</a></div>
+<div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="#contact" tabindex="-1">Get a free mockup</a><a class="btn ghost" href="#pricing" tabindex="-1">Pricing</a></div>
 
 <script>
 // Where requests go (forwarded to Leo's Gmail by Cloudflare Email Routing).
