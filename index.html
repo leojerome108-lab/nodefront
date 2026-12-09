@@ -382,7 +382,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:8px 12px;z-index:30}.skip:focus{left:8px}
-/* Hero bust (Dec 9 pm): a classical bust drawn as a banknote engraving in real time, see tools/bust/.
+/* Hero logo (Dec 9 pm): the node-dots mark in 3D, drawn as a banknote engraving in real time, see tools/bust/.
    Guilloche frame + microtext ring are drawn by the small script at the end. Still image if WebGL can't run. */
 .logo3d{position:relative;margin:0;aspect-ratio:4/5;width:100%;max-height:min(76vh,600px);justify-self:center}
 .logo3d .guil{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -425,10 +425,10 @@ body{background:#f6f2e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   </div>
   <figure class="logo3d bill" aria-hidden="true">
     <svg class="guil" viewBox="0 0 400 500"><defs><path id="microPath" d="M200 22a178 228 0 1 1-.1 0"/></defs><g class="g"></g><text><textPath href="#microPath">NODEFRONT · WEBSITES MADE BY HAND IN CHICAGO · NODEFRONT · ONE BUILDER, NO TEMPLATES · NODEFRONT · WEBSITES MADE BY HAND IN CHICAGO · NODEFRONT · ONE BUILDER, NO TEMPLATES ·</textPath></text></svg>
-    <img class="still" src="/assets/bust.png" width="600" height="740" alt="">
+    <img class="still" src="/assets/logo.png" alt="">
     <canvas id="logo3d"></canvas>
     <span class="serial">NF 000349 CHI</span><span class="serial b">SERIES 2026</span>
-    <figcaption>Fig. 1: the Nodefront bust, engraved live in your browser</figcaption>
+    <figcaption>Fig. 1: the Nodefront mark, engraved live in your browser</figcaption>
   </figure>
 </div>
 
@@ -859,13 +859,13 @@ function countTo(el,to,prefix=""){
   out+='<ellipse cx="200" cy="250" rx="196" ry="246" stroke-width="1.2"/><ellipse cx="200" cy="250" rx="158" ry="201" stroke-width=".8"/>';
   g.setAttribute("fill","none");g.setAttribute("stroke","#0b5d3b");g.innerHTML=out;
 })();
-/* Load the engraved bust once the page is idle. Skip it on low-memory or data-saver devices or without WebGL. */
+/* Load the engraved logo once the page is idle. Skip it on low-memory or data-saver devices or without WebGL. */
 (function(){
   var c=document.getElementById("logo3d"),n=navigator,d=document.documentElement;
   var weak=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);
   var gl=false;try{gl=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
   if(weak||!gl){d.classList.add("no3d");return}
-  var go=function(){import("/assets/engrave.js").then(function(m){return m.start(c,{model:"/assets/bust.glb",paper:"#f6f2e7",ink:"#0b3d27",still:matchMedia("(prefers-reduced-motion: reduce)").matches})}).then(function(ok){if(!ok)d.classList.add("no3d")}).catch(function(){d.classList.add("no3d")})};
+  var go=function(){import("/assets/engrave.js").then(function(m){return m.start(c,{model:"/assets/mark.glb",paper:"#f6f2e7",ink:"#0b3d27",still:matchMedia("(prefers-reduced-motion: reduce)").matches})}).then(function(ok){if(!ok)d.classList.add("no3d")}).catch(function(){d.classList.add("no3d")})};
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
 })();
 </script>
