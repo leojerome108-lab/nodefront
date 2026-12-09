@@ -382,19 +382,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:8px 12px;z-index:30}.skip:focus{left:8px}
-/* Hero logo (Dec 9 pm): the node-dots mark in 3D, drawn as a banknote engraving in real time, see tools/bust/.
-   Guilloche frame + microtext ring are drawn by the small script at the end. Still image if WebGL can't run. */
-.logo3d{position:relative;margin:0;aspect-ratio:4/5;width:100%;max-height:min(76vh,600px);justify-self:center}
-.logo3d .guil{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.logo3d .guil text{font:600 7.2px/1 var(--cond);letter-spacing:.18em;fill:var(--green)}
-.logo3d .still,.logo3d canvas{position:absolute;left:17%;top:13%;width:66%;height:73%;object-fit:contain}
+/* Hero logo (Dec 9 pm v3): the node-dots mark made of ~2,400 separate dots, stippled cream on dark green
+   like the statue in Leo's reference reel. See tools/bust/stipple.src.js. Still image if WebGL can't run. */
+.logo3d{position:relative;margin:0;aspect-ratio:1/1;width:100%;max-height:min(72vh,560px);justify-self:center;background:#17402c;border-radius:6px;overflow:hidden;color:#e9eec9}
+.logo3d .still,.logo3d canvas{position:absolute;inset:4% 4% 12%;width:92%;height:84%;object-fit:contain}
 .logo3d canvas{opacity:0;transition:opacity 1s}
 .logo3d canvas.on{opacity:1}
-.logo3d canvas.on~.still,.logo3d .still:has(~canvas.on){opacity:0}
-.logo3d .serial{position:absolute;top:2%;left:0;font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#9e2a2b}
-.logo3d .serial.b{left:auto;right:0;color:var(--green)}
-.logo3d figcaption{position:absolute;left:0;right:0;bottom:-28px;text-align:center;font:italic 14px/1.3 "Instrument Serif",Georgia,serif;color:var(--mute)}
-@media (max-width:700px){.logo3d{max-height:420px;max-width:340px}.logo3d .serial{font-size:11px}}
+.logo3d .still:has(~canvas.on){opacity:0}
+.logo3d .tag{position:absolute;background:none;padding:0;border-radius:0;color:inherit;font:600 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;display:flex;align-items:center;gap:8px;opacity:.85}
+.logo3d .tag i{width:7px;height:7px;background:#d9f26a;display:block}
+.logo3d .t1{top:16px;left:18px}.logo3d .t2{top:16px;right:18px}
+.logo3d figcaption{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(233,238,201,.3);padding-top:10px;font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+.logo3d figcaption em{font:italic 17px/1 "Instrument Serif",Georgia,serif;letter-spacing:0;margin-right:8px}
+.logo3d figcaption span{opacity:.7}
+@media (max-width:700px){.logo3d{max-height:340px;max-width:340px}.logo3d .tag{font-size:9.5px}}
 /* banknote skin: warm paper, engraved serif accents, fine rules */
 body{background:#f6f2e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero h1 .w.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:0;color:var(--green)}
@@ -423,12 +424,12 @@ body{background:#f6f2e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <div class="ctas"><a class="btn" href="#contact">Get a free mockup</a><a class="btn ghost" href="#work">See example sites</a></div>
     <ul class="promise"><li>Free mockup first</li><li>Pay when it's live</li><li>No contracts</li></ul>
   </div>
-  <figure class="logo3d bill" aria-hidden="true">
-    <svg class="guil" viewBox="0 0 400 500"><defs><path id="microPath" d="M200 22a178 228 0 1 1-.1 0"/></defs><g class="g"></g><text><textPath href="#microPath">NODEFRONT · WEBSITES MADE BY HAND IN CHICAGO · NODEFRONT · ONE BUILDER, NO TEMPLATES · NODEFRONT · WEBSITES MADE BY HAND IN CHICAGO · NODEFRONT · ONE BUILDER, NO TEMPLATES ·</textPath></text></svg>
+  <figure class="logo3d" aria-hidden="true">
     <img class="still" src="/assets/logo.png" alt="">
     <canvas id="logo3d"></canvas>
-    <span class="serial">NF 000349 CHI</span><span class="serial b">SERIES 2026</span>
-    <figcaption>Fig. 1: the Nodefront mark, engraved live in your browser</figcaption>
+    <span class="tag t1"><i></i>3 NODES · 3 LINKS</span>
+    <span class="tag t2"><i></i>41.88° N · CHICAGO</span>
+    <figcaption><em>Fig. 1</em> Nodefront mark, drawn live <span>SERIES 2026</span></figcaption>
   </figure>
 </div>
 
@@ -851,21 +852,13 @@ function countTo(el,to,prefix=""){
 
 </script>
 <script>
-/* Guilloche frame: woven sine bands around an oval, like the border of a banknote. */
-(function(){
-  var g=document.querySelector(".logo3d .g");if(!g)return;var out="";
-  function band(rx,ry,amp,n,count,w,o){for(var j=0;j<count;j++){var ph=j*Math.PI*2/count/ (n/12),d="";for(var i=0;i<=720;i++){var t=i/720*Math.PI*2,k=1+amp*Math.sin(n*t+ph);d+=(i?"L":"M")+(200+rx*k*Math.cos(t)).toFixed(1)+" "+(250+ry*k*Math.sin(t)).toFixed(1)}out+='<path d="'+d+'Z" stroke-width="'+w+'" opacity="'+o+'"/>'}}
-  band(186,236,.03,48,10,.5,.7);band(166,212,.018,96,6,.35,.55);
-  out+='<ellipse cx="200" cy="250" rx="196" ry="246" stroke-width="1.2"/><ellipse cx="200" cy="250" rx="158" ry="201" stroke-width=".8"/>';
-  g.setAttribute("fill","none");g.setAttribute("stroke","#0b5d3b");g.innerHTML=out;
-})();
-/* Load the engraved logo once the page is idle. Skip it on low-memory or data-saver devices or without WebGL. */
+/* Load the dotted logo once the page is idle. Skip it on low-memory or data-saver devices or without WebGL. */
 (function(){
   var c=document.getElementById("logo3d"),n=navigator,d=document.documentElement;
   var weak=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);
   var gl=false;try{gl=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
   if(weak||!gl){d.classList.add("no3d");return}
-  var go=function(){import("/assets/engrave.js").then(function(m){return m.start(c,{model:"/assets/mark.glb",paper:"#f6f2e7",ink:"#0b3d27",still:matchMedia("(prefers-reduced-motion: reduce)").matches})}).then(function(ok){if(!ok)d.classList.add("no3d")}).catch(function(){d.classList.add("no3d")})};
+  var go=function(){import("/assets/stipple.js").then(function(m){return m.start(c,{still:matchMedia("(prefers-reduced-motion: reduce)").matches})}).then(function(ok){if(!ok)d.classList.add("no3d")}).catch(function(){d.classList.add("no3d")})};
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
 })();
 </script>
