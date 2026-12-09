@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314205c'/%3E%3Cpath d='M5 21a11 11 0 0 1 22 0z' fill='%23ffb627'/%3E%3Ccircle cx='12' cy='17' r='2' fill='%23ff3e8a'/%3E%3Ccircle cx='19' cy='16' r='2' fill='%2319c3b1'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Rubik:wght@400..800&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: a late-night taquería in Logan Square. Cobalt night sky, hot pink, marigold and turquoise,
    papel picado that sways, a build-your-own taco tool with a live drawing, order-ahead, and a sold-out list the owner
@@ -174,7 +174,34 @@ body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{trans
 @media(max-width:640px){.sticky{display:flex}footer{padding-bottom:84px}.week{grid-template-columns:repeat(7,72%)}.sticker{width:96px;height:96px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* ---- Dec 9 redesign: "rótulo + talavera after midnight" — hand-painted sign letters, cobalt tile, a spinning talavera plate ---- */
+:root{--night:#0f1f7a;--night2:#0a1555;--pink:#d4006a;--gold:#ffb81c;--teal:#0b8577;--cream:#f6f7fb;--ink:#121b55;--mute:#585f86;--line:#dfe3f2}
+h1,h2,.logo,.day h3,.heatname,.preview .price,.tray .big,.sticker{font-family:"Bungee",system-ui,sans-serif!important;font-weight:400}
+h2{letter-spacing:-.01em;color:var(--night)}
+.eyebrow{display:none}
+.hero{background:var(--night2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M36 6c8 10 8 20 0 30c-8-10-8-20 0-30zM36 66c8-10 8-20 0-30c-8 10-8 20 0 30zM6 36c10-8 20-8 30 0c-10 8-20 8-30 0zM66 36c-10-8-20-8-30 0c10 8 20 8 30 0z'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3Cpath d='M0 0h72v72H0z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 70% 0%,#2236b3 0,transparent 60%)}
+.stars{opacity:.5}
+h1{font-size:clamp(40px,5.4vw,72px);line-height:1.04;letter-spacing:0}
+h1 .l1,h1 .l3{display:block}
+h1 .l2{display:block;font-family:"Bungee Shade",sans-serif;font-size:1.9em;line-height:.95;color:var(--gold);margin:.04em 0 .06em}
+h1 .l3{font-size:max(.62em,24px);color:#cfd5ff}
+.hero p.sub{color:#dfe3ff}
+.btn{border-radius:6px;box-shadow:0 4px 0 #8a0045}
+.heatname{color:#ff6fae!important}
+.plate .disc{background:radial-gradient(circle,#fff 0 46%,transparent 46.5%),repeating-conic-gradient(from 0deg,#1b3fd1 0 7.5deg,#fff 7.5deg 15deg);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 10px #fff,inset 0 0 0 13px var(--gold),inset 0 0 0 26px #fff,inset 0 0 0 28px #1b3fd1}
+.sticker{border-radius:8px;transform:rotate(8deg);font-size:16px}
+.day{border-radius:6px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(18,27,85,.04)}
+.day h3{font-size:16px;line-height:1.15}
+.day.today{background:var(--night);border-color:var(--night)}
+.builder{border-radius:10px;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 6c8 10 8 20 0 30c-8-10-8-20 0-30zM36 66c8-10 8-20 0-30c-8 10-8 20 0 30z' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='1.5'/%3E%3C/svg%3E")}
+.card{border-radius:8px;border:1px solid var(--line)}
+@media(max-width:900px){h1 .l2{font-size:1.6em}}
+
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
+<link rel="stylesheet" href="../assets/motion.css">
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -189,9 +216,9 @@ body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{trans
   <main id="main"><div class="wrap main">
     <div>
       <span class="open" id="openTag"><i></i>Open now</span>
-      <h1>Tacos <span>till</span> <span class="p">2 AM</span> in Logan Square.</h1>
-      <p class="sub">Al pastor carved off the trompo, handmade corn tortillas, and salsas from mild to "are you sure?". Build your own and skip the line.</p>
-      <div class="ctas"><a class="btn" href="#build">Build your tacos</a><a class="btn ghost" href="#menu">See the menu</a></div>
+      <h1 data-words="load"><span class="l1">Tacos till</span> <span class="l2">2&nbsp;AM</span> <span class="l3">in Logan Square.</span></h1>
+      <p class="sub" data-enter>Al pastor carved off the trompo, handmade corn tortillas, and salsas from mild to "are you sure?". Build your own and skip the line.</p>
+      <div class="ctas" data-enter><a class="btn" href="#build">Build your tacos</a><a class="btn ghost" href="#menu">See the menu</a></div>
     </div>
     <div class="plate" aria-hidden="true">
       <div class="disc"></div>
@@ -202,13 +229,11 @@ body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{trans
 </div>
 
 <section id="week" style="padding-bottom:20px"><div class="wrap">
-  <span class="eyebrow">This week</span>
-  <h2>Every day has a thing</h2>
+  <h2 data-words>Every day has a thing</h2>
   <div class="week" id="weekStrip"></div>
 </div></section>
 
 <section id="build"><div class="wrap">
-  <span class="eyebrow">Build your own</span>
   <h2>Make it the way you like it</h2>
   <p class="lead">Pick a tortilla, a filling, toppings and how hot you can handle it. Watch it come together, then add it to your pickup order.</p>
   <form class="builder" id="bForm" onsubmit="return false">
@@ -229,7 +254,6 @@ body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{trans
 </div></section>
 
 <section id="menu" style="padding-top:0"><div class="wrap">
-  <span class="eyebrow">Menu</span>
   <h2>The whole menu</h2>
   <div class="mtabs" role="tablist" aria-label="Menu sections" id="mtabs"></div>
   <div class="filt" id="filt" role="group" aria-label="Filters"><button type="button" aria-pressed="false" data-f="v">🌱 Vegetarian</button><button type="button" aria-pressed="false" data-f="s">🌶️ Spicy</button><button type="button" aria-pressed="false" data-f="g">Gluten-free</button></div>
@@ -255,7 +279,6 @@ body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{trans
 
 <section class="visit" id="visit"><div class="wrap">
   <div>
-    <span class="eyebrow" style="color:var(--gold)">Come by</span>
     <h2>2300 N. Example Ave.</h2>
     <p style="font-size:19px;max-width:40ch">Two blocks from the Blue Line. Street parking after 6. Walk-up window open late on weekends.</p>
     <div class="ctas"><a class="btn gold" href="tel:+17735550174">Call (773) 555-0174</a><a class="btn ghost" href="#" id="dirs">Directions</a></div>
@@ -387,5 +410,10 @@ function tray(){const g=+$("guests").value;$("gN").textContent=g;
 $("guests").oninput=tray;tray();
 $("trayGo").onclick=e=>{e.preventDefault();toast("Example site: on a real site this opens a catering request with "+$("gN").textContent+" guests filled in.");};
 </script>
+<script>window.demoMotion=function(g,ST){
+  if(matchMedia("(min-width:900px)").matches) g.to(".plate .disc",{rotation:120,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.8}});
+  g.from("#weekStrip > *",{y:22,autoAlpha:0,duration:.6,ease:"power3.out",stagger:.05,scrollTrigger:{trigger:"#weekStrip",start:"top 85%",once:true}});
+};</script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
 </body>
 </html>

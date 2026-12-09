@@ -10,11 +10,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffc21a' stroke-width='3'/%3E%3Cpath d='M16 16l5-5' stroke='%23ff5a1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Example site. Idea: a garage you can trust because you can see inside it. Dark shop floor, safety yellow,
    a live repair tracker with photo approvals, and a "what's that noise?" checker. Every name, price and number is made up. */
-:root{--bg:#121417;--panel:#1b1e23;--panel2:#23272e;--line:#2f343c;--ink:#eef0f3;--mute:#9aa3ad;--y:#ffc21a;--o:#ff5a1f;--g:#3ddc84;--b:#5ab0ff;--r:#ff4d5e;
+:root{--bg:#121417;--panel:#1b1e23;--panel2:#23272e;--line:#2f343c;--ink:#eef0f3;--mute:#9aa3ad;--y:#ff6a2b;--o:#ff5a1f;--g:#3ddc84;--b:#5ab0ff;--r:#ff4d5e;
   --head:"Saira Condensed",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -190,30 +190,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:640px){.gauge .read b{font-size:15px}.gauge .read div{padding:8px}.call{display:none}.sticky{display:flex}footer{padding-bottom:84px}.stages{grid-template-columns:repeat(3,1fr);row-gap:14px}.find{grid-template-columns:64px 1fr}.find .yn{grid-column:1/-1;justify-content:flex-end}.days{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* ---- Dec 9 redesign: "the shop's blueprint" — drafting navy, signal orange, Chakra Petch, a line-drawn 3D wheel turning behind the shop gauge ---- */
+:root{--bg:#0b1d33;--panel:#112840;--panel2:#16324f;--line:#24476b;--ink:#eef4fb;--mute:#9fb3c8;--y:#ff6a2b;--o:#ffb48f;
+  --head:"Chakra Petch",system-ui,sans-serif}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-weight:600;letter-spacing:0}
+h1{font-size:clamp(40px,5vw,64px);line-height:1.02}
+.btn{font-family:"IBM Plex Sans";border-radius:3px;color:#0b1d33}
+.btn.ghost{color:var(--ink)}
+.demo{background:#ff6a2b;color:#0b1d33}
+.haz{height:6px;background:repeating-linear-gradient(-45deg,#ff6a2b 0 10px,#0b1d33 10px 20px)}
+header{background:rgba(11,29,51,.9)}
+.hero{background:linear-gradient(rgba(160,196,240,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(160,196,240,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(rgba(160,196,240,.1) 1px,transparent 1px) 0 0/160px 160px,linear-gradient(90deg,rgba(160,196,240,.1) 1px,transparent 1px) 0 0/160px 160px,var(--bg)}
+.hero .wrap{position:relative;z-index:1}
+.wheel3d{position:absolute;left:calc(50% + 40px);top:50%;width:min(760px,58vw);height:min(760px,58vw);transform:translateY(-50%);opacity:0;transition:opacity 1.2s;pointer-events:none}
+.wheel3d.on{opacity:1}
+.gauge{background:rgba(17,40,64,.55);backdrop-filter:blur(2px);margin-top:min(160px,14vw);border-radius:4px;border-color:rgba(160,196,240,.25)}
+.gauge::before,.gauge::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--y)}
+.gauge::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.gauge::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.step,.result,.gauge .read div{border-radius:4px}
+.chips button{border-radius:3px}
+.promise div{border-radius:0;border-left:1px solid var(--line);border-top:3px solid var(--y)}
+.chips button[aria-pressed="true"]{color:#0b1d33}
+.kicker{color:var(--o)}
+.winter{background:linear-gradient(160deg,#10304f,#0b1d33 60%)}
+@media(max-width:900px){.wheel3d{display:none}}
+
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
+<link rel="stylesheet" href="../assets/motion.css">
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Torque &amp; Tread Auto Care is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <header><div class="wrap">
-  <a class="logo" href="#main"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#ffc21a" stroke-width="3"/><circle cx="17" cy="17" r="3" fill="#ffc21a"/><path d="M17 17l7-7" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/></svg>Torque &amp; Tread</a>
+  <a class="logo" href="#main"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#ff6a2b" stroke-width="3"/><circle cx="17" cy="17" r="3" fill="#ff6a2b"/><path d="M17 17l7-7" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round"/></svg>Torque &amp; Tread</a>
   <nav class="main" aria-label="Sections"><a href="#noise">Noise checker</a><a href="#track">Track my car</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
   <a class="call" href="tel:+17735550129">(773) 555-0129</a>
 </div></header>
 <div class="haz" aria-hidden="true"></div>
 <main id="main">
-<div class="hero"><div class="wrap">
+<div class="hero"><canvas class="wheel3d" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <span class="eyebrow" id="openTag"><i></i>Open · bays filling up</span>
-    <h1>We show you <em>the problem</em> before we fix it.</h1>
-    <p class="sub">Repairs for Avondale and the Northwest Side. You get photos and a price after every inspection, and we don't start until you tap approve.</p>
-    <div class="ctas"><a class="btn" href="#book">Book a drop-off</a><a class="btn ghost" href="#noise">What's that noise?</a></div>
+    <h1 data-words="load">We show you the problem before we fix it.</h1>
+    <p class="sub" data-enter>Repairs for Avondale and the Northwest Side. You get photos and a price after every inspection, and we don't start until you tap approve.</p>
+    <div class="ctas" data-enter><a class="btn" href="#book">Book a drop-off</a><a class="btn ghost" href="#noise">What's that noise?</a></div>
     <div class="trust"><span><b>12 mo / 12k mi</b> parts &amp; labor warranty</span><span><b>Photos</b> with every estimate</span><span><b>Same-day</b> oil &amp; brakes</span></div>
   </div>
-  <div class="gauge" role="img" aria-labelledby="gTitle gDesc">
+  <div class="gauge" data-enter role="img" aria-labelledby="gTitle gDesc">
     <h2 id="gTitle">Shop load right now</h2>
     <svg viewBox="0 0 300 180" aria-hidden="true">
-      <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset=".55" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
+      <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset=".55" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
       <path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="#2f343c" stroke-width="18" stroke-linecap="round"/>
       <path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="url(#arcG)" stroke-width="18" stroke-linecap="round" opacity=".9"/>
       <g id="ticks"></g>
@@ -437,6 +467,14 @@ $("bForm").addEventListener("submit",e=>{e.preventDefault();const m=$("bMsg");m.
   m.textContent=`Booked (example only): ${day.textContent.replace(/(\d+)$/," $1")} at ${slot}${$("bShuttle").checked?", shuttle requested":""}. Your ticket would be texted to you. Nothing was sent.`;$("bForm").reset();});
 
 $("mapGo").onclick=()=>toast("Example site: on a real site this opens Google Maps directions to the shop.");
+</script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
+<script type="module">
+const c=document.querySelector(".wheel3d"),n=navigator.connection;
+if(matchMedia("(min-width:900px)").matches&&!(n&&n.saveData)&&document.createElement("canvas").getContext("webgl2")){
+  const go=()=>import("../assets/wheel3d.js").then(m=>m.start(c,{still:matchMedia("(prefers-reduced-motion: reduce)").matches}));
+  "requestIdleCallback" in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,600);
+}
 </script>
 </body>
 </html>
