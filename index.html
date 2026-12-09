@@ -479,8 +479,8 @@ html.no3d .bg3d{opacity:1;background:linear-gradient(#fff 35%,rgba(255,255,255,0
     <span class="kick">How it works</span>
     <h2 id="stepsH">From free mockup to a live site in four stops.</h2>
     <ol class="stops">
-      <li style="--i:0"><span class="node" aria-hidden="true">1</span><span class="sn">Stop 1</span><h3>Free mockup</h3><p>Tell me your business name and what you do. In a few days I'll send you a mockup of your homepage. It's free.</p></li>
-      <li style="--i:1"><span class="node" aria-hidden="true">2</span><span class="sn">Stop 2</span><h3>You approve</h3><p>I build the full site with your photos, services and prices. Two rounds of changes are included.</p></li>
+      <li style="--i:0"><span class="node" aria-hidden="true">1</span><span class="sn">Stop 1</span><h3>Free mockup</h3><p>Tell me your business name and what you do. In 1 to 2 days I'll send you a mockup of your homepage. It's free.</p></li>
+      <li style="--i:1"><span class="node" aria-hidden="true">2</span><span class="sn">Stop 2</span><h3>You approve</h3><p>I build the full site with your photos, services and prices, live within 7 days of getting them. Two rounds of changes are included.</p></li>
       <li style="--i:2"><span class="node" aria-hidden="true">3</span><span class="sn">Stop 3</span><h3>Go live, then pay</h3><p>I put it on your own web address and connect it to Google. You pay the $349 once it's live and you're happy.</p></li>
       <li style="--i:3"><span class="node" aria-hidden="true">✓</span><span class="sn">Every month</span><h3>I keep it current</h3><p>Text me changes and I update the site. $39 a month, stop anytime and keep your files.</p></li>
     </ol>
@@ -559,7 +559,7 @@ html.no3d .bg3d{opacity:1;background:linear-gradient(#fff 35%,rgba(255,255,255,0
       <details><summary>Do I have to pay before I see anything?</summary><p>No. The mockup is free, and you pay for the site once it's live and you're happy with it.</p></details>
       <details><summary>What do you need from me?</summary><p>Your services and prices, hours, a few photos (phone photos are fine) and your logo if you have one. If you don't have photos, I can use simple ones for now.</p></details>
       <details><summary>Can I stop the monthly plan?</summary><p>Yes, anytime. I'll hand over your site's files so you can host it somewhere else.</p></details>
-      <details><summary>How long does it take?</summary><p>The mockup comes within a few days. Once you approve it, most sites go live in about one to two weeks, depending on how quickly photos and details come in.</p></details>
+      <details><summary>How long does it take?</summary><p>The mockup comes in 1 to 2 days. Once you approve it and send your photos and details, your site is live within 7 days.</p></details>
       <details><summary>Do I own my website?</summary><p>Yes. Your web address is registered in your name, and if you ever leave, you get all of your site's files.</p></details>
       <details><summary>I already have a website. Can you redo it?</summary><p>Yes. Send me the link and I'll mock up a faster, cleaner version for free so you can compare.</p></details>
       <details><summary>Which areas do you work in?</summary><p>All of Chicago, North, West and South Side, plus nearby suburbs. Most of the work happens by text and email, and I can meet in person when it helps. <a href="/areas/">See the neighborhoods</a>.</p></details>
@@ -569,8 +569,9 @@ html.no3d .bg3d{opacity:1;background:linear-gradient(#fff 35%,rgba(255,255,255,0
 
 <section class="band stone" id="contact">
   <div class="wrap">
-    <h2>Get your free mockup</h2>
-    <p>Send a few details and I'll reply within a day. Prefer email? Write to <a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a>, or message <a href="https://www.instagram.com/nodefront/">@nodefront</a> on Instagram.</p>
+    <h2 id="free-mockup" style="scroll-margin-top:72px">Get your free mockup</h2>
+    <p><strong>Your mockup comes in 1 to 2 days, free. Like it? Your site is live within 7 days of getting your info, and you pay nothing until it's live.</strong></p>
+    <p>Send a few details below. Prefer email? Write to <a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a>, or message <a href="https://www.instagram.com/nodefront/">@nodefront</a> on Instagram.</p>
     <div class="contact-grid">
     <div>
     <form id="lead" novalidate>
@@ -673,7 +674,7 @@ lead.addEventListener("submit",async e=>{
   const body=`Name: ${v("fName")}\nBusiness: ${v("fBiz")}\nType: ${v("fType")}\nPhone/email: ${v("fPhone")}\nCurrent site: ${v("fSite")||"none"}\n\n${v("fMsg")}`;
   msg.textContent="Sending…";
   if(await sendLead(subject,{name:v("fName"),business:v("fBiz"),type:v("fType"),contact:v("fPhone"),current_site:v("fSite"),message:v("fMsg")},v("fHp"))){
-    msg.textContent=""; lead.hidden=true; box.hidden=false; box.querySelector("h3").textContent="Got it, thanks "+v("fName").split(" ")[0]+"!"; box.querySelector(".lead-txt").textContent="I'll reply within a day with next steps for "+v("fBiz")+"."; box.querySelector(".acts").hidden=true; box.focus(); return;
+    msg.textContent=""; lead.hidden=true; box.hidden=false; box.querySelector("h3").textContent="Got it, thanks "+v("fName").split(" ")[0]+"!"; box.querySelector(".lead-txt").textContent="Your free mockup for "+v("fBiz")+" is coming in 1 to 2 days."; box.querySelector(".acts").hidden=true; box.focus(); return;
   }
   msg.textContent="";
   box.hidden=false;
