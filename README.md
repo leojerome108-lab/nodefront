@@ -5,7 +5,7 @@ Website for Nodefront, Leo's web design business: simple, fast websites for Chic
 Live at https://nodefront.com.co (GitHub Pages from `main`; the `CNAME` file holds the domain).
 
 - `index.html`: the business site. Motion (scroll reveals, section rail, how-it-works strip, hover previews) is at the end of its CSS and script and switches off for visitors who ask for reduced motion. The mockup form emails `CONTACT_EMAIL` (set near the bottom).
-- `assets/engrave.js` + `assets/mark.glb`: the hero logo, the node-dots mark in 3D drawn live as a banknote engraving (still fallback `assets/logo.png`). Brand mark `assets/mark.png`, favicon `assets/favicon.png`. Source and rebuild steps in `tools/bust/README.md`. The L map sits beside "Meet the founder".
+- `assets/stipple.js`: the hero logo, the node-dots mark made of separate stippled dots, cream on dark green (still fallback `assets/logo.png`). `assets/engrave.js` draws the demo shelf emblems. Brand mark `assets/mark.png`, favicon `assets/favicon.png`. Source and rebuild steps in `tools/bust/README.md`. The L map sits beside "Meet the founder".
 - `demos/barber/`, `demos/lawn/`: example sites for made-up businesses, labeled as examples.
 - `demos/diner/`: restaurant example; its dashboard has a specials editor that saves to the browser and shows on the demo site.
 - `demos/auto/`: auto shop example (Torque & Tread) with a noise checker, repair tracker and booking; dark dashboard with a live bay board.
