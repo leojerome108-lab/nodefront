@@ -152,12 +152,13 @@ summary::after{color:var(--red)}
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
 
+<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Sheffield Corner Diner is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
 <div class="check" aria-hidden="true"></div><div class="chrome" aria-hidden="true"></div>
-<header><div class="wrap"><a class="logo" href="#main"><i aria-hidden="true"></i>Sheffield Corner Diner</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+17735550163">(773) 555-0163</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="#main"><img class="nf-seal" src="/demos/assets/emblems/mark-diner.png" width="40" height="40" alt="">Sheffield Corner Diner</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+17735550163">(773) 555-0163</a></div></div></header>
 
 <main id="main">
 <div class="hero"><div class="wrap">
@@ -183,6 +184,10 @@ summary::after{color:var(--red)}
   <div class="items" id="items" role="tabpanel" aria-live="polite"></div>
 </div></section>
 
+<section class="shelf" id="shelf" style="--sh-ink:#2b1912;--sh-paper:#fbfdfc;--sh-accent:#c21f37"><div class="wrap">
+  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/mug.glb" data-ink="#2b1912" data-paper="#fbfdfc" data-yaw="0.5" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-diner.png" alt="" loading="lazy"><figcaption><b>The counter mug</b> · $14</figcaption></figure>
+  <div class="shelf-copy"><p class="shelf-k">Take some home</p><h2 data-words>Same mug, same coffee, your kitchen.</h2><p>A few things regulars kept asking to buy. Grab them at the register or add them to a pickup order.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-pie.png" alt="Whole lattice pie" loading="lazy" width="72" height="86"><h3>Whole pie</h3><b>$24</b><p>Apple or cherry, 9 inches. Order a day ahead.</p></li><li><img src="/demos/assets/emblems/p-syrup.png" alt="Glass bottle of syrup" loading="lazy" width="72" height="86"><h3>Pancake syrup</h3><b>$9</b><p>The house blend we pour at the booths, 12 oz bottle.</p></li><li class="noimg"><h3>Coffee by the pound</h3><b>$13</b><p>Our diner roast, ground or whole bean.</p></li></ul></div>
+</div></section>
 <section class="order" id="order"><div class="wrap">
   <div><h2 style="color:#fff">Order ahead</h2><p>Pickup is ready in about 15 minutes. Delivery through the apps you already use.</p></div>
   <div class="ctas"><a class="btn demo-link" href="#order" data-msg="the diner's own pickup ordering page (like Square or Toast)">Order pickup</a><a class="btn alt demo-link" href="#order" data-msg="the diner's DoorDash page">DoorDash</a><a class="btn alt demo-link" href="#order" data-msg="the diner's Uber Eats page">Uber Eats</a></div>
@@ -275,6 +280,6 @@ $("cForm").addEventListener("submit",e=>{e.preventDefault();
   if(!$("cName").value.trim()||!$("cPhone").value.trim()){$("cMsg").style.color="var(--red)";$("cMsg").textContent="Add your name and a phone or email so we can send the quote.";return;}
   $("cMsg").style.color="";$("cMsg").textContent="Thanks! On a real site this goes straight to the owner (example only, nothing was sent).";$("cForm").reset();});
 </script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
 </body>
 </html>

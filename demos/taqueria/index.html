@@ -202,6 +202,7 @@ h1 .l3{font-size:max(.62em,24px);color:#cfd5ff}
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
 
+<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -210,7 +211,7 @@ h1 .l3{font-size:max(.62em,24px);color:#cfd5ff}
   <div class="stars" aria-hidden="true"></div>
   <div class="picado" aria-hidden="true" id="picado"></div>
   <header><div class="wrap">
-    <a class="logo" href="#main"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22a13 13 0 0 1 26 0z" fill="#ffb627"/><circle cx="11" cy="17" r="2.4" fill="#ff3e8a"/><circle cx="17" cy="15" r="2.4" fill="#19c3b1"/><circle cx="22" cy="18" r="2" fill="#fff"/></svg>Cielo Rojo</a>
+    <a class="logo" href="#main"><img class="nf-seal" src="/demos/assets/emblems/mark-taqueria.png" width="40" height="40" alt="">Cielo Rojo</a>
     <button class="cartbtn" type="button" id="cartOpen" aria-haspopup="dialog">Order <span class="n" id="cartN">0</span></button>
   </div></header>
   <main id="main"><div class="wrap main">
@@ -233,6 +234,10 @@ h1 .l3{font-size:max(.62em,24px);color:#cfd5ff}
   <div class="week" id="weekStrip"></div>
 </div></section>
 
+<section class="shelf" id="shelf" style="--sh-ink:#121b55;--sh-paper:#f6f7fb;--sh-accent:#d4006a"><div class="wrap">
+  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/molcajete.glb" data-ink="#121b55" data-paper="#f6f7fb" data-yaw="0.3" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-taqueria.png" alt="" loading="lazy"><figcaption><b>Guacamole de molcajete</b> · $11</figcaption></figure>
+  <div class="shelf-copy"><p class="shelf-k">Para llevar</p><h2 data-words>Salsas and sides to take home.</h2><p>Everything is made the same morning. The guac is mashed to order in the stone molcajete, so give it five minutes.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-jar.png" alt="Jar of salsa macha" loading="lazy" width="72" height="86"><h3>Salsa macha</h3><b>$8</b><p>8 oz jar. Chile de árbol, peanuts and sesame in oil. Hot.</p></li><li><img src="/demos/assets/emblems/p-soda.png" alt="Glass bottle of soda" loading="lazy" width="72" height="86"><h3>Glass-bottle sodas</h3><b>$3.50</b><p>Cane sugar, ice cold. Mandarin, lime or cola.</p></li><li class="noimg"><h3>Tortillas by the dozen</h3><b>$4</b><p>Handmade corn, still warm. Until we run out.</p></li></ul></div>
+</div></section>
 <section id="build"><div class="wrap">
   <h2>Make it the way you like it</h2>
   <p class="lead">Pick a tortilla, a filling, toppings and how hot you can handle it. Watch it come together, then add it to your pickup order.</p>
@@ -414,6 +419,6 @@ $("trayGo").onclick=e=>{e.preventDefault();toast("Example site: on a real site t
   if(matchMedia("(min-width:900px)").matches) g.to(".plate .disc",{rotation:120,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.8}});
   g.from("#weekStrip > *",{y:22,autoAlpha:0,duration:.6,ease:"power3.out",stagger:.05,scrollTrigger:{trigger:"#weekStrip",start:"top 85%",once:true}});
 };</script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script>
+<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
 </body>
 </html>

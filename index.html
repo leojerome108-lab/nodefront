@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://nodefront.com.co/">
 <meta name="description" content="Chicago website design for small businesses: fast, phone-friendly sites for barbers, salons, restaurants, auto shops and home-service crews. $349 to build, $39 a month. Free mockup first.">
 <meta name="theme-color" content="#0b5d3b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Cg stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M9 9l14 7M9 23l14-7M9 9v14'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='3.4'/%3E%3Ccircle cx='9' cy='23' r='3.4'/%3E%3Ccircle cx='23' cy='16' r='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nodefront">
 <meta property="og:title" content="Nodefront | Chicago website design for small businesses">
@@ -24,14 +24,14 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Nodefront (formerly Greystone Web Co.)
    Idea: Chicago street signs and the L. The hero is an L map that spreads out from the Loop (Dec 7);
    the street sign that takes the visitor's business name now sits beside the contact form.
    Palette: sign green, sign white, limestone, ink, flag blue, star red (used once). Type: Archivo, condensed for signs/headlines. */
 :root{
-  --green:#0b5d3b; --green-dk:#084a2f; --white:#fff; --stone:#e3e1db; --stone-dk:#c9c6bd;
+  --green:#0b5d3b; --green-dk:#084a2f; --white:#fff; --stone:#ebe4d3; --stone-dk:#cfc6b0;
   --ink:#15201b; --mute:#58625d; --blue:#9cccea; --red:#d6232a;
   --cond:"Archivo",system-ui,sans-serif;
 }
@@ -382,12 +382,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mbar{transition:none}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--white);padding:8px 12px;z-index:30}.skip:focus{left:8px}
-/* Hero 3D logo (Dec 9): the node-dots mark built from colored spheres, see tools/scene/. Flat logo if it can't run. */
-.logo3d{position:relative;margin:0;aspect-ratio:1/1;width:100%;max-height:min(70vh,560px);justify-self:center}
-.logo3d canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+/* Hero bust (Dec 9 pm): a classical bust drawn as a banknote engraving in real time, see tools/bust/.
+   Guilloche frame + microtext ring are drawn by the small script at the end. Still image if WebGL can't run. */
+.logo3d{position:relative;margin:0;aspect-ratio:4/5;width:100%;max-height:min(76vh,600px);justify-self:center}
+.logo3d .guil{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.logo3d .guil text{font:600 7.2px/1 var(--cond);letter-spacing:.18em;fill:var(--green)}
+.logo3d .still,.logo3d canvas{position:absolute;left:17%;top:13%;width:66%;height:73%;object-fit:contain}
+.logo3d canvas{opacity:0;transition:opacity 1s}
 .logo3d canvas.on{opacity:1}
-.logo3d svg{position:absolute;inset:22%;width:56%;height:56%;transition:opacity .6s}
-.logo3d canvas.on+svg{opacity:0}
+.logo3d canvas.on~.still,.logo3d .still:has(~canvas.on){opacity:0}
+.logo3d .serial{position:absolute;top:2%;left:0;font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#9e2a2b}
+.logo3d .serial.b{left:auto;right:0;color:var(--green)}
+.logo3d figcaption{position:absolute;left:0;right:0;bottom:-28px;text-align:center;font:italic 14px/1.3 "Instrument Serif",Georgia,serif;color:var(--mute)}
+@media (max-width:700px){.logo3d{max-height:420px;max-width:340px}.logo3d .serial{font-size:11px}}
+/* banknote skin: warm paper, engraved serif accents, fine rules */
+body{background:#f6f2e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero h1 .w.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:0;color:var(--green)}
+.brand .mark{background:none!important;width:34px!important;height:34px!important;border-radius:50%!important;box-shadow:0 0 0 1.5px var(--green),0 0 0 3.5px #f6f2e7,0 0 0 4.5px var(--green);overflow:hidden}
+.brand .mark img{width:100%;height:100%;display:block}
 .about .lbox{grid-column:1/-1;max-width:440px}
 @media (min-width:1000px){.founder{grid-template-columns:190px 1fr minmax(300px,380px)}.about .lbox{grid-column:auto;margin-top:-40px}}
 @media (max-width:700px){.logo3d{max-height:320px;max-width:320px}}
@@ -396,7 +408,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <header class="wrap bar">
-  <a class="brand" href="#top" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><g stroke="#fff" stroke-width="2"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#fff"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></span>Nodefront</a>
+  <a class="brand" href="#top" aria-label="Nodefront home"><span class="mark" aria-hidden="true"><img src="/assets/mark.png" width="34" height="34" alt=""></span>Nodefront</a>
   <nav aria-label="Sections"><a href="#pricing">Pricing</a><a href="#steps">How it works</a><a href="#work">Examples</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
   <a class="btn mini" href="#contact">Free mockup</a>
 </header>
@@ -404,14 +416,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <main id="top">
 <div class="wrap hero">
   <div>
-    <h1 class="rise"><span class="w" style="--i:0">Chicago</span> <span class="w" style="--i:1">website</span> <span class="w" style="--i:2">design</span> <span class="w" style="--i:3">for</span> <span class="w" style="--i:4">shops,</span> <span class="w" style="--i:5">salons</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7">crews.</span></h1>
+    <h1 class="rise"><span class="w" style="--i:0">Chicago</span> <span class="w" style="--i:1">website</span> <span class="w" style="--i:2">design</span> <span class="w" style="--i:3">for</span> <span class="w it" style="--i:4">shops,</span> <span class="w it" style="--i:5">salons</span> <span class="w it" style="--i:6">and</span> <span class="w it" style="--i:7">crews.</span></h1>
     <p class="lede">I build a fast site that shows up on Google and works on any phone, so customers can call, book or ask for a quote in one tap. After that I keep it updated, and you don't have to think about it.</p>
     <p class="price"><strong>$349</strong> to build, <strong>$39/month</strong> to keep it running.</p>
     <p class="note" style="font-size:15px"><a href="#founding">Founding offer: the first 5 businesses pay $15/month for their first year.</a></p>
     <div class="ctas"><a class="btn" href="#contact">Get a free mockup</a><a class="btn ghost" href="#work">See example sites</a></div>
     <ul class="promise"><li>Free mockup first</li><li>Pay when it's live</li><li>No contracts</li></ul>
   </div>
-  <figure class="logo3d" aria-hidden="true"><canvas id="logo3d"></canvas><svg viewBox="0 0 24 24"><g stroke="#0b5d3b" stroke-width="1.6"><path d="M6 6l12 6M6 18l12-6M6 6v12"/></g><g fill="#0b5d3b"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3.4"/></g></svg></figure>
+  <figure class="logo3d bill" aria-hidden="true">
+    <svg class="guil" viewBox="0 0 400 500"><defs><path id="microPath" d="M200 22a178 228 0 1 1-.1 0"/></defs><g class="g"></g><text><textPath href="#microPath">NODEFRONT · WEBSITES MADE BY HAND IN CHICAGO · NODEFRONT · ONE BUILDER, NO TEMPLATES · NODEFRONT · WEBSITES MADE BY HAND IN CHICAGO · NODEFRONT · ONE BUILDER, NO TEMPLATES ·</textPath></text></svg>
+    <img class="still" src="/assets/bust.png" width="600" height="740" alt="">
+    <canvas id="logo3d"></canvas>
+    <span class="serial">NF 000349 CHI</span><span class="serial b">SERIES 2026</span>
+    <figcaption>Fig. 1: the Nodefront bust, engraved live in your browser</figcaption>
+  </figure>
 </div>
 
 <section class="band stone" id="pricing">
@@ -833,13 +851,21 @@ function countTo(el,to,prefix=""){
 
 </script>
 <script>
-/* Load the 3D logo once the page is idle. Skip it on low-memory or data-saver devices or without WebGL. */
+/* Guilloche frame: woven sine bands around an oval, like the border of a banknote. */
+(function(){
+  var g=document.querySelector(".logo3d .g");if(!g)return;var out="";
+  function band(rx,ry,amp,n,count,w,o){for(var j=0;j<count;j++){var ph=j*Math.PI*2/count/ (n/12),d="";for(var i=0;i<=720;i++){var t=i/720*Math.PI*2,k=1+amp*Math.sin(n*t+ph);d+=(i?"L":"M")+(200+rx*k*Math.cos(t)).toFixed(1)+" "+(250+ry*k*Math.sin(t)).toFixed(1)}out+='<path d="'+d+'Z" stroke-width="'+w+'" opacity="'+o+'"/>'}}
+  band(186,236,.03,48,10,.5,.7);band(166,212,.018,96,6,.35,.55);
+  out+='<ellipse cx="200" cy="250" rx="196" ry="246" stroke-width="1.2"/><ellipse cx="200" cy="250" rx="158" ry="201" stroke-width=".8"/>';
+  g.setAttribute("fill","none");g.setAttribute("stroke","#0b5d3b");g.innerHTML=out;
+})();
+/* Load the engraved bust once the page is idle. Skip it on low-memory or data-saver devices or without WebGL. */
 (function(){
   var c=document.getElementById("logo3d"),n=navigator,d=document.documentElement;
   var weak=(n.connection&&n.connection.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);
   var gl=false;try{gl=!!document.createElement("canvas").getContext("webgl2")}catch(e){}
   if(weak||!gl){d.classList.add("no3d");return}
-  var go=function(){import("/assets/scene.js").then(function(m){if(!m.start(c,{still:matchMedia("(prefers-reduced-motion: reduce)").matches}))d.classList.add("no3d")}).catch(function(){d.classList.add("no3d")})};
+  var go=function(){import("/assets/engrave.js").then(function(m){return m.start(c,{model:"/assets/bust.glb",paper:"#f6f2e7",ink:"#0b3d27",still:matchMedia("(prefers-reduced-motion: reduce)").matches})}).then(function(ok){if(!ok)d.classList.add("no3d")}).catch(function(){d.classList.add("no3d")})};
   if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
 })();
 </script>
