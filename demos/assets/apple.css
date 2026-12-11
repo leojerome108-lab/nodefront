@@ -42,6 +42,9 @@ img{max-width:100%;display:block}
 .open::before{content:"";width:7px;height:7px;border-radius:50%;background:#b0b0b5}
 .open.yes{color:#1d7a3a}.open.yes::before{background:#30b158;box-shadow:0 0 0 3px rgba(48,177,88,.18)}
 @media(max-width:860px){.nav .links{display:none}}
+/* dark nav for a page whose show sits on a dark stage */
+.nav.dark{background:rgba(22,22,23,.96);--ink:#f5f5f7;--ink2:#d2d2d7;--mute:#a1a1a6;--hair:rgba(255,255,255,.1)}
+.nav.dark .open.yes{color:#4cd07a}
 @media(max-width:520px){.open{display:none}}
 
 /* ---------- buttons and links ---------- */
@@ -61,6 +64,11 @@ img{max-width:100%;display:block}
 .show{position:relative;background:var(--bg)}
 .show-stage{position:relative;overflow:hidden;background:var(--bg)}
 .show canvas{display:none}
+/* a show with an entrance stays dark until the script takes over (2.5 s at most, so the page still shows if it never does) */
+@media (prefers-reduced-motion:no-preference){.show[data-intro]:not(.live) .show-stage{animation:show-late 0s 2.5s both}}
+@keyframes show-late{from{visibility:hidden}to{visibility:visible}}
+/* dark stage: the object is rendered on --stage, so the page around it matches */
+.show.dark{--bg:var(--stage,#0d0a09);--ink:#f5f5f7;--ink2:#d2d2d7;--mute:#a1a1a6;--accent-2:#ff7b6f;--veil:13,10,9;color:var(--ink)}
 .show:not(.live) .show-stage{display:flex;flex-direction:column;padding:clamp(40px,6vw,80px) 0}
 .show:not(.live) .beat{order:2}
 .show:not(.live) .beat:first-of-type{order:0}
@@ -95,7 +103,7 @@ img{max-width:100%;display:block}
 @media(max-width:760px){
   .show.live{height:var(--show-len-m,400vh)}
   .show.live .beat.top{top:clamp(8px,2.5vh,30px)}
-  .show.live .beat.bottom,.show.live .beat.left,.show.live .beat.right{bottom:0;padding-bottom:calc(84px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92) 34%)}
+  .show.live .beat.bottom,.show.live .beat.left,.show.live .beat.right{bottom:0;padding-bottom:calc(84px + env(safe-area-inset-bottom));background:linear-gradient(rgba(var(--veil,255,255,255),0),rgba(var(--veil,255,255,255),.92) 34%)}
   .beat h1{font-size:clamp(38px,10.5vw,56px)}
   .beat h2{font-size:clamp(30px,8.6vw,44px)}
 }
