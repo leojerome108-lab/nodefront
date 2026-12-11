@@ -26,6 +26,10 @@
       lift = +(sec.dataset.lift || 0), // desktop: move the image down (+) or up (-), share of stage height
       liftM = +(sec.dataset.liftM || 0),
       imgs = new Array(n), ok = new Uint8Array(n), bounds = null, cut = null,
+      framed = self !== top,
+      intro = +(sec.dataset.intro || 0), // share of the frames that play by themselves when the page opens; scroll takes over after
+      introN = Math.round(intro * (n - 1)), // last frame of that entrance
+      ia = intro && !framed ? 0 : 1, playing = false, introLoaded = 0, // how far the entrance has played
       beats = [].map.call(sec.querySelectorAll("[data-beat]"), function (el) {
         var r = el.dataset.beat.split(","), side = el.className.match(/\b(left|right)\b/);
         return { el: el, a: +r[0], b: +r[1], o: 0, side: side && side[1] };
@@ -33,7 +37,7 @@
       bg = getComputedStyle(stage).backgroundColor,
       rgb = bg.match(/[\d.]+/g) || [255, 255, 255],
       clear = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)",
-      target = 0, cur = -1, raf = 0, W = 0, H = 0;
+      target = 0, cur = -1, raf = 0, W = 0, H = 0, cover = 0, drop = 0;
 
     sec.classList.add("live");
     function url(i) { return base + String(i + 1).padStart(3, "0") + ".webp"; }
@@ -43,13 +47,16 @@
     // coarse-to-fine load order, so scrubbing works before every frame has arrived
     // a framed preview (the Nodefront homepage cards) never scrolls, so it only needs the first frame;
     // a real visit loads the rest once the page itself has loaded
-    var order = [0], seen = { 0: 1 }, next = 0, busy = 0, more = self === top && document.readyState === "complete";
-    if (self === top && !more) addEventListener("load", function () { more = true; pump(); });
+    // with an entrance, its frames come first and in order (a framed preview only needs the frame it ends on)
+    var order = framed ? [introN] : [0], seen = {}, next = 0, busy = 0, more = !framed && document.readyState === "complete";
+    seen[order[0]] = 1;
+    if (!framed) for (var e = 1; e <= introN; e++) { seen[e] = 1; order.push(e); }
+    if (!framed && !more) addEventListener("load", function () { more = true; pump(); });
     for (var step = 32; step >= 1; step >>= 1)
       for (var i = 0; i < n; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
     if (!seen[n - 1]) order.push(n - 1);
     function pump() {
-      while (busy < 6 && next < order.length && (next === 0 || more)) {
+      while (busy < 6 && next < order.length && (next === 0 || more || (!framed && next <= introN))) {
         var k = order[next++];
         if (imgs[k]) continue;
         busy++;
@@ -59,7 +66,12 @@
     function get(k) {
       var im = new Image();
       im.decoding = "async";
-      im.onload = function () { ok[k] = 1; busy--; if (Math.abs(k - cur * (n - 1)) < 4 || cur < 0) kick(); pump(); };
+      im.onload = function () {
+        ok[k] = 1; busy--;
+        if (k <= introN && !framed && ++introLoaded > introN) play();
+        if (Math.abs(k - pos() * (n - 1)) < 4 || cur < 0) kick();
+        pump();
+      };
       im.onerror = function () { busy--; pump(); };
       im.src = url(k);
       imgs[k] = im;
@@ -90,6 +102,11 @@
       // phone URL bars resize the viewport while scrolling: ignore small height changes
       if (w === W && Math.abs(h - H) < 90) return;
       W = w; H = h;
+      // what hides the stage's bottom edge: the phone action bar always; on the first screen, also the part of
+      // the stage still below the fold until the page scrolls (the demo banner pushes it down)
+      var bar = document.querySelector(".sticky"), t0 = sec.getBoundingClientRect().top + scrollY;
+      cover = bar && bar.offsetHeight ? Math.max(0, innerHeight - bar.getBoundingClientRect().top) : 0;
+      drop = t0 < innerHeight && W >= 761 ? Math.max(0, t0 + H - innerHeight) : 0; // phones: the object may start low and rise into view
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -128,17 +145,18 @@
 
     // move (and if needed shrink) the image so the object in this frame (box o) clears one text block
     function clearOf(r, o, b) {
-      var bx = b.box, nav = 16, m = 16, g = b.kind === "left" || b.kind === "right" ? 48 : 8, s = 1, span, room;
+      var bx = b.box, nav = 16, m = 16, g = b.kind === "left" || b.kind === "right" ? 48 : 8, s = 1, span, room,
+        low = H - m - cover - (b.a <= 0 ? drop : 0); // lowest the object may reach under top text
       if (b.kind === "top" || b.kind === "bottom") {
         span = (o[1] - o[0]) * r[3];
-        room = b.kind === "top" ? H - m - bx[1] - g : bx[0] - g - nav;
+        room = b.kind === "top" ? low - bx[1] - g : bx[0] - g - nav;
       } else {
         span = (o[3] - o[2]) * r[2];
         room = b.kind === "left" ? W - m - bx[3] - g : bx[2] - g - m;
       }
       if (span > room) s = Math.max(0.45, room / span);
       var w = r[2] * s, h = r[3] * s, x = r[0] + (r[2] - w) / 2, y = r[1] + (r[3] - h) / 2;
-      if (b.kind === "top") y = Math.max(y, bx[1] + g - o[0] * h);
+      if (b.kind === "top") y = Math.max(Math.min(y, low - o[1] * h), bx[1] + g - o[0] * h);
       else if (b.kind === "bottom") y = Math.min(y, bx[0] - g - o[1] * h);
       else if (b.kind === "left") x = Math.max(x, bx[3] + g - o[2] * w);
       else x = Math.min(x, bx[2] - g - o[3] * w);
@@ -167,13 +185,28 @@
       g = cx.createLinearGradient(0, y + h, 0, y + h - fb); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x, y + h - fb, w, fb + 1);
     }
 
+    // the entrance: plays once (about 2 s) when its frames are in, or after 3 s with what has arrived
+    function play() {
+      if (ia >= 1 || playing) return;
+      playing = true;
+      var t0 = performance.now();
+      requestAnimationFrame(function step(now) {
+        var x = Math.min(1, (now - t0) / 2200);
+        ia = x < 0.5 ? 2 * x * x : 1 - Math.pow(2 - 2 * x, 2) / 2;
+        text(Math.max(cur, 0)); kick();
+        if (x < 1) requestAnimationFrame(step);
+      });
+    }
+    if (ia < 1) setTimeout(play, 3000);
+    function pos() { return ia * (intro + (1 - intro) * Math.max(cur, 0)); }
+
     function draw() {
       raf = 0;
       var prev = cur;
       cur = cur < 0 ? target : cur + (target - cur) * 0.22;
       if (Math.abs(target - cur) < 0.0004) cur = target; else kick();
       if (prev !== cur) text(cur);
-      var f = cur * (n - 1), i0 = Math.floor(f), t = f - i0, i1 = Math.min(n - 1, i0 + 1);
+      var f = pos() * (n - 1), i0 = Math.floor(f), t = f - i0, i1 = Math.min(n - 1, i0 + 1);
       var a = nearest(i0);
       if (a < 0) return;
       var q = cut && cut[a], g = q ? q.slice().sort(function (u, v) { return v - u; })[1] : 0;
@@ -186,7 +219,7 @@
 
     function text(p) {
       for (var j = 0; j < beats.length; j++) {
-        var b = beats[j], fin = b.a <= 0 ? 1 : ss((p - b.a) / 0.05), fout = b.b >= 1 ? 1 : ss((b.b - p) / 0.05);
+        var b = beats[j], fin = b.a <= 0 ? ss((ia - 0.7) / 0.3) : ss((p - b.a) / 0.05), fout = b.b >= 1 ? 1 : ss((b.b - p) / 0.05); // opening text waits for the entrance
         b.o = Math.min(fin, fout);
         b.el.style.opacity = b.o.toFixed(3);
         b.el.style.transform = "translateY(" + ((1 - fin) * 34 - (1 - fout) * 34).toFixed(1) + "px)";
