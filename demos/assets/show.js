@@ -29,6 +29,7 @@
       framed = self !== top,
       intro = +(sec.dataset.intro || 0), // share of the frames that play by themselves when the page opens; scroll takes over after
       introN = Math.round(intro * (n - 1)), // last frame of that entrance
+      introFps = +(sec.dataset.introFps || 0), // set: the entrance plays at this frame rate, evenly, so it hands over to the loop without a jolt
       ia = intro && !framed ? 0 : 1, playing = false, introLoaded = 0, // how far the entrance has played
       // set-speed playback, so the object moves at its own pace however fast people scroll:
       // data-stops: scroll picks the nearest stop and the frames run to it at data-speed (show progress per second)
@@ -200,8 +201,8 @@
       playing = true;
       var t0 = performance.now();
       requestAnimationFrame(function step(now) {
-        var x = Math.min(1, (now - t0) / 2200);
-        ia = x < 0.5 ? 2 * x * x : 1 - Math.pow(2 - 2 * x, 2) / 2;
+        var x = Math.min(1, (now - t0) / (introFps ? (introN + 1) * 1000 / introFps : 2200));
+        ia = introFps ? x : x < 0.5 ? 2 * x * x : 1 - Math.pow(2 - 2 * x, 2) / 2;
         text(Math.max(cur, 0)); kick();
         if (x < 1) requestAnimationFrame(step);
       });

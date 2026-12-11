@@ -31,10 +31,17 @@ python3.11 -m venv venv && venv/bin/pip install bpy==5.0.1 pillow numpy scipy sc
 - `data-stops="0,.3,1" data-speed=".16"`: scroll picks the chapter, playback runs at a set speed.
 - `data-loop="10" data-blend="24"`: after the intro, loops the rest every 10 s;
   24 extra frames rendered past the end cross-fade over the wrap so steam never jumps.
+- `data-intro-fps="24"`: plays the intro at a fixed frame rate instead of the eased 2.2 s.
+
+Scenes: `logo_intro.py` (homepage zoom + turntable, played by `assets/intro3d.js`),
+`espresso.py` (diner cup, crema painted per frame, uses `coffee.py` and `coffee_steam.py`),
+`grill.py` (taqueria grill, uses `coffee_steam.py` for smoke), `car.py`, `shears.py`.
+`bounds_espresso.py` writes object-only bounds when `seq.py`'s alpha bounds would include the table.
 
 ## Checks (`tools/qa`)
 
 - `node errs.js URL...`: page errors and missing files at 1440 and 390 wide.
+- `node sweep.js URL...`: sideways scroll, items past the screen edge, dead links and images at 1440 to 320 wide.
 - `node entrance.js URL out.png 1440x900 900,1700`: screenshots at set times after load.
 - `node timed.js URL out.png 1440x900 .5 0,1000,2000`: scroll to a point, then shots over time.
 - `node shots.js URL prefix 1440x900 0,.5,1`: shots at scroll fractions; `elshot.js URL SELECTOR out.png WxH`: one element.

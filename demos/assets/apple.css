@@ -69,6 +69,8 @@ img{max-width:100%;display:block}
 @keyframes show-late{from{visibility:hidden}to{visibility:visible}}
 /* dark stage: the object is rendered on --stage, so the page around it matches */
 .show.dark{--bg:var(--stage,#0d0a09);--ink:#f5f5f7;--ink2:#d2d2d7;--mute:#a1a1a6;--accent-2:#ff7b6f;--veil:13,10,9;color:var(--ink)}
+/* warm stage: a light photographic set (table, window light); text goes darker to hold contrast on it */
+.show.warm{--bg:var(--stage,#cdc4b8);--ink:#1d1b18;--ink2:#423c35;--mute:#5d564d;color:var(--ink)}
 .show:not(.live) .show-stage{display:flex;flex-direction:column;padding:clamp(40px,6vw,80px) 0}
 .show:not(.live) .beat{order:2}
 .show:not(.live) .beat:first-of-type{order:0}
