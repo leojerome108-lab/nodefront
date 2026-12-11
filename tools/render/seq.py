@@ -45,6 +45,9 @@ for f in sorted(glob.glob(os.path.join(src, 'f*.png'))):
             v = np.clip((np.sqrt(yy[:, None] ** 2 + xx[None, :] ** 2) - 0.5) / 0.45, 0, 1); v = v * v * (3 - 2 * v)
             keep = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(14))
             k = k * np.maximum(1 - lit * v, np.asarray(keep).astype(float) / 255)
+        if os.environ.get('ROUND'):  # a whole lit scene (table, window light): fade out in a soft circle so no square edge shows
+            yy = (np.arange(h) - (h - 1) / 2) / (h / 2); xx = (np.arange(w) - (w - 1) / 2) / (w / 2)
+            v = np.clip((np.sqrt(yy[:, None] ** 2 + xx[None, :] ** 2) - 0.6) / 0.4, 0, 1); k = k * (1 - v * v * (3 - 2 * v))
         rgb = Image.fromarray((tgt + (np.asarray(rgb).astype(float) - tgt) * k[..., None]).round().clip(0, 255).astype(np.uint8))
     rgb.save(dd, 'WEBP', quality=86, method=6)
     mh = round(rgb.height * mw / rgb.width)
