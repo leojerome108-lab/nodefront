@@ -37,9 +37,31 @@
 .list li::before{content:"";position:absolute;left:3px;top:17px;width:11px;height:5px;border-left:2px solid var(--accent-2);border-bottom:2px solid var(--accent-2);transform:rotate(-45deg)}
 .pill{display:inline-block;padding:4px 10px;border-radius:980px;background:color-mix(in srgb,var(--accent-2) 12%,#fff);color:var(--accent-2);font:600 12px/1.3 "Inter",sans-serif;letter-spacing:0;vertical-align:middle}
 
-/* hero show: the 3D mark */
-#top .beat.lead-beat{max-width:1000px}
-#top .beat h1{font-size:clamp(40px,5.4vw,76px)}
+/* hero: the 3D mark pushes in, then turns beside the headline (assets/intro3d.js) */
+.intro3d{position:relative;display:flex;align-items:center;min-height:calc(100svh - 52px);padding:clamp(28px,5vh,64px) 0;overflow:hidden}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,72px);align-items:center;width:100%}
+.intro-copy .eyebrow{display:block;font:600 clamp(16px,1.5vw,20px)/1.2 "Inter Tight",sans-serif;color:var(--accent-2);margin-bottom:14px;letter-spacing:-.01em}
+.intro-copy h1{font-size:clamp(42px,5.2vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.intro-copy p{font-size:clamp(17px,1.5vw,21px);line-height:1.42;color:var(--ink2);margin-top:20px;max-width:32em;letter-spacing:-.012em;text-wrap:pretty}
+.intro-copy .ctas{margin-top:30px}
+.intro-copy{position:relative;z-index:1}
+.intro-obj{position:relative;width:100%;max-width:min(540px,62svh);aspect-ratio:1;justify-self:end}
+.intro-obj .poster{display:block;width:100%;height:100%;transition:opacity .3s}
+.intro3d canvas{position:absolute;left:0;top:0;width:0;height:0;z-index:0;pointer-events:none;transform-origin:0 0;transition:transform 1.2s cubic-bezier(.65,0,.15,1)}
+.intro-copy>*{transition:opacity .8s ease .8s,transform 1s cubic-bezier(.2,.7,.1,1) .8s}
+.intro-copy>:nth-child(2){transition-delay:.9s}.intro-copy>:nth-child(3){transition-delay:1s}.intro-copy>:nth-child(4){transition-delay:1.1s}
+.js .intro3d:not(.settled) .intro-copy>*{opacity:0;transform:translateY(18px);animation:intro-late 0s 4s forwards}
+.js .intro3d .poster{opacity:0}
+.js .intro3d.static .poster,.js .intro3d.settled:not(.live) .poster{opacity:1}
+.js .intro3d:not(.settled):not(.live) .poster{animation:intro-late 0s 4s forwards}
+@keyframes intro-late{to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .intro3d{align-items:flex-start;min-height:calc(100svh - 52px - 76px);padding-top:12px}
+  .intro-grid{grid-template-columns:1fr;gap:8px;text-align:center}
+  .intro-obj{order:-1;justify-self:center;width:min(78vw,40svh)}
+  .intro-copy .ctas{justify-content:center}
+  .intro-copy p{margin-left:auto;margin-right:auto}
+}
 
 /* pricing */
 .founding{display:grid;grid-template-columns:1fr auto;gap:20px 56px;align-items:center;margin-bottom:clamp(14px,2vw,24px)}
@@ -197,30 +219,17 @@
 </div></header>
 
 <main id="main">
-<section class="show" id="top" data-show="assets/seq/logo/" data-count="120" data-stops="0,.21,.44,.6,.81,1" data-speed=".16" data-fit=".82" data-lift=".02" data-fit-m="1" data-lift-m=".04" style="--show-len:440vh;--show-len-m:360vh" aria-labelledby="h1">
-  <div class="show-stage">
-    <canvas aria-hidden="true"></canvas>
-    <img class="poster" src="assets/seq/logo/poster.webp" width="960" height="960" alt="The Nodefront logo as a green metal object: three round nodes joined by three links" loading="lazy">
-    <div class="beat top lead-beat" data-beat="0,.12">
+<section class="intro3d" id="top" data-frames="assets/seq/logo/" data-intro="36" data-loop="192" data-fps="24" aria-labelledby="h1">
+  <div class="wrap intro-grid">
+    <div class="intro-copy">
       <span class="eyebrow">Nodefront · Chicago</span>
       <h1 id="h1">Chicago website design for shops, salons and crews.</h1>
       <p>I build a fast site that shows up on Google and works on any phone. $349 to build, $39 a month to keep it running.</p>
       <div class="ctas"><a class="btn" href="#contact">Get a free mockup</a><a class="more" href="#work">See example sites</a></div>
     </div>
-    <div class="beat left" data-beat=".14,.28">
-      <h2>One tap to call, book or ask for a quote.</h2>
-      <p>Made for the phone in your customer's hand. Pages load fast, even on a weak signal.</p>
-    </div>
-    <div class="beat right" data-beat=".75,.87">
-      <h2>Found when people search nearby.</h2>
-      <p>Every page is written for Google, and I help keep your Google listing in sync.</p>
-    </div>
-    <div class="beat top" data-beat=".89,1">
-      <h2>Free mockup first. Pay when it's live.</h2>
-      <p>Your mockup comes in 1 to 2 days. After launch, text me changes and I update the site. No contract.</p>
-      <div class="ctas"><a class="btn" href="#contact">Get a free mockup</a><a class="more" href="#pricing">See pricing</a></div>
-    </div>
+    <div class="intro-obj"><img class="poster" src="assets/seq/logo/poster.webp" width="960" height="960" alt="The Nodefront logo as a green metal object: three round nodes joined by three links"></div>
   </div>
+  <canvas aria-hidden="true"></canvas>
 </section>
 
 <section class="alt" id="pricing"><div class="wrap">
@@ -391,7 +400,7 @@
 <footer><div class="wrap"><span>Nodefront, Chicago website design for small businesses</span><span>Websites for <a href="/barbershop-websites/">barbershops and salons</a> · <a href="/restaurant-websites/">restaurants</a> · <a href="/auto-repair-websites/">auto shops</a> · <a href="/home-service-websites/">home service crews</a> · <a href="/areas/">Chicago neighborhoods</a></span><span><a href="mailto:hello@nodefront.com.co">hello@nodefront.com.co</a> · <a href="https://www.instagram.com/nodefront/" rel="me">Instagram @nodefront</a> · Built by Leo in Chicago · Logo rendered in Blender</span></div></footer>
 <div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="#contact" tabindex="-1">Get a free mockup</a><a class="btn ghost" href="#pricing" tabindex="-1">Pricing</a></div>
 
-<script src="demos/assets/show.js"></script>
+<script src="assets/intro3d.js"></script>
 <script>
 // Where requests go (forwarded to Leo's Gmail by Cloudflare Email Routing).
 const CONTACT_EMAIL = "hello@nodefront.com.co";
