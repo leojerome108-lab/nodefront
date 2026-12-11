@@ -217,6 +217,7 @@ header{background:rgba(11,29,51,.9)}
 .winter{background:linear-gradient(160deg,#10304f,#0b1d33 60%)}
 @media(max-width:900px){.wheel3d{display:none}}
 
+.ctas+.eyebrow{margin:16px 0 0}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
@@ -235,10 +236,10 @@ header{background:rgba(11,29,51,.9)}
 <main id="main">
 <div class="hero"><canvas class="wheel3d" aria-hidden="true"></canvas><div class="wrap">
   <div>
-    <span class="eyebrow" id="openTag"><i></i>Open · bays filling up</span>
     <h1 data-words="load">We show you the problem before we fix it.</h1>
     <p class="sub" data-enter>Repairs for Avondale and the Northwest Side. You get photos and a price after every inspection, and we don't start until you tap approve.</p>
     <div class="ctas" data-enter><a class="btn" href="#book">Book a drop-off</a><a class="btn ghost" href="#noise">What's that noise?</a></div>
+    <span class="eyebrow" id="openTag"><i></i>Open · bays filling up</span>
     <div class="trust"><span><b>12 mo / 12k mi</b> parts &amp; labor warranty</span><span><b>Photos</b> with every estimate</span><span><b>Same-day</b> oil &amp; brakes</span></div>
   </div>
   <div class="gauge" data-enter role="img" aria-labelledby="gTitle gDesc">
@@ -257,7 +258,6 @@ header{background:rgba(11,29,51,.9)}
 </div></div>
 
 <section id="noise"><div class="wrap">
-  <span class="kicker">// 01 · NOISE CHECKER</span>
   <h2>What's that noise?</h2>
   <p class="lead">Tell us what you're hearing or seeing. You'll get the most likely causes, a ballpark price and how soon it needs a look. It's a starting point, not a diagnosis.</p>
   <div class="checker">
@@ -270,7 +270,6 @@ header{background:rgba(11,29,51,.9)}
 </div></section>
 
 <section id="track"><div class="wrap">
-  <span class="kicker">// 02 · LIVE REPAIR TRACKER</span>
   <h2>Track your car like a package</h2>
   <p class="lead">Every car gets a ticket number. Follow each step, see photos of what we found, and approve or skip each repair from your phone. Try it with the sample ticket.</p>
   <div class="track">
@@ -290,7 +289,6 @@ header{background:rgba(11,29,51,.9)}
 </div></section>
 
 <section id="prices"><div class="wrap">
-  <span class="kicker">// 03 · PRICE BOARD</span>
   <h2>What it usually costs</h2>
   <p class="lead">Typical prices for common cars, split into parts and labor so you can see where the money goes.</p>
   <div class="ptabs" role="tablist" aria-label="Price categories" id="ptabs"></div>
@@ -298,13 +296,12 @@ header{background:rgba(11,29,51,.9)}
   <p class="fine">Example prices only. Trucks, European cars and hybrids can cost more. We always confirm before starting.</p>
 </div></section>
 
-<section class="shelf" id="shelf" style="--sh-ink:#0b1d33;--sh-paper:#eef4fb;--sh-accent:#d9480f"><div class="wrap">
+<section class="shelf" id="shelf" style="--sh-ink:#0b1d33;--sh-paper:#eef4fb;--sh-accent:#b23a0a"><div class="wrap">
   <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/plug.glb" data-ink="#0b1d33" data-paper="#eef4fb" data-yaw="0.5" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-auto.png" alt="" loading="lazy"><figcaption><b>Iridium spark plugs</b> · from $89 installed</figcaption></figure>
-  <div class="shelf-copy"><p class="shelf-k">Parts counter</p><h2 data-words>Parts we keep on the shelf.</h2><p>These are in stock most days, so the job can start the same morning. Prices include the part and the labor.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-quart.png" alt="Quart of motor oil" loading="lazy" width="72" height="86"><h3>Full synthetic oil change</h3><b>$79</b><p>Up to 5 quarts, new filter, and a 20-point look-over.</p></li><li class="noimg"><h3>Wiper blades, pair</h3><b>$36</b><p>Winter blades, fitted in the lot while you wait.</p></li><li class="noimg"><h3>Battery test and swap</h3><b>from $189</b><p>Free test. New battery with 3-year warranty, installed.</p></li></ul></div>
+  <div class="shelf-copy"><h2 data-words>Parts we keep on the shelf.</h2><p>These are in stock most days, so the job can start the same morning. Prices include the part and the labor.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-quart.png" alt="Quart of motor oil" loading="lazy" width="72" height="86"><h3>Full synthetic oil change</h3><b>$79</b><p>Up to 5 quarts, new filter, and a 20-point look-over.</p></li><li class="noimg"><h3>Wiper blades, pair</h3><b>$36</b><p>Winter blades, fitted in the lot while you wait.</p></li><li class="noimg"><h3>Battery test and swap</h3><b>from $189</b><p>Free test. New battery with 3-year warranty, installed.</p></li></ul></div>
 </div></section>
 <section class="winter" id="winter"><div class="wrap wgrid">
   <div>
-    <span class="kicker" style="color:var(--b)">// 04 · CHICAGO WINTER CHECK</span>
     <h2>Is your car ready for 10°F mornings?</h2>
     <p class="lead">Tick what you've already done. Whatever's left, our $49 winter check covers it in about 40 minutes.</p>
     <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#23272e" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#5ab0ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="c" aria-live="polite"><div><b id="ringN">0/6</b><small id="ringT">winter-ready</small></div></div></div>
@@ -316,7 +313,6 @@ header{background:rgba(11,29,51,.9)}
 </div></section>
 
 <section id="book"><div class="wrap">
-  <span class="kicker">// 05 · DROP-OFF</span>
   <h2>Book a drop-off</h2>
   <p class="lead">Pick a day and time to drop your car. We'll text you when it's inspected.</p>
   <form class="book" id="bForm" novalidate>
@@ -341,7 +337,6 @@ header{background:rgba(11,29,51,.9)}
 </div></section>
 
 <section><div class="wrap">
-  <span class="kicker">// 06 · HOW WE WORK</span>
   <h2>The Torque &amp; Tread rules</h2>
   <div class="promise">
     <div><h3>No surprise bills</h3><p>If the price goes up by even a dollar, we call or text first.</p></div>

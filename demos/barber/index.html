@@ -168,6 +168,7 @@ summary::after{color:var(--brass)}
 .faq h2{font-size:clamp(34px,3.8vw,48px)}
 @media(max-width:760px){.logo{font-size:19px}}
 
+.pole3d{position:relative}.pole3d canvas{position:absolute;left:50%;top:-6%;width:160px;height:112%;transform:translateX(-50%);opacity:0;transition:opacity 1s;pointer-events:none}.pole3d canvas.on{opacity:1}.prop3d-on .pole3d{filter:none}.prop3d-on .pole3d i,.prop3d-on .pole3d b{visibility:hidden}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
@@ -185,11 +186,11 @@ summary::after{color:var(--brass)}
   <div>
     <p class="kick" data-enter>Three chairs on Lincoln Ave, since 2009</p>
     <h1 data-words="load">Clean cuts on Lincoln Ave.</h1>
-    <p class="sub" data-enter>Three chairs, walk-ins welcome, and appointments when you'd rather not wait. Kids, beards and hot-towel shaves too.</p>
+    <p class="sub" data-enter>Walk in, or book ahead if you'd rather not wait. Kids, beards and hot-towel shaves too.</p>
     <div class="ctas" data-enter><a class="btn" href="#booker">Book a chair</a><a class="btn alt" href="#visit">Hours &amp; directions</a></div>
     <ul class="facts"><li>Walk-ins welcome</li><li>Card or cash</li><li>Kids' cuts</li></ul>
   </div>
-  <div class="pole3d" aria-hidden="true"><i></i><b></b><i></i></div>
+  <div class="pole3d" aria-hidden="true"><i></i><b></b><i></i><canvas data-prop="pole"></canvas></div>
   <div class="board" role="region" aria-label="Price list">
     <h2>Prices</h2>
     <div class="row"><span>Haircut<small>Wash, cut, style</small></span><span class="dots"></span><b>$32</b></div>
@@ -233,7 +234,7 @@ summary::after{color:var(--brass)}
 
 <section class="shelf" id="shelf" style="--sh-ink:#350d16;--sh-paper:#f6f5f2;--sh-accent:#8a5a1c"><div class="wrap">
   <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/brush.glb" data-ink="#350d16" data-paper="#f6f5f2" data-yaw="0.4" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-barber.png" alt="" loading="lazy"><figcaption><b>Badger shaving brush</b> · $34</figcaption></figure>
-  <div class="shelf-copy"><p class="shelf-k">On the shelf</p><h2 data-words>Take the chair home with you.</h2><p>The same stuff we use at the station, sold at the front counter. Ask your barber which one suits your hair.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-tin.png" alt="Tin of matte pomade" loading="lazy" width="72" height="86"><h3>Matte pomade</h3><b>$18</b><p>3 oz tin. Medium hold, no shine, rinses out with water.</p></li><li><img src="/demos/assets/emblems/p-oil.png" alt="Dropper bottle of beard oil" loading="lazy" width="72" height="86"><h3>Beard oil</h3><b>$16</b><p>1 oz, cedar and bergamot. Three drops after a shower.</p></li><li class="noimg"><h3>Gift card</h3><b>$25+</b><p>Any amount, printed at the counter or texted to them.</p></li></ul></div>
+  <div class="shelf-copy"><h2 data-words>Take the chair home with you.</h2><p>The same stuff we use at the station, sold at the front counter. Ask your barber which one suits your hair.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-tin.png" alt="Tin of matte pomade" loading="lazy" width="72" height="86"><h3>Matte pomade</h3><b>$18</b><p>3 oz tin. Medium hold, no shine, rinses out with water.</p></li><li><img src="/demos/assets/emblems/p-oil.png" alt="Dropper bottle of beard oil" loading="lazy" width="72" height="86"><h3>Beard oil</h3><b>$16</b><p>1 oz, cedar and bergamot. Three drops after a shower.</p></li><li class="noimg"><h3>Gift card</h3><b>$25+</b><p>Any amount, printed at the counter or texted to them.</p></li></ul></div>
 </div></section>
 <section class="faq-s" style="background:var(--tile);border-top:1px solid var(--grout)"><div class="wrap faq">
   <div><h2>Good to know</h2><p>Questions people ask at the front desk.</p></div>
@@ -249,7 +250,7 @@ summary::after{color:var(--brass)}
   <div><h2>Hours</h2><table id="hours"><caption class="sr" style="position:absolute;left:-999px">Opening hours</caption><tbody>
     <tr data-d="2"><td>Tuesday</td><td>10–7</td></tr><tr data-d="3"><td>Wednesday</td><td>10–7</td></tr><tr data-d="4"><td>Thursday</td><td>10–8</td></tr><tr data-d="5"><td>Friday</td><td>9–8</td></tr><tr data-d="6"><td>Saturday</td><td>8–5</td></tr><tr data-d="0"><td>Sunday</td><td>10–3</td></tr><tr data-d="1"><td>Monday</td><td>Closed</td></tr>
   </tbody></table></div>
-  <div><h2>Visit</h2><p>4321 N Lincoln Ave<br>Chicago, IL 60618</p><p>Street parking on Lincoln. Two blocks from the Western Brown Line stop.</p><p><a href="#visit" id="dirs">Get directions</a></p></div>
+  <div><h2>Visit</h2><p>4417 N Lincoln Ave<br>Chicago, IL 60618</p><p>Street parking on Lincoln. Two blocks from the Western Brown Line stop.</p><p><a href="#visit" id="dirs">Get directions</a></p></div>
   <div><h2>Call</h2><p><a href="tel:+13125550142">(312) 555-0142</a></p><p>Questions about wait times? Call or text and we'll tell you how busy it is.</p></div>
 </div></section>
 
@@ -354,5 +355,6 @@ summary();
   g.from(".board .row",{x:-14,autoAlpha:0,duration:.6,ease:"power2.out",stagger:.06,delay:.55});
 };</script>
 <script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
+<script src="../assets/props3d-load.js" defer></script>
 </body>
 </html>

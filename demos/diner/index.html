@@ -148,6 +148,7 @@ summary::after{color:var(--red)}
 @media(max-width:820px){.logo{font-size:20px}}
 #menu{padding-top:clamp(28px,3.5vw,44px)!important}
 
+.board{position:relative}.mug3d{position:absolute;right:-96px;bottom:-124px;width:210px;height:230px;opacity:0;transition:opacity 1s;pointer-events:none}.mug3d.on{opacity:1}@media(max-width:900px){.mug3d{left:auto;right:-14px;top:-110px;bottom:auto;width:130px;height:150px}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
 <link rel="stylesheet" href="../assets/motion.css">
@@ -169,9 +170,8 @@ summary::after{color:var(--red)}
     <div class="ctas" data-enter><a class="btn" href="#order">Order pickup</a><a class="btn alt" href="#menu">See the menu</a></div>
   </div>
   <div class="board" role="region" aria-labelledby="spTitle" data-enter>
-    <div class="day" id="spDay">Today</div>
-    <h2 id="spTitle">Today's specials</h2>
-    <ul id="specials"></ul>
+        <h2 id="spTitle">Today's specials</h2>
+    <ul id="specials"></ul><canvas class="mug3d" data-prop="mug" aria-hidden="true"></canvas>
     <small>Specials change daily. Sold out = crossed off.</small>
   </div>
 </div></div>
@@ -186,7 +186,7 @@ summary::after{color:var(--red)}
 
 <section class="shelf" id="shelf" style="--sh-ink:#2b1912;--sh-paper:#fbfdfc;--sh-accent:#c21f37"><div class="wrap">
   <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/mug.glb" data-ink="#2b1912" data-paper="#fbfdfc" data-yaw="0.5" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-diner.png" alt="" loading="lazy"><figcaption><b>The counter mug</b> · $14</figcaption></figure>
-  <div class="shelf-copy"><p class="shelf-k">Take some home</p><h2 data-words>Same mug, same coffee, your kitchen.</h2><p>A few things regulars kept asking to buy. Grab them at the register or add them to a pickup order.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-pie.png" alt="Whole lattice pie" loading="lazy" width="72" height="86"><h3>Whole pie</h3><b>$24</b><p>Apple or cherry, 9 inches. Order a day ahead.</p></li><li><img src="/demos/assets/emblems/p-syrup.png" alt="Glass bottle of syrup" loading="lazy" width="72" height="86"><h3>Pancake syrup</h3><b>$9</b><p>The house blend we pour at the booths, 12 oz bottle.</p></li><li class="noimg"><h3>Coffee by the pound</h3><b>$13</b><p>Our diner roast, ground or whole bean.</p></li></ul></div>
+  <div class="shelf-copy"><h2 data-words>Same mug, same coffee, your kitchen.</h2><p>A few things regulars kept asking to buy. Grab them at the register or add them to a pickup order.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-pie.png" alt="Whole lattice pie" loading="lazy" width="72" height="86"><h3>Whole pie</h3><b>$24</b><p>Apple or cherry, 9 inches. Order a day ahead.</p></li><li><img src="/demos/assets/emblems/p-syrup.png" alt="Glass bottle of syrup" loading="lazy" width="72" height="86"><h3>Pancake syrup</h3><b>$9</b><p>The house blend we pour at the booths, 12 oz bottle.</p></li><li class="noimg"><h3>Coffee by the pound</h3><b>$13</b><p>Our diner roast, ground or whole bean.</p></li></ul></div>
 </div></section>
 <section class="order" id="order"><div class="wrap">
   <div><h2 style="color:#fff">Order ahead</h2><p>Pickup is ready in about 15 minutes. Delivery through the apps you already use.</p></div>
@@ -240,7 +240,7 @@ else{const nd=hh<o[0]?dow:(dow+1)%7;b.textContent="Closed · opens "+(nd===dow?"
 
 // specials: a different board each day. The owner dashboard shows how these get changed.
 const SPECIALS={0:[["Brunch skillet","$15"],["Banana bread French toast","$13"],["Mimosa-style OJ spritzer","$5"]],1:[["Meatloaf melt","$14"],["Split pea soup","$6"],["Peach cobbler","$6"]],2:[["Taco Tuesday omelet","$13"],["Chili, cup or bowl","$5 / $8"],["Churro waffle","$10"]],3:[["Hot turkey sandwich","$14"],["Chicken noodle soup","$6"],["Lemon pie slice","$6"]],4:[["Patty melt deluxe","$15"],["Tomato basil soup","$6"],["Black and white shake","$7"]],5:[["Lake perch basket","$17"],["Clam chowder","$7"],["Cherry pie à la mode","$7"]],6:[["Steak and eggs","$19"],["Red flannel hash","$14"],["Strawberry shortcake","$7"]]};
-$("spDay").textContent=DN[dow];
+$("spTitle").textContent=DN[dow]+"'s specials";
 // If the sample owner dashboard edited the board in this browser, show that version instead.
 let saved=null;try{saved=JSON.parse(localStorage.getItem("ncd-board")||"null");}catch(e){}
 if(saved&&saved.day!==new Date().toDateString())saved=null; // edits only last for the day they were made
@@ -281,5 +281,6 @@ $("cForm").addEventListener("submit",e=>{e.preventDefault();
   $("cMsg").style.color="";$("cMsg").textContent="Thanks! On a real site this goes straight to the owner (example only, nothing was sent).";$("cForm").reset();});
 </script>
 <script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
+<script src="../assets/props3d-load.js" defer></script>
 </body>
 </html>
