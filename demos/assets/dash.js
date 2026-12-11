@@ -217,7 +217,11 @@ const Dash = (() => {
   }
 
   // ---------- heatmap (sequential, one hue) ----------
-  const RAMP = ["#eef5fd", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
+  // heatmap ramp: from near-white to the page's first series colour (its accent), ending a little darker
+  const RAMP = (() => {
+    const c = (css("--s1") || "#0066cc").replace("#", ""), v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16));
+    return [0.07, 0.18, 0.32, 0.48, 0.64, 0.82, 1, 1.35].map(k => "#" + v.map(x => Math.round(k <= 1 ? 255 + (x - 255) * k : x / k).toString(16).padStart(2, "0")).join(""));
+  })();
   function heat(host, { rows, cols, values, fmt = num, unit = "" }) {
     const mx = Math.max(...values.flat()) || 1;
     const g = h("div", { class: "heat", role: "img", "aria-label": "Heatmap; use the Table button for every value" }, host);
