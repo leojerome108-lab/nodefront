@@ -1,0 +1,7 @@
+[
+ {"url":"http://127.0.0.1:8765/","from":0,"to":1,"sec":7,"hold":0.4,"wait":9000},
+ {"url":"http://127.0.0.1:8765/demos/barber/","from":0.05,"to":0.72,"sec":2.1,"wait":6000,"label":"Example site for a made-up barbershop"},
+ {"url":"http://127.0.0.1:8765/demos/diner/","from":0,"to":0.62,"sec":2.4,"intro":2.7,"wait":6000,"label":"Example site for a made-up diner"},
+ {"url":"http://127.0.0.1:8765/demos/taqueria/","from":0.05,"to":0.72,"sec":2.1,"wait":6000,"label":"Example site for a made-up taquería"},
+ {"url":"http://127.0.0.1:8765/demos/auto/","from":0.02,"to":0.72,"sec":2.3,"wait":6000,"label":"Example site for a made-up auto shop"}
+]
