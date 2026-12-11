@@ -6,198 +6,115 @@
 <title>Sheffield Corner Diner (example site by Nodefront)</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Example restaurant website built by Nodefront. Sheffield Corner Diner is a made-up business.">
-<meta name="theme-color" content="#b3261e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3261e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff7e8' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b3261e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Yellowtail&family=Work+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/apple.css">
+<link rel="preload" as="image" href="../assets/seq/diner/d/001.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="../assets/seq/diner/m/001.webp" media="(max-width:760px)">
 <style>
-/* Example site. Idea: a corner diner's counter. Cream paper, cherry red, mustard, a checkered edge, and a specials board that changes every day. */
-:root{--cream:#fff7e8;--paper:#fffdf7;--red:#b3261e;--red-dk:#8f1d17;--mustard:#f2b632;--ink:#2a1a14;--mute:#6b5a50;--line:#ead9bd}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 "Cabin",system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
-a{color:var(--red)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
-:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
-.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 12px}.demo a{color:#fff;font-weight:700}
-.check{height:14px;background:repeating-conic-gradient(var(--red) 0 25%,var(--cream) 0 50%) 0 0/14px 14px}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,36px)}
-.logo{font-family:"Zilla Slab";font-weight:800;font-size:24px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:30px;height:30px;border-radius:50%;border:5px solid var(--red);display:inline-block}
-.hdr-r{display:flex;align-items:center;gap:16px;font-weight:700;font-size:15px}
-.open{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
-.open::before{content:"";width:9px;height:9px;border-radius:50%;background:#a99}
-.open.yes{color:#21692c}.open.yes::before{background:#2fa043;box-shadow:0 0 0 3px rgba(47,160,67,.2)}
-.call{color:var(--ink);text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:var(--red-dk)}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.alt:hover{background:var(--ink);color:#fff}
-.btn.mus{background:var(--mustard);color:var(--ink)}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,56px);align-items:center;padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(24px,3.5vw,48px)}
-h1{font-size:clamp(46px,6.2vw,76px)}
-h1 em{font-style:italic;color:var(--red)}
-.sub{font-size:20px;color:var(--mute);margin:18px 0 26px;max-width:42ch}
-.board{background:#23302a;color:#f4f1e6;border-radius:10px;padding:24px 26px;border:10px solid #8a5a35;box-shadow:0 14px 30px rgba(42,26,20,.25);font-family:"Zilla Slab";transform:rotate(1deg)}
-.board .day{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);font-family:"Cabin";font-weight:700}
-.board h2{font-size:34px;margin:4px 0 14px;font-weight:600}
-.board ul{list-style:none;padding:0;margin:0}
-.board li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(244,241,230,.25);font-size:19px;font-weight:600}
-.board li span:last-child{color:var(--mustard)}
-.board .so{text-decoration:line-through;opacity:.55}
-.notice{background:var(--mustard);color:var(--ink);text-align:center;font-weight:700;padding:10px 16px}
-.board small{display:block;font-family:"Cabin";font-size:13px;opacity:.75;margin-top:12px}
-section{padding:clamp(36px,5vw,60px) 0}
-section h2{font-size:clamp(34px,4vw,48px);margin-bottom:10px}
-.menu-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button,.chips button{font:inherit;font-weight:700;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:42px}
-.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{border-color:var(--line);font-size:14px}
-.chips button[aria-pressed="true"]{background:var(--mustard);border-color:var(--mustard)}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px;background:var(--paper);border-radius:14px;padding:12px 26px;box-shadow:0 0 0 1px var(--line)}
-.item{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px dashed var(--line)}
-.item h3{font-size:21px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.item p{margin:2px 0 0;color:var(--mute);font-size:15px}
-.item .pr{font-family:"Zilla Slab";font-weight:800;font-size:20px;white-space:nowrap}
-.tag{font-family:"Cabin";font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
-.tag.pop{background:var(--red);color:#fff;box-shadow:none}
-.empty{padding:24px 0;color:var(--mute)}
-.order{background:var(--red);color:#fff}
-.order .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.order p{color:#ffe3dc;margin:6px 0 0}
-.order .btn{background:#fff;color:var(--red)}
-.order .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.split{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,56px)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form .full{grid-column:1/-1}
-label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
-#cMsg{font-weight:700;min-height:1.5em;color:#21692c}
-.visit{background:var(--paper);border-top:1px solid var(--line)}
-.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px}
-table{border-collapse:collapse;width:100%;max-width:340px}
-td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
-.today td{font-weight:700;color:var(--red)}
-details{border-bottom:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:6px 0 0;color:var(--mute)}
-.owner{border-top:1px solid var(--line)}
-.owner .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
-.owner p{margin:0;color:var(--mute);max-width:60ch}
-footer{padding:24px 0;font-size:14px;color:var(--mute)}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}
-.sticky a{flex:1;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none;max-width:90vw;text-align:center}
-.toast.on{opacity:1}
-@media(max-width:820px){.hero .wrap,.split,.order .wrap{grid-template-columns:1fr}.call{display:none}.logo{font-size:19px}.logo i{width:24px;height:24px;border-width:4px}.open{font-size:12px}.sticky{display:flex}footer{padding-bottom:84px}form{grid-template-columns:1fr}.board{transform:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.demo .home{display:inline-block;margin-right:12px;padding:3px 10px;border:1.5px solid #fff;border-radius:5px;text-decoration:none;white-space:nowrap}.demo .home:hover{background:#fff;color:#111}
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-
-/* ---- Dec 9 redesign: "chrome, formica and neon at 6 AM" — mint boomerang formica, cherry vinyl, a felt letter board ---- */
-:root{--cream:#d9eee3;--paper:#fbfdfc;--red:#c21f37;--red-dk:#9b1529;--mustard:#e9b233;--ink:#2b1912;--mute:#5a4c45;--line:#bfd9cc;--mint:#cfe8dc}
-body{font-family:"Work Sans",system-ui,sans-serif;background:var(--paper)}
-h1,h2,h3,.logo{font-family:"Shrikhand",serif;font-weight:400;letter-spacing:0}
-h3{font-family:"Work Sans";font-weight:700;letter-spacing:-.01em}
-.check{height:10px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/10px 10px}
-.chrome,.hero::after{display:block;height:7px;background:linear-gradient(#fdfdfd,#a9b0b6 45%,#eef1f3 55%,#7d858c)}
-header{background:var(--paper)}
-.logo{font-size:25px;color:var(--red)}
-.logo i{border-color:var(--ink);border-width:4px;background:radial-gradient(circle,var(--red) 0 38%,transparent 40%)}
-.hero{position:relative;background-color:var(--mint);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='3'%3E%3Cpath d='M20 30q14-14 30 2q-10 2-14 16q-6-12-16-18z' stroke='%23e9b233' fill='none' opacity='.35'/%3E%3Cpath d='M104 78q16-12 30 4q-10 2-14 14q-6-12-16-18z' stroke='%23c21f37' fill='none' opacity='.22'/%3E%3C/g%3E%3Cg fill='%232b1912' opacity='.28'%3E%3Ccircle cx='86' cy='22' r='2'/%3E%3Ccircle cx='40' cy='92' r='2'/%3E%3Ccircle cx='140' cy='40' r='1.6'/%3E%3Ccircle cx='70' cy='60' r='1.4'/%3E%3C/g%3E%3C/svg%3E");background-size:220px 165px}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0}
-.hero .wrap{padding-bottom:clamp(30px,4vw,54px)}
-.neon{background:#1d1416;padding:8px 18px 12px;border-radius:10px;box-shadow:0 10px 20px -8px rgba(43,25,18,.5),inset 0 0 0 2px #3a2d2f;font:400 clamp(28px,3vw,38px)/1 "Yellowtail",cursive;color:#fff;margin:0 0 10px;transform:rotate(-4deg);transform-origin:left;display:inline-block;text-shadow:0 0 2px #fff,0 0 8px #ff4f6d,0 0 18px #ff2d55,0 0 34px #ff2d55}
-@media(prefers-reduced-motion:no-preference){.neon{animation:buzz 2.4s steps(1) .9s 1 both}@keyframes buzz{0%,8%,14%{opacity:.25}4%,11%,18%,100%{opacity:1}}}
-h1{font-size:clamp(46px,6.4vw,84px);line-height:1.02;color:var(--ink)}
-.sub{color:#3d302a}
-.btn{border-radius:12px;box-shadow:0 3px 0 var(--red-dk)}
-.btn.alt{box-shadow:inset 0 0 0 2px var(--ink);background:rgba(255,255,255,.55)}
-/* letter board */
-.board{background:#151314;background-image:repeating-linear-gradient(#151314 0 13px,#232022 13px 15px);border:12px solid transparent;border-image:linear-gradient(#e9edf0,#8c949b 50%,#f4f6f7) 1;border-radius:0;box-shadow:0 30px 50px -24px rgba(43,25,18,.6);font-family:"Work Sans";transform:rotate(1.2deg)}
-.board .day{font-family:"Work Sans";letter-spacing:.22em;color:#fff;opacity:.7}
-.board h2{font:600 22px/1.2 "Work Sans";letter-spacing:.18em;text-transform:uppercase;margin:6px 0 12px}
-.board li{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:16px;border-bottom:0;padding:7px 0}
-.board li span:last-child{color:#fff}
-.board small{font-family:"Work Sans"}
-section h2{font-size:clamp(36px,4.4vw,54px);color:var(--red)}
-.tabs button,.chips button{border-radius:10px}
-.tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red)}
-.chips button[aria-pressed="true"]{background:var(--mustard)}
-.items{border-radius:4px;box-shadow:0 0 0 1px var(--line),0 1px 1px rgba(0,0,0,.04),0 12px 24px -12px rgba(43,25,18,.18);border-top:6px solid var(--red)}
-.item h3{font-size:19px}
-.item .pr{font-family:"Work Sans";font-weight:700;font-variant-numeric:tabular-nums;color:var(--red)}
-.tag{background:var(--mint)}
-/* cherry vinyl booth */
-.order{background-color:var(--red);background-image:radial-gradient(circle at 50% 50%,rgba(0,0,0,.28) 0 2.5px,transparent 3px);background-size:48px 48px;border-top:7px solid #c9ced3;border-bottom:7px solid #c9ced3}
-.order h2{color:#fff!important}
-.order .btn{box-shadow:0 3px 0 #7a1020}
-.visit{background:var(--mint)}
-input,select,textarea{border-radius:6px}
-summary::after{color:var(--red)}
-@media(max-width:820px){.logo{font-size:20px}}
-#menu{padding-top:clamp(28px,3.5vw,44px)!important}
-
-.board{position:relative}.mug3d{position:absolute;right:-96px;bottom:-124px;width:210px;height:230px;opacity:0;transition:opacity 1s;pointer-events:none}.mug3d.on{opacity:1}@media(max-width:900px){.mug3d{left:auto;right:-14px;top:-110px;bottom:auto;width:130px;height:150px}}
+/* Sheffield Corner: white and cherry, a real pour of coffee as the hero object. */
+:root{--accent:#b3261e;--accent-2:#b3261e}
+.notice{background:var(--accent);color:#fff;text-align:center;padding:10px var(--pad);font-weight:500;font-size:15px}
+/* today's board */
+.board-row{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.board-row .head{margin:0}
+.board{background:#fff;border-radius:var(--r-l);padding:clamp(24px,3vw,40px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 60px -30px rgba(0,0,0,.25)}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font:600 21px/1.25 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.board li:first-child{padding-top:0}
+.board li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.board li.so{color:#a1a1a6;text-decoration:line-through;text-decoration-thickness:1.5px}
+.board small{display:block;margin-top:16px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.board-row{grid-template-columns:1fr}}
+/* menu */
+.menu-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:clamp(20px,3vw,32px)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px);border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:21px;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.item p{color:var(--mute);font-size:15px;margin-top:4px}
+.item .pr{font:600 21px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.tag{font:600 11px/1 "Inter",sans-serif;letter-spacing:.02em;padding:5px 8px;border-radius:980px;background:var(--alt);color:var(--ink2)}
+.tag.pop{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent)}
+.empty{grid-column:1/-1;color:var(--mute);padding:28px 0}
+@media(max-width:760px){.items{grid-template-columns:1fr}}
+/* order band */
+.order{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.order .ctas .btn.ghost{color:#f5f5f7}
+.order .ctas .btn.ghost:hover{background:#f5f5f7;color:#000}
+/* catering */
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:start}
+.split .head{margin:0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.form .full{grid-column:1/-1}
+#cMsg{margin-top:12px;font-size:15px;color:var(--ink2);min-height:1.4em}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
 </style>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
-<link rel="stylesheet" href="../assets/motion.css">
-
-<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Sheffield Corner Diner is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
-<div class="check" aria-hidden="true"></div><div class="chrome" aria-hidden="true"></div>
-<header><div class="wrap"><a class="logo" href="#main"><img class="nf-seal" src="/demos/assets/emblems/mark-diner.png" width="40" height="40" alt="">Sheffield Corner Diner</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+17735550163">(773) 555-0163</a></div></div></header>
+<div class="demo" role="region" aria-label="About this example"><div class="wrap"><a class="home" href="../../">← Back to Nodefront</a><a href="../../examples/">All examples</a><span class="note">Example site made by Nodefront. Sheffield Corner Diner is not a real business.</span><a href="dashboard/">Owner dashboard →</a></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#main">Sheffield Corner Diner</a>
+  <nav class="links" aria-label="Sections"><a href="#today">Specials</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#visit">Visit</a></nav>
+  <span class="open" id="openNow">Hours below</span>
+  <a class="btn sm" href="#order">Order</a>
+</div></header>
 
 <main id="main">
-<div class="hero"><div class="wrap">
-  <div>
-    <p class="neon" aria-hidden="true" data-enter data-impeccable-ignore="dark-glow">Coffee's on</p>
-    <h1 data-words="load">Breakfast all day on the corner.</h1>
-    <p class="sub" data-enter>Pancakes, patty melts and bottomless coffee since forever. Sit at the counter, grab a booth, or order ahead for pickup.</p>
-    <div class="ctas" data-enter><a class="btn" href="#order">Order pickup</a><a class="btn alt" href="#menu">See the menu</a></div>
+<section class="show" data-show="../assets/seq/diner/" data-count="90" data-fit=".86" data-lift=".04" data-fit-m=".96" data-lift-m=".08" style="--show-len:500vh;--show-len-m:420vh" aria-labelledby="h1">
+  <div class="show-stage">
+    <canvas aria-hidden="true"></canvas>
+    <img class="poster" src="../assets/seq/diner/poster.webp" width="900" height="900" alt="Black coffee in a white diner mug with a red stripe" loading="lazy">
+    <div class="beat top" data-beat="0,.12">
+      <span class="eyebrow">Lakeview, Chicago</span>
+      <h1 id="h1">Breakfast all day on the corner.</h1>
+      <p>Pancakes, patty melts and bottomless coffee. Sit at the counter, grab a booth, or order ahead for pickup.</p>
+      <div class="ctas"><a class="btn" href="#order">Order pickup</a><a class="more" href="#menu">See the menu</a></div>
+    </div>
+    <div class="beat left" data-beat=".2,.42">
+      <h2>Coffee's on at 7.</h2>
+      <p>A local roast, brewed all morning and poured hot. The first cup goes out before the griddle's even warm.</p>
+    </div>
+    <div class="beat right" data-beat=".48,.7">
+      <h2>Bottomless for $3.</h2>
+      <p>Get it with any plate and we'll keep it topped up. You won't have to wave anyone down.</p>
+    </div>
+    <div class="beat top" data-beat=".82,1">
+      <h2>Booth, counter, or pickup in 15.</h2>
+      <p>Weekend brunch waits run 15 to 25 minutes. Groups of six or more can call ahead.</p>
+      <div class="ctas"><a class="btn" href="#order">Order pickup</a><a class="more" href="#visit">Hours and directions</a></div>
+    </div>
   </div>
-  <div class="board" role="region" aria-labelledby="spTitle" data-enter>
-        <h2 id="spTitle">Today's specials</h2>
-    <ul id="specials"></ul><canvas class="mug3d" data-prop="mug" aria-hidden="true"></canvas>
-    <small>Specials change daily. Sold out = crossed off.</small>
-  </div>
-</div></div>
+</section>
 
-<section id="menu" style="padding-top:0"><div class="wrap">
-  <div class="menu-h">
-    <div><h2 data-words>Menu</h2><div class="tabs" role="tablist" aria-label="Menu sections" id="mtabs"></div></div>
+<section class="alt" id="today"><div class="wrap board-row">
+  <div class="head"><span class="eyebrow">Today at the counter</span><h2 id="spTitle">Today's specials</h2><p class="lead">Three plates, written up every morning. When one runs out, it gets crossed off.</p></div>
+  <div class="board" role="region" aria-labelledby="spTitle"><ul id="specials"></ul><small>Specials change daily.</small></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <div class="head"><span class="eyebrow">Menu</span><h2>The whole menu, all day.</h2><p class="lead">Breakfast doesn't stop at 11 here. Tap a section, or filter for what you can eat.</p></div>
+  <div class="menu-bar">
+    <div class="seg" role="tablist" aria-label="Menu sections" id="mtabs"></div>
     <div class="chips" role="group" aria-label="Filter the menu" id="chips"><button type="button" data-f="v" aria-pressed="false">Vegetarian</button><button type="button" data-f="gf" aria-pressed="false">Gluten-free</button><button type="button" data-f="pop" aria-pressed="false">Most popular</button></div>
   </div>
   <div class="items" id="items" role="tabpanel" aria-live="polite"></div>
 </div></section>
 
-<section class="shelf" id="shelf" style="--sh-ink:#2b1912;--sh-paper:#fbfdfc;--sh-accent:#c21f37"><div class="wrap">
-  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/mug.glb" data-ink="#2b1912" data-paper="#fbfdfc" data-yaw="0.5" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-diner.png" alt="" loading="lazy"><figcaption><b>The counter mug</b> · $14</figcaption></figure>
-  <div class="shelf-copy"><h2 data-words>Same mug, same coffee, your kitchen.</h2><p>A few things regulars kept asking to buy. Grab them at the register or add them to a pickup order.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-pie.png" alt="Whole lattice pie" loading="lazy" width="72" height="86"><h3>Whole pie</h3><b>$24</b><p>Apple or cherry, 9 inches. Order a day ahead.</p></li><li><img src="/demos/assets/emblems/p-syrup.png" alt="Glass bottle of syrup" loading="lazy" width="72" height="86"><h3>Pancake syrup</h3><b>$9</b><p>The house blend we pour at the booths, 12 oz bottle.</p></li><li class="noimg"><h3>Coffee by the pound</h3><b>$13</b><p>Our diner roast, ground or whole bean.</p></li></ul></div>
-</div></section>
-<section class="order" id="order"><div class="wrap">
-  <div><h2 style="color:#fff">Order ahead</h2><p>Pickup is ready in about 15 minutes. Delivery through the apps you already use.</p></div>
-  <div class="ctas"><a class="btn demo-link" href="#order" data-msg="the diner's own pickup ordering page (like Square or Toast)">Order pickup</a><a class="btn alt demo-link" href="#order" data-msg="the diner's DoorDash page">DoorDash</a><a class="btn alt demo-link" href="#order" data-msg="the diner's Uber Eats page">Uber Eats</a></div>
+<section class="dark" id="order"><div class="wrap order">
+  <div class="head" style="margin:0"><span class="eyebrow">Order ahead</span><h2>Ready in about 15 minutes.</h2><p class="lead">Pickup from the counter, or delivery through the apps you already use.</p></div>
+  <div class="ctas"><a class="btn demo-link" href="#order" data-msg="the diner's own pickup ordering page (like Square or Toast)">Order pickup</a><a class="btn ghost demo-link" href="#order" data-msg="the diner's DoorDash page">DoorDash</a><a class="btn ghost demo-link" href="#order" data-msg="the diner's Uber Eats page">Uber Eats</a></div>
 </div></section>
 
 <section id="catering"><div class="wrap split">
-  <div><h2>Feeding a group?</h2><p>Breakfast trays, sandwich platters and coffee boxes for offices, teams and parties. Tell us the date and headcount and we'll send a price, usually the same day.</p><p>Or call <a href="tel:+17735550163">(773) 555-0163</a>.</p></div>
-  <form id="cForm" novalidate>
-    <div><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
-    <div><label for="cPhone">Phone or email</label><input id="cPhone" autocomplete="tel"></div>
+  <div class="head"><span class="eyebrow">Catering</span><h2>Feeding a group?</h2><p class="lead">Breakfast trays, sandwich platters and coffee boxes for offices, teams and parties. Send the date and headcount and we'll reply with a price, usually the same day.</p><p class="lead">Or call <a href="tel:+17735550163">(773) 555-0163</a>.</p></div>
+  <form id="cForm" class="form" novalidate>
+    <div><label for="cName">Name</label><input id="cName" type="text" autocomplete="name"></div>
+    <div><label for="cPhone">Phone or email</label><input id="cPhone" type="text" autocomplete="tel"></div>
     <div><label for="cDate">Date</label><input id="cDate" type="date"></div>
     <div><label for="cCount">How many people?</label><select id="cCount"><option>10–20</option><option>20–40</option><option>40–75</option><option>75+</option></select></div>
     <div class="full"><label for="cNote">What are you thinking? (optional)</label><textarea id="cNote" rows="3" placeholder="e.g. Breakfast for 25 at 8:30, half vegetarian"></textarea></div>
@@ -205,25 +122,28 @@ summary::after{color:var(--red)}
   </form>
 </div></section>
 
-<section class="visit" id="visit"><div class="wrap">
-  <div><h2 style="font-size:40px">Hours</h2><table id="hours"><tbody>
-    <tr data-d="1"><td>Monday</td><td>7–3</td></tr><tr data-d="2"><td>Tuesday</td><td>7–3</td></tr><tr data-d="3"><td>Wednesday</td><td>7–3</td></tr><tr data-d="4"><td>Thursday</td><td>7–3</td></tr><tr data-d="5"><td>Friday</td><td>7–9</td></tr><tr data-d="6"><td>Saturday</td><td>7–9</td></tr><tr data-d="0"><td>Sunday</td><td>8–3</td></tr>
-  </tbody></table></div>
-  <div><h2 style="font-size:40px">Visit</h2><p>3300 N Sheffield Ave<br>Chicago, IL 60657</p><p>Steps from the Belmont Red, Brown and Purple Line stop. Street parking on Sheffield.</p><p><a href="#visit" class="demo-link" data-msg="Google Maps directions">Get directions</a></p></div>
-  <div><h2 style="font-size:40px">Good to know</h2>
-    <details><summary>Do you take reservations?</summary><p>For 6 or more, yes. Call us. Everyone else, walk right in; weekend brunch waits are usually 15 to 25 minutes.</p></details>
-    <details><summary>Is there a kids' menu?</summary><p>Yes, every kids' plate is $7 and comes with fruit or fries.</p></details>
-    <details><summary>Gluten-free options?</summary><p>Look for GF on the menu. Our kitchen shares a griddle, so tell your server about allergies.</p></details>
+<section class="alt" id="visit"><div class="wrap">
+  <div class="head"><span class="eyebrow">Visit</span><h2>Steps from the Belmont L.</h2></div>
+  <div class="visit">
+    <div><h3>Hours</h3><table class="hours" id="hours"><caption class="sr">Opening hours</caption><tbody>
+      <tr data-d="1"><td>Monday</td><td>7–3</td></tr><tr data-d="2"><td>Tuesday</td><td>7–3</td></tr><tr data-d="3"><td>Wednesday</td><td>7–3</td></tr><tr data-d="4"><td>Thursday</td><td>7–3</td></tr><tr data-d="5"><td>Friday</td><td>7–9</td></tr><tr data-d="6"><td>Saturday</td><td>7–9</td></tr><tr data-d="0"><td>Sunday</td><td>8–3</td></tr>
+    </tbody></table></div>
+    <div><h3>Find us</h3><p>3300 N Sheffield Ave<br>Chicago, IL 60657</p><p>Red, Brown and Purple Lines at Belmont. Street parking on Sheffield.</p><a class="more demo-link" href="#visit" data-msg="Google Maps directions">Get directions</a></div>
+    <div><h3>Good to know</h3>
+      <details><summary>Do you take reservations?</summary><p>For 6 or more, yes. Call us. Everyone else, walk right in; weekend brunch waits are usually 15 to 25 minutes.</p></details>
+      <details><summary>Is there a kids' menu?</summary><p>Yes, every kids' plate is $7 and comes with fruit or fries.</p></details>
+      <details><summary>Gluten-free options?</summary><p>Look for GF on the menu. Our kitchen shares a griddle, so tell your server about allergies.</p></details>
+    </div>
   </div>
 </div></section>
 
-<section class="owner"><div class="wrap">
-  <p><b style="color:var(--ink)">For restaurant owners:</b> sites like this can come with a simple dashboard. Change today's specials or mark something sold out from your phone, and see which dishes people look at most.</p>
-  <a class="btn alt" href="dashboard/">See the sample dashboard</a>
+<section><div class="wrap owner">
+  <p><b>For restaurant owners:</b> sites like this can come with a simple dashboard. Change today's specials or mark something sold out from your phone, and see which dishes people look at most.</p>
+  <a class="btn ghost" href="dashboard/">See the sample dashboard</a>
 </div></section>
 </main>
-<footer><div class="wrap">Sheffield Corner Diner is an example business made by <a href="../../">Nodefront</a>. Address, phone, menu and prices are made up.</div></footer>
-<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+17735550163" style="background:var(--ink)">Call</a><a class="btn mus" href="#order">Order</a><a class="btn map" href="#visit" style="flex:.8;background:#fff;color:#15201b;box-shadow:inset 0 0 0 2px #15201b,0 6px 18px rgba(0,0,0,.2)">Map</a></nav>
+<footer><div class="wrap"><span>Sheffield Corner Diner is an example business made by <a href="../../">Nodefront</a>. Address, phone, menu and prices are made up.</span><span>Coffee rendered in Blender by Nodefront.</span></div></footer>
+<nav class="sticky" aria-label="Quick actions"><a class="btn ghost" href="tel:+17735550163">Call</a><a class="btn" href="#order">Order</a><a class="btn ghost" href="#visit">Map</a></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -252,7 +172,8 @@ if(saved&&saved.note){const n=document.createElement("div");n.className="notice"
 const MENU={
   "Breakfast":[["Buttermilk pancakes","Three, with whipped butter and syrup",10,["v","pop"]],["Two eggs any style","Hash browns, toast, bacon or sausage",11,["gf*"]],["Denver omelet","Ham, peppers, onion, cheddar",13,["gf"]],["Veggie scramble","Spinach, mushroom, tomato, feta",12,["v","gf"]],["Chicken and waffles","Crispy thighs, hot honey",16,["pop"]],["Biscuits and gravy","Two biscuits, sausage gravy",11,[]]],
   "Lunch":[["Patty melt","Rye, grilled onions, Swiss",14,["pop"]],["Club sandwich","Turkey, bacon, triple-decker",14,[]],["Chicago dog","Everything on it, no ketchup",7,[]],["Grilled cheese and tomato soup","Three-cheese on sourdough",11,["v"]],["Cobb salad","Chicken, egg, bacon, avocado",14,["gf"]],["Black bean burger","Pepper jack, chipotle mayo",13,["v"]]],
-  "Shakes & sides":[["Classic milkshake","Vanilla, chocolate or strawberry",7,["v","gf","pop"]],["Hash browns","Crispy, shredded",4,["v","gf"]],["Seasonal fruit cup","",5,["v","gf"]],["Bottomless coffee","Local roast",3,["v","gf"]],["Fresh-squeezed OJ","",5,["v","gf"]]]
+  "Shakes & sides":[["Classic milkshake","Vanilla, chocolate or strawberry",7,["v","gf","pop"]],["Hash browns","Crispy, shredded",4,["v","gf"]],["Seasonal fruit cup","",5,["v","gf"]],["Bottomless coffee","Local roast",3,["v","gf"]],["Fresh-squeezed OJ","",5,["v","gf"]]],
+  "To take home":[["Whole pie","Apple or cherry, 9 inches. Order a day ahead.",24,["v"]],["Pancake syrup","The house blend from the booths, 12 oz",9,["v","gf"]],["Coffee by the pound","Our diner roast, ground or whole bean",13,["v","gf"]],["The counter mug","The same mug we pour into",14,[]]]
 };
 let cur="Breakfast";const filt=new Set();
 const mt=$("mtabs");
@@ -277,10 +198,9 @@ function draw(){
 }
 draw();
 $("cForm").addEventListener("submit",e=>{e.preventDefault();
-  if(!$("cName").value.trim()||!$("cPhone").value.trim()){$("cMsg").style.color="var(--red)";$("cMsg").textContent="Add your name and a phone or email so we can send the quote.";return;}
+  if(!$("cName").value.trim()||!$("cPhone").value.trim()){$("cMsg").style.color="var(--accent)";$("cMsg").textContent="Add your name and a phone or email so we can send the quote.";return;}
   $("cMsg").style.color="";$("cMsg").textContent="Thanks! On a real site this goes straight to the owner (example only, nothing was sent).";$("cForm").reset();});
 </script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
-<script src="../assets/props3d-load.js" defer></script>
+<script src="../assets/show.js" defer></script>
 </body>
 </html>

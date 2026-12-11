@@ -6,238 +6,133 @@
 <title>Northbound Barber Co. (example site by Nodefront)</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Example barbershop website built by Nodefront. Northbound Barber Co. is a made-up business.">
-<meta name="theme-color" content="#4b1420">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318243f'/%3E%3Cpath d='M9 6h4v20H9zM19 6h4v20h-4z' fill='%23c8102e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M10 22l12-12M10 10l12 12' stroke='%23d9b46a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/apple.css">
+<link rel="preload" as="image" href="../assets/seq/barber/d/001.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="../assets/seq/barber/m/001.webp" media="(max-width:760px)">
 <style>
-/* Example site. Idea: the price board is the hero. Big Shoulders (a typeface drawn for Chicago) on white tile, navy and barber-pole red. */
-:root{--navy:#18243f;--red:#c8102e;--blue:#2a5ea8;--tile:#f7f7f5;--grout:#e6e6e2;--mute:#5d6577}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 "Source Sans 3",system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:.005em}
-a{color:var(--blue)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,36px)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
-.demo{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:8px 12px}
-.demo a{color:#fff;font-weight:700}
-.pole{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px)}
-@media(prefers-reduced-motion:no-preference){.pole{background-size:79px 8px;animation:spin 3s linear infinite}@keyframes spin{to{background-position:79px 0}}}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,4vw,36px)}
-.logo{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;text-decoration:none;color:var(--navy)}
-.hdr-r{display:flex;align-items:center;gap:16px}
-.open{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
-.open::before{content:"";width:9px;height:9px;border-radius:50%;background:#9aa0a6}
-.open.yes{color:#0b6b2e}.open.yes::before{background:#18a34a;box-shadow:0 0 0 3px rgba(24,163,74,.2)}
-.call{font-weight:700;text-decoration:none;color:var(--navy)}
-.hero{background:var(--tile);background-image:linear-gradient(var(--grout) 1px,transparent 1px),linear-gradient(90deg,var(--grout) 1px,transparent 1px);background-size:56px 28px;border-top:1px solid var(--grout);border-bottom:1px solid var(--grout)}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(24px,3.5vw,48px);align-items:center}
-h1{font-size:clamp(54px,7.6vw,96px)}
-.sub{font-size:19px;color:var(--mute);margin:18px 0 24px;max-width:40ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn:hover{background:#a50d26}
-.btn.alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.btn.alt:hover{background:var(--navy);color:#fff}
-.btn:disabled{background:#c9cdd6;cursor:not-allowed}
-.board{background:#fff;border:3px solid var(--navy);border-radius:4px;padding:22px 24px;box-shadow:8px 8px 0 var(--navy)}
-.board h2{font-size:34px;margin-bottom:10px}
-.row{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-weight:600}
-.row .dots{flex:1;border-bottom:2px dotted #b9bfcb;transform:translateY(-4px)}
-.row b{font-family:"Big Shoulders Display";font-weight:700;font-size:24px}
-.row small{display:block;font-weight:400;color:var(--mute);font-size:14px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-weight:600;font-size:15px;padding:0;list-style:none}
-.facts li::before{content:"✓ ";color:var(--red)}
-section{padding:clamp(36px,5vw,60px) 0}
-section h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:12px}
-.chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:24px}
-.chair .ph{aspect-ratio:4/3;border-radius:6px;background:linear-gradient(160deg,#dfe4ee,#c3cbdb);display:grid;place-items:end start;padding:14px;color:var(--navy);font-weight:600;font-size:14px;position:relative;overflow:hidden}
-.chair .ph svg{position:absolute;inset:18% 22% auto;width:56%;opacity:.35}
-.chair h3{font-size:30px;margin-top:12px}
-.chair p{margin:2px 0 0;color:var(--mute)}
-@media(max-width:640px){.chairs{grid-template-columns:repeat(3,1fr);gap:10px}.chair .ph{aspect-ratio:3/4;padding:8px;font-size:11px}.chair h3{font-size:26px}.chair p{font-size:14px;line-height:1.35}}
-/* booking widget */
-.booker{margin-top:36px;border:3px solid var(--navy);border-radius:8px;box-shadow:8px 8px 0 var(--navy);background:#fff;overflow:hidden}
-.bk-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:14px 20px}
-.bk-h h3{font-size:30px}
-.bk-steps{display:flex;gap:6px;font-size:13px;font-weight:700}
-.bk-steps span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15)}
-.bk-steps span.on{background:var(--red)}
-.bk-b{padding:20px}
-.bk-b fieldset{border:0;padding:0;margin:0 0 18px}
-.bk-b legend{font-weight:700;margin-bottom:10px;font-size:15px}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;inset:0}
-.opt label{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 12px;border:2px solid var(--grout);border-radius:8px;cursor:pointer;font-weight:600;font-size:15px;line-height:1.3}
-.opt label small{font-weight:400;color:var(--mute);font-size:13px}
-.opt input:checked+label{border-color:var(--red);background:#fff4f6}
-.opt input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
-.opt input:disabled+label{opacity:.45;text-decoration:line-through;cursor:not-allowed}
-.times .opt label{align-items:center;min-height:44px}
-.bk-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--grout);padding:14px 20px;background:var(--tile)}
-.bk-sum{font-weight:600;font-size:15px}
-.done-msg{text-align:center;padding:30px 20px}
-.done-msg h3{font-size:40px;margin-bottom:8px}
-.bk-b input[type=text],.bk-b input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:8px;border:2px solid var(--grout)}
-.bk-b input[type=text]:focus,.bk-b input[type=tel]:focus{border-color:var(--navy);outline:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.two label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-/* faq */
-.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,5vw,56px)}
-details{border-bottom:2px solid var(--grout);padding:14px 0}
-summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--red);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:8px 0 0;color:var(--mute)}
-.info{background:var(--navy);color:#fff}
-.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px}
-.info h2{font-size:44px}
-.info a{color:#fff}
-table{border-collapse:collapse;width:100%;max-width:340px}
-td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}td:last-child{text-align:right}
-.today td{font-weight:700;color:#ffd7dd}
-.owner{background:var(--tile);border-top:1px solid var(--grout)}
-.owner .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
-.owner p{margin:0;color:var(--mute);max-width:60ch}
-footer{padding:24px 0;font-size:14px;color:var(--mute)}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:5}
-.sticky a{flex:1;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none;max-width:90vw;text-align:center}
-.toast.on{opacity:1}
-@media(max-width:760px){.call{display:none}.open{font-size:12px}.logo{font-size:22px}.hero .wrap,.faq{grid-template-columns:1fr}.sticky{display:flex}footer{padding-bottom:84px}.two{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.demo .home{display:inline-block;margin-right:12px;padding:3px 10px;border:1.5px solid #fff;border-radius:5px;text-decoration:none;white-space:nowrap}.demo .home:hover{background:#fff;color:#111}
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-
-/* ---- Dec 9 redesign: "after-hours parlor" — oxblood leather, brass, bone tile, Bodoni window lettering ---- */
-:root{--navy:#2a1217;--red:#a3122a;--blue:#8a5a1c;--tile:#efeeea;--grout:#dcd8d0;--mute:#5f5557;--ox:#4b1420;--ox2:#350d16;--brass:#c39a52;--brass2:#e6cf9f;--bone:#f6f5f2}
-body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--bone);color:#241a1c}
-h1,h2,h3,.logo,.row b{font-family:"Bodoni Moda",serif;font-weight:500;letter-spacing:-.01em}
-h1,h2{font-variation-settings:"opsz" 96}
-.demo{background:var(--ox2)}
-.pole{height:5px}
-header{background:var(--bone)}
-.logo{font-size:24px;font-weight:600;font-style:italic;color:var(--ox)}
-.call{color:var(--ox)}
-.hero{background-color:var(--ox);background-image:radial-gradient(120% 90% at 20% 0%,#5e1a29 0%,var(--ox) 45%,var(--ox2) 100%);border:0;color:var(--bone);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 7px);pointer-events:none}
-.hero .wrap{grid-template-columns:1.15fr auto .95fr;gap:clamp(20px,3.5vw,44px);position:relative;z-index:1}
-.kick{margin:0 0 14px;color:var(--brass2);font-size:15px;letter-spacing:.02em}
-h1{font-size:clamp(52px,7vw,92px);font-weight:400;line-height:.98;color:var(--bone)}
-.sub{color:rgba(246,245,242,.78)}
-.btn{background:var(--brass);color:#2a1217;border-radius:3px}
-.btn:hover{background:var(--brass2)}
-.btn.alt{color:var(--ox);box-shadow:inset 0 0 0 1.5px var(--ox)}
-.btn.alt:hover{background:var(--ox);color:var(--bone)}
-.hero .btn.alt{color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(246,245,242,.55)}
-.hero .btn.alt:hover{background:var(--bone);color:var(--ox)}
-.facts{color:rgba(246,245,242,.85)}.facts li::before{color:var(--brass)}
-.board{background-color:#3e111b;background-image:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.18));border:1px solid rgba(195,154,82,.55);outline:1px solid rgba(195,154,82,.25);outline-offset:5px;border-radius:2px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);color:var(--bone)}
-.board h2{font-style:italic;font-weight:400;color:var(--brass2)}
-.row{font-weight:500}.row .dots{border-color:rgba(195,154,82,.4)}
-.row b{font-size:26px;color:var(--brass2);font-weight:500}
-.row small{color:rgba(246,245,242,.6)}
-/* the pole: CSS 3D cylinder, brass caps, glass shine */
-.pole3d{width:46px;height:min(360px,62vh);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
-.pole3d i{width:58px;height:18px;border-radius:9px;background:linear-gradient(90deg,#6d5426,#e8cf95 35%,#fff3cf 45%,#b08a45 70%,#5b4420);flex:none}
-.pole3d b{flex:1;width:46px;margin:-2px 0;border-radius:4px;background:repeating-linear-gradient(-60deg,#b0142f 0 16px,#f4f1ea 16px 32px,#1e3c74 32px 48px,#f4f1ea 48px 64px);background-size:100% 147.8px;position:relative;overflow:hidden}
-.pole3d b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.05) 30%,rgba(255,255,255,.55) 42%,rgba(255,255,255,0) 52%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.6))}
-@media(prefers-reduced-motion:no-preference){.pole3d b{animation:climb 4s linear infinite}@keyframes climb{to{background-position:0 -147.8px}}}
-section h2{font-size:clamp(38px,4.6vw,56px);font-weight:400}
-.chair .ph{background:linear-gradient(170deg,#5a1a27,var(--ox2));border-radius:2px;color:var(--brass2);place-items:end start;aspect-ratio:4/3.4}
-.chair .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 clamp(90px,12vw,150px)/1 "Bodoni Moda",serif;color:rgba(230,207,159,.85)}
-.chair .ph .cap{position:relative;font-size:13px;opacity:.75}
-.chair h3{font-size:30px;font-weight:500}
-.booker{border:1px solid var(--grout);box-shadow:0 1px 0 #fff inset,0 30px 50px -30px rgba(42,18,23,.35);border-radius:4px}
-.bk-h{background:var(--ox)}.bk-h h3{font-style:italic;font-weight:400}
-.bk-steps span.on{background:var(--brass);color:var(--ox2)}
-.opt label{border-width:1px;border-radius:3px}
-.opt input:checked+label{border-color:var(--ox);background:#f7ecec;box-shadow:inset 0 0 0 1px var(--ox)}
-.bk-f{background:var(--tile)}
-.btn:disabled{background:#d6d1ca;color:#8b8384}
-summary::after{color:var(--brass)}
-.info{background:var(--ox2)}.info h2{font-style:italic;color:var(--brass2)}
-.today td{color:var(--brass2)}
-.sticky .btn[href="#booker"]{background:var(--ox)!important;color:var(--bone)}
-@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.pole3d{display:none}}
-.faq h2{font-size:clamp(34px,3.8vw,48px)}
-@media(max-width:760px){.logo{font-size:19px}}
-
-.pole3d{position:relative}.pole3d canvas{position:absolute;left:50%;top:-6%;width:160px;height:112%;transform:translateX(-50%);opacity:0;transition:opacity 1s;pointer-events:none}.pole3d canvas.on{opacity:1}.prop3d-on .pole3d{filter:none}.prop3d-on .pole3d i,.prop3d-on .pole3d b{visibility:hidden}
+/* Northbound: graphite and oxblood, steel shears as the hero object. */
+:root{--accent:#7d1d2c;--accent-2:#7d1d2c}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.facts li{font-size:14px;font-weight:500;padding:8px 14px;border-radius:980px;background:#fff;color:var(--ink2)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px)}
+@media(max-width:760px){.prices{grid-template-columns:1fr}}
+.chair{display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;overflow:hidden}
+.chair .ini{position:absolute;top:-.12em;right:.08em;font:700 clamp(150px,18vw,230px)/1 "Inter Tight",sans-serif;letter-spacing:-.06em;color:rgba(29,29,31,.06);pointer-events:none}
+.chair .days{font-size:13px;font-weight:600;color:var(--accent-2);margin-top:14px}
+@media(max-width:900px){.chair{min-height:220px}}
+/* booking: a quiet configurator */
+.booker{margin-top:clamp(36px,5vw,56px);background:#fff;border-radius:var(--r-l);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 60px -30px rgba(0,0,0,.25)}
+.bk-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px clamp(20px,3vw,36px);border-bottom:1px solid var(--hair)}
+.bk-h h3{font-size:24px}
+.bk-steps{display:flex;gap:6px}
+.bk-steps span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--alt);color:var(--mute);transition:background .3s,color .3s}
+.bk-steps span.on{background:var(--ink);color:#fff}
+.bk-b{padding:clamp(20px,3vw,36px)}
+.bk-b fieldset{border:0;padding:0;margin:0 0 26px}
+.bk-b legend{font:600 17px/1.3 "Inter Tight",sans-serif;margin-bottom:12px;padding:0}
+.times .opt label{align-items:center;min-height:48px}
+.bk-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--hair);padding:18px clamp(20px,3vw,36px);background:#fbfbfd}
+.bk-sum{font-weight:500;font-size:15px;color:var(--ink2)}
+.bk-f .btn+.btn{margin-left:6px}
+.done-msg{text-align:center;padding:48px 24px}
+.done-msg h3{font-size:clamp(32px,4vw,44px);margin-bottom:10px}
+.done-msg p{color:var(--ink2);max-width:52ch;margin:0 auto 10px}
+.done-msg .note{color:var(--mute);font-size:14px;margin-bottom:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:900px){.faq{grid-template-columns:1fr}}
 </style>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
-<link rel="stylesheet" href="../assets/motion.css">
-
-<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Northbound Barber Co. is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
-<div class="pole" aria-hidden="true"></div>
-<header><div class="wrap"><a class="logo" href="#main">Northbound Barber Co.</a><div class="hdr-r"><span class="open" id="openNow">Hours below</span><a class="call" href="tel:+13125550142">(312) 555-0142</a></div></div></header>
+<div class="demo" role="region" aria-label="About this example"><div class="wrap"><a class="home" href="../../">← Back to Nodefront</a><a href="../../examples/">All examples</a><span class="note">Example site made by Nodefront. Northbound Barber Co. is not a real business.</span><a href="dashboard/">Owner dashboard →</a></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#main">Northbound Barber Co.</a>
+  <nav class="links" aria-label="Sections"><a href="#prices">Prices</a><a href="#barbers">Barbers</a><a href="#faq">Good to know</a><a href="#visit">Visit</a></nav>
+  <span class="open" id="openNow">Hours below</span>
+  <a class="btn sm" href="#booker">Book</a>
+</div></header>
 
 <main id="main">
-<div class="hero"><div class="wrap">
-  <div>
-    <p class="kick" data-enter>Three chairs on Lincoln Ave, since 2009</p>
-    <h1 data-words="load">Clean cuts on Lincoln Ave.</h1>
-    <p class="sub" data-enter>Walk in, or book ahead if you'd rather not wait. Kids, beards and hot-towel shaves too.</p>
-    <div class="ctas" data-enter><a class="btn" href="#booker">Book a chair</a><a class="btn alt" href="#visit">Hours &amp; directions</a></div>
-    <ul class="facts"><li>Walk-ins welcome</li><li>Card or cash</li><li>Kids' cuts</li></ul>
+<section class="show" data-show="../assets/seq/barber/" data-count="120" data-fit=".84" data-lift=".07" data-fit-m=".96" data-lift-m=".1" style="--show-len:540vh;--show-len-m:440vh" aria-labelledby="h1">
+  <div class="show-stage">
+    <canvas aria-hidden="true"></canvas>
+    <img class="poster" src="../assets/seq/barber/poster.webp" width="960" height="960" alt="Polished steel barber shears with a brass tension dial" loading="lazy">
+    <div class="beat top" data-beat="0,.14">
+      <span class="eyebrow">Lincoln Square, Chicago</span>
+      <h1 id="h1">Clean cuts on Lincoln Ave.</h1>
+      <p>Walk in, or book a chair ahead. Fades, scissor cuts, beards and hot-towel shaves.</p>
+      <div class="ctas"><a class="btn" href="#booker">Book a chair</a><a class="more" href="#prices">See prices</a></div>
+    </div>
+    <div class="beat left" data-beat=".2,.42">
+      <h2>Shears honed every Monday.</h2>
+      <p>Dull steel pushes hair around instead of cutting it. Ours go to the sharpener before the week starts.</p>
+    </div>
+    <div class="beat right" data-beat=".48,.7">
+      <h2>Tension set by hand, every morning.</h2>
+      <p>Too loose and the blades fold hair. Too tight and they drag. Each pair gets checked before the first chair fills.</p>
+    </div>
+    <div class="beat top" data-beat=".82,1">
+      <h2>Three chairs. Six days a week.</h2>
+      <p>Walk-ins welcome. Most cuts take 30 to 45 minutes.</p>
+      <div class="ctas"><a class="btn" href="#booker">Book a chair</a><a class="more" href="#visit">Hours and directions</a></div>
+    </div>
   </div>
-  <div class="pole3d" aria-hidden="true"><i></i><b></b><i></i><canvas data-prop="pole"></canvas></div>
-  <div class="board" role="region" aria-label="Price list">
-    <h2>Prices</h2>
-    <div class="row"><span>Haircut<small>Wash, cut, style</small></span><span class="dots"></span><b>$32</b></div>
-    <div class="row"><span>Skin fade</span><span class="dots"></span><b>$36</b></div>
-    <div class="row"><span>Cut + beard</span><span class="dots"></span><b>$45</b></div>
-    <div class="row"><span>Beard trim<small>Line-up and shape</small></span><span class="dots"></span><b>$20</b></div>
-    <div class="row"><span>Hot-towel shave</span><span class="dots"></span><b>$38</b></div>
-    <div class="row"><span>Kids (12 and under)</span><span class="dots"></span><b>$24</b></div>
-  </div>
-</div></div>
+</section>
 
-<section id="book"><div class="wrap">
-  <h2 data-words>Pick your barber</h2>
-  <p>Book online with whoever you like, or just walk in.</p>
-  <div class="chairs">
-    <article class="chair"><div class="ph" data-drift="-6"><span class="ini" aria-hidden="true">M</span><span class="cap">Photo of Marcus</span></div><h3>Marcus</h3><p>Fades and tapers. Tue–Sat.</p></article>
-    <article class="chair"><div class="ph" data-drift="-6"><span class="ini" aria-hidden="true">D</span><span class="cap">Photo of Dee</span></div><h3>Dee</h3><p>Scissor cuts and longer styles. Wed–Sun.</p></article>
-    <article class="chair"><div class="ph" data-drift="-6"><span class="ini" aria-hidden="true">T</span><span class="cap">Photo of Tony</span></div><h3>Tony</h3><p>Beards and hot-towel shaves. Thu–Sun.</p></article>
+<section class="alt" id="prices"><div class="wrap">
+  <div class="head"><span class="eyebrow">Prices</span><h2>One price board. No upsell.</h2><p class="lead">Every cut includes a hot-towel finish and a neck shave. Tips are welcome, never expected.</p></div>
+  <div class="prices spec">
+    <div class="row"><span><b>Haircut</b><small>Wash, cut, style</small></span><span class="p">$32</span></div>
+    <div class="row"><span><b>Skin fade</b><small>Foil shaver to the skin</small></span><span class="p">$36</span></div>
+    <div class="row"><span><b>Cut + beard</b><small>The full hour</small></span><span class="p">$45</span></div>
+    <div class="row"><span><b>Beard trim</b><small>Line-up and shape</small></span><span class="p">$20</span></div>
+    <div class="row"><span><b>Hot-towel shave</b><small>Straight razor, two towels</small></span><span class="p">$38</span></div>
+    <div class="row"><span><b>Kids (12 and under)</b><small>Weekday afternoons are calmest</small></span><span class="p">$24</span></div>
   </div>
+  <ul class="facts"><li>Walk-ins welcome</li><li>Card, Apple Pay or cash</li><li>Kids' cuts</li></ul>
+</div></section>
 
+<section id="barbers"><div class="wrap">
+  <div class="head"><span class="eyebrow">Barbers</span><h2>Pick your barber, or the first open chair.</h2></div>
+  <div class="grid g3">
+    <article class="tile chair"><span class="ini" aria-hidden="true">M</span><h3>Marcus</h3><p>Fades and tapers.</p><span class="days">Tue–Sat</span></article>
+    <article class="tile chair"><span class="ini" aria-hidden="true">D</span><h3>Dee</h3><p>Scissor cuts and longer styles.</p><span class="days">Wed–Sun</span></article>
+    <article class="tile chair"><span class="ini" aria-hidden="true">T</span><h3>Tony</h3><p>Beards and hot-towel shaves.</p><span class="days">Thu–Sun</span></article>
+  </div>
+</div></section>
+
+<section class="alt" id="book"><div class="wrap">
+  <div class="head"><span class="eyebrow">Book online</span><h2>Your chair, in three taps.</h2><p class="lead">Pick a service and a barber, then a time. You'll get a reminder text before you come in.</p></div>
   <div class="booker" id="booker">
-    <div class="bk-h"><h3>Book online</h3><div class="bk-steps" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span></div></div>
+    <div class="bk-h"><h3>Book a chair</h3><div class="bk-steps" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span></div></div>
     <form id="bk" novalidate>
       <div class="bk-b" id="step1">
-        <fieldset><legend>1. What are you getting?</legend><div class="opts" id="svcOpts"></div></fieldset>
+        <fieldset><legend>What are you getting?</legend><div class="opts" id="svcOpts"></div></fieldset>
         <fieldset><legend>Who would you like?</legend><div class="opts" id="barbOpts"></div></fieldset>
       </div>
       <div class="bk-b" id="step2" hidden>
-        <fieldset><legend>2. Pick a day</legend><div class="opts" id="dayOpts"></div></fieldset>
+        <fieldset><legend>Pick a day</legend><div class="opts" id="dayOpts"></div></fieldset>
         <fieldset class="times"><legend>Open times</legend><div class="opts" id="timeOpts"></div></fieldset>
       </div>
       <div class="bk-b" id="step3" hidden>
-        <p style="margin-top:0"><b>3. Your details</b></p>
-        <div class="two"><div><label for="bkName">Name</label><input type="text" id="bkName" autocomplete="name"></div><div><label for="bkPhone">Phone (for a reminder text)</label><input type="tel" id="bkPhone" autocomplete="tel"></div></div>
+        <fieldset><legend>Your details</legend>
+        <div class="two"><div><label for="bkName">Name</label><input type="text" id="bkName" autocomplete="name"></div><div><label for="bkPhone">Phone (for a reminder text)</label><input type="tel" id="bkPhone" autocomplete="tel"></div></div></fieldset>
       </div>
-      <div class="bk-b done-msg" id="step4" hidden tabindex="-1"><h3>You're booked!</h3><p id="doneTxt"></p><p class="note" style="color:var(--mute);font-size:14px">This is an example site, so no real appointment was made.</p><button class="btn alt" type="button" id="again">Book another</button></div>
-      <div class="bk-f" id="bkFoot"><span class="bk-sum" id="bkSum" aria-live="polite">Pick a service to start.</span><span><button class="btn alt" type="button" id="back" hidden>Back</button> <button class="btn" type="button" id="next" disabled>Next</button></span></div>
+      <div class="bk-b done-msg" id="step4" hidden tabindex="-1"><h3>You're booked.</h3><p id="doneTxt"></p><p class="note">This is an example site, so no real appointment was made.</p><button class="btn ghost" type="button" id="again">Book another</button></div>
+      <div class="bk-f" id="bkFoot"><span class="bk-sum" id="bkSum" aria-live="polite">Pick a service to start.</span><span><button class="btn ghost" type="button" id="back" hidden>Back</button><button class="btn" type="button" id="next" disabled>Next</button></span></div>
     </form>
   </div>
 </div></section>
 
-<section class="shelf" id="shelf" style="--sh-ink:#350d16;--sh-paper:#f6f5f2;--sh-accent:#8a5a1c"><div class="wrap">
-  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/brush.glb" data-ink="#350d16" data-paper="#f6f5f2" data-yaw="0.4" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-barber.png" alt="" loading="lazy"><figcaption><b>Badger shaving brush</b> · $34</figcaption></figure>
-  <div class="shelf-copy"><h2 data-words>Take the chair home with you.</h2><p>The same stuff we use at the station, sold at the front counter. Ask your barber which one suits your hair.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-tin.png" alt="Tin of matte pomade" loading="lazy" width="72" height="86"><h3>Matte pomade</h3><b>$18</b><p>3 oz tin. Medium hold, no shine, rinses out with water.</p></li><li><img src="/demos/assets/emblems/p-oil.png" alt="Dropper bottle of beard oil" loading="lazy" width="72" height="86"><h3>Beard oil</h3><b>$16</b><p>1 oz, cedar and bergamot. Three drops after a shower.</p></li><li class="noimg"><h3>Gift card</h3><b>$25+</b><p>Any amount, printed at the counter or texted to them.</p></li></ul></div>
-</div></section>
-<section class="faq-s" style="background:var(--tile);border-top:1px solid var(--grout)"><div class="wrap faq">
-  <div><h2>Good to know</h2><p>Questions people ask at the front desk.</p></div>
+<section id="faq"><div class="wrap faq">
+  <div class="head"><span class="eyebrow">Good to know</span><h2>Questions from the front desk.</h2></div>
   <div>
     <details><summary>How long is the wait for a walk-in?</summary><p>Usually 15 to 30 minutes on weekdays and longer on Saturday mornings. Call or text and we'll tell you how busy it is right now.</p></details>
     <details><summary>What if I need to cancel?</summary><p>Cancel or move your appointment from the link in your reminder text. Please give us a couple of hours' notice so someone else can grab the chair.</p></details>
@@ -246,21 +141,24 @@ summary::after{color:var(--brass)}
   </div>
 </div></section>
 
-<section class="info" id="visit"><div class="wrap">
-  <div><h2>Hours</h2><table id="hours"><caption class="sr" style="position:absolute;left:-999px">Opening hours</caption><tbody>
-    <tr data-d="2"><td>Tuesday</td><td>10–7</td></tr><tr data-d="3"><td>Wednesday</td><td>10–7</td></tr><tr data-d="4"><td>Thursday</td><td>10–8</td></tr><tr data-d="5"><td>Friday</td><td>9–8</td></tr><tr data-d="6"><td>Saturday</td><td>8–5</td></tr><tr data-d="0"><td>Sunday</td><td>10–3</td></tr><tr data-d="1"><td>Monday</td><td>Closed</td></tr>
-  </tbody></table></div>
-  <div><h2>Visit</h2><p>4417 N Lincoln Ave<br>Chicago, IL 60618</p><p>Street parking on Lincoln. Two blocks from the Western Brown Line stop.</p><p><a href="#visit" id="dirs">Get directions</a></p></div>
-  <div><h2>Call</h2><p><a href="tel:+13125550142">(312) 555-0142</a></p><p>Questions about wait times? Call or text and we'll tell you how busy it is.</p></div>
+<section class="alt" id="visit"><div class="wrap">
+  <div class="head"><span class="eyebrow">Visit</span><h2>Two blocks from the Western Brown Line.</h2></div>
+  <div class="visit">
+    <div><h3>Hours</h3><table class="hours" id="hours"><caption class="sr">Opening hours</caption><tbody>
+      <tr data-d="2"><td>Tuesday</td><td>10–7</td></tr><tr data-d="3"><td>Wednesday</td><td>10–7</td></tr><tr data-d="4"><td>Thursday</td><td>10–8</td></tr><tr data-d="5"><td>Friday</td><td>9–8</td></tr><tr data-d="6"><td>Saturday</td><td>8–5</td></tr><tr data-d="0"><td>Sunday</td><td>10–3</td></tr><tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+    </tbody></table></div>
+    <div><h3>Find us</h3><p>4417 N Lincoln Ave<br>Chicago, IL 60618</p><p>Street parking on Lincoln.</p><a class="more" href="#visit" id="dirs">Get directions</a></div>
+    <div><h3>Call or text</h3><p><a href="tel:+13125550142">(312) 555-0142</a></p><p>Ask how busy it is before you walk over.</p></div>
+  </div>
 </div></section>
 
-<section class="owner"><div class="wrap">
-  <p><b style="color:var(--navy)">For shop owners:</b> sites like this can come with a simple dashboard showing bookings, busy hours and how many people called from the site.</p>
-  <a class="btn alt" href="dashboard/" style="margin:0">See the sample dashboard</a>
+<section><div class="wrap owner">
+  <p><b>For shop owners:</b> sites like this can come with a simple dashboard showing bookings, busy hours and how many people called from the site.</p>
+  <a class="btn ghost" href="dashboard/">See the sample dashboard</a>
 </div></section>
 </main>
-<footer><div class="wrap">Northbound Barber Co. is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff and prices are made up.</div></footer>
-<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+13125550142">Call</a><a class="btn" href="#booker" style="background:var(--navy)">Book</a><a class="btn map" href="#visit" style="flex:.8;background:#fff;color:#15201b;box-shadow:inset 0 0 0 2px #15201b,0 6px 18px rgba(0,0,0,.2)">Map</a></nav>
+<footer><div class="wrap"><span>Northbound Barber Co. is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff and prices are made up.</span><span>Shears rendered in Blender by Nodefront.</span></div></footer>
+<nav class="sticky" aria-label="Quick actions"><a class="btn ghost" href="tel:+13125550142">Call</a><a class="btn" href="#booker">Book</a><a class="btn ghost" href="#visit">Map</a></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -351,10 +249,6 @@ $("back").addEventListener("click",()=>go(st.step-1));
 $("again").addEventListener("click",()=>{Object.assign(st,{svc:null,barb:"Anyone",day:null,time:null});$("bk").reset();document.querySelector('input[name=barb][value="Anyone"]').checked=true;go(1);});
 summary();
 </script>
-<script>window.demoMotion=function(g){
-  g.from(".board .row",{x:-14,autoAlpha:0,duration:.6,ease:"power2.out",stagger:.06,delay:.55});
-};</script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
-<script src="../assets/props3d-load.js" defer></script>
+<script src="../assets/show.js" defer></script>
 </body>
 </html>

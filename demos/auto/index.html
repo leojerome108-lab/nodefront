@@ -4,282 +4,213 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Torque &amp; Tread Auto Care (example site by Nodefront)</title>
-<meta name="description" content="Example auto repair website built by Nodefront. Torque &amp; Tread Auto Care is a made-up business.">
-<meta name="theme-color" content="#121417">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121417'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffc21a' stroke-width='3'/%3E%3Cpath d='M16 16l5-5' stroke='%23ff5a1f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="Example auto repair website built by Nodefront. Torque &amp; Tread Auto Care is a made-up business.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%232997ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/apple.css">
+<link rel="preload" as="image" href="../assets/seq/auto/d/001.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="../assets/seq/auto/m/001.webp" media="(max-width:760px)">
 <style>
-/* Example site. Idea: a garage you can trust because you can see inside it. Dark shop floor, safety yellow,
-   a live repair tracker with photo approvals, and a "what's that noise?" checker. Every name, price and number is made up. */
-:root{--bg:#121417;--panel:#1b1e23;--panel2:#23272e;--line:#2f343c;--ink:#eef0f3;--mute:#9aa3ad;--y:#ff6a2b;--o:#ff5a1f;--g:#3ddc84;--b:#5ab0ff;--r:#ff4d5e;
-  --head:"Saira Condensed",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em}
-a{color:var(--y)}
-:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
-.mono{font-family:var(--mono)}
-.demo{background:var(--y);color:#121417;font-size:14px;text-align:center;padding:8px 12px}.demo a{color:#121417;font-weight:700}
-.demo .home{display:inline-block;margin-right:12px;padding:3px 10px;border:1.5px solid #121417;border-radius:5px;text-decoration:none;white-space:nowrap}.demo .home:hover{background:#121417;color:var(--y)}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:20}.skip:focus{left:8px}
-/* hazard stripe */
-.haz{height:10px;background:repeating-linear-gradient(-45deg,var(--y) 0 14px,#121417 14px 28px)}
-header{position:sticky;top:0;z-index:10;background:rgba(18,20,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--head);font-weight:700;font-size:20px;text-transform:uppercase}
-.logo svg{flex:none}
-nav.main{display:flex;gap:4px}
-nav.main a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:6px}
-nav.main a:hover{color:var(--ink);background:var(--panel)}
-.call{font-family:var(--mono);font-weight:700;color:var(--y);text-decoration:none;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:8px;background:var(--y);color:#121417;font:700 16px Barlow,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--y)}
-.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
-/* hero */
-.hero{position:relative;overflow:hidden;background:
-  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px,
-  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(24px,3.5vw,48px)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;color:var(--y);border:1px solid rgba(255,194,26,.35);padding:4px 10px;border-radius:999px;margin-bottom:18px}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px rgba(61,220,132,.18)}
-h1{font-size:clamp(40px,5.4vw,68px)}
-h1 em{font-style:normal;color:var(--y)}
-.sub{font-size:19px;color:var(--mute);max-width:46ch;margin:18px 0 26px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:var(--mute)}
-.trust b{color:var(--ink);font-family:var(--mono)}
-/* gauge */
-.gauge{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
-.gauge h2{font-size:15px;color:var(--mute);letter-spacing:.08em}
-.gauge svg{width:100%;height:auto;display:block}
-.gauge .read{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
-.gauge .read div{flex:1;background:var(--panel2);border-radius:10px;padding:10px 12px}
-.gauge .read small{display:block;color:var(--mute);font-size:12px}
-.gauge .read b{font-family:var(--mono);font-size:20px}
-#needle{transform-origin:150px 150px;transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
-/* sections */
-section{padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
-.kicker{font-family:var(--mono);font-size:13px;color:var(--o);letter-spacing:.06em;margin-bottom:10px;display:block}
-section h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:10px}
-.lead{color:var(--mute);max-width:60ch;margin:0 0 30px;font-size:18px}
+/* Torque & Tread: white showroom, Apple blue, a real car on a turntable as the hero object. */
+:root{--accent:#0066cc;--accent-2:#0066cc;--ok:#1d7a3a;--warn:#b25000;--bad:#c4161c}
+/* right now: gauge + facts */
+.now{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,2vw,24px)}
+.gauge svg{width:100%;max-width:420px;height:auto;display:block;margin:8px auto 0}
+#needle{transform-origin:150px 150px;transition:transform 1.4s cubic-bezier(.3,1.25,.5,1)}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.read div{background:var(--alt);border-radius:var(--r-m);padding:14px 16px}
+.alt .read div{background:var(--alt)}
+.read small{display:block;color:var(--mute);font-size:13px}
+.read b{font:600 22px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.facts{display:grid;gap:clamp(14px,2vw,24px)}
+.facts .tile{display:flex;flex-direction:column;justify-content:center}
+.facts .tile b{font:700 clamp(28px,3vw,40px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.facts .tile p{margin-top:6px}
+@media(max-width:900px){.now{grid-template-columns:1fr}}
+@media(max-width:480px){.read{grid-template-columns:1fr}}
 /* noise checker */
-.checker{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-.step h3{font-size:16px;color:var(--mute);margin-bottom:12px;letter-spacing:.06em}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:600 15px Barlow,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
-.chips button:hover{border-color:var(--y)}
-.chips button[aria-pressed="true"]{background:var(--y);color:#121417;border-color:var(--y)}
-.chips .ico{font-size:18px}
-.result{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;min-height:100%}
-.result .empty{color:var(--mute);display:grid;place-items:center;min-height:240px;text-align:center}
-.cause{border-top:1px solid var(--line);padding:14px 0}
-.cause:first-of-type{border-top:0}
-.cause .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.cause h4{margin:0;font-size:17px}
-.cause .price{font-family:var(--mono);color:var(--y);white-space:nowrap}
-.cause p{margin:4px 0 8px;color:var(--mute);font-size:15px}
-.likely{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden}
-.likely i{display:block;height:100%;background:var(--b);border-radius:4px;transition:width .6s}
-.urg{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:6px}
-.urg.u3{background:rgba(255,77,94,.15);color:#ff8a95}.urg.u2{background:rgba(255,194,26,.15);color:var(--y)}.urg.u1{background:rgba(61,220,132,.15);color:var(--g)}
-.urg::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.checker{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.checker .lg{font:600 19px/1.3 "Inter Tight",sans-serif;margin:0 0 12px}
+.checker .chips+.lg{margin-top:28px}
+.result{background:var(--alt);border-radius:var(--r-l);padding:clamp(22px,3vw,36px);min-height:260px}
+.result .empty{color:var(--mute);display:grid;place-items:center;min-height:200px;text-align:center}
+.urg{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:6px 12px;border-radius:980px;background:#fff}
+.urg::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.urg.u3{color:var(--bad)}.urg.u2{color:var(--warn)}.urg.u1{color:var(--ok)}
+.result h3{font-size:24px;margin:14px 0 4px}
+.result .sub{color:var(--mute);font-size:15px;margin-bottom:8px}
+.cause{border-top:1px solid var(--line);padding:16px 0}
+.cause .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cause h4{font-size:18px}
+.cause .price{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cause p{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.likely{height:6px;background:#e1e1e6;border-radius:4px;overflow:hidden}
+.likely i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .6s var(--ease)}
+.result .btn{margin-top:14px;white-space:normal;text-align:center;line-height:1.2;padding-top:10px;padding-bottom:10px}
+@media(max-width:900px){.checker{grid-template-columns:1fr}}
 /* tracker */
-.track{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:start}
-.ticket{background:#f4efe2;color:#1b1b1b;border-radius:6px;padding:20px 20px 24px;font-family:var(--mono);position:relative;box-shadow:0 18px 40px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
-.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 10px -2px,transparent 9px,#f4efe2 10px) 0 0/20px 10px repeat-x}
-.ticket h3{font-family:var(--mono);text-transform:none;font-size:15px;border-bottom:2px dashed #b8ad92;padding-bottom:10px;margin-bottom:10px}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
-.ticket dt{color:#6b6250}.ticket dd{margin:0;font-weight:700}
-.ticket form{margin-top:16px;display:flex;gap:8px}
-.ticket input{flex:1;font:700 15px var(--mono);padding:10px;border:2px solid #1b1b1b;border-radius:6px;background:#fff;min-width:0;text-transform:uppercase}
-.ticket button{font:700 14px var(--mono);background:#1b1b1b;color:#f4efe2;border:0;border-radius:6px;padding:0 14px;cursor:pointer}
-.ticket .hint{font-size:12px;color:#6b6250;margin-top:8px}
-.progress{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.stages{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;counter-reset:s}
-.stages li{font-size:12px;color:var(--mute);text-align:center;position:relative;padding-top:34px;font-weight:600}
-.stages li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);display:grid;place-items:center;font:700 12px var(--mono);color:var(--mute)}
+.track{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(14px,2vw,24px);align-items:start}
+.ticket h3{font-size:22px;margin-bottom:16px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:15px}
+.ticket dt{color:var(--mute)}.ticket dd{margin:0;font-weight:600}
+.ticket form{margin-top:22px;display:flex;gap:8px;align-items:stretch}
+.ticket input{margin:0;text-transform:uppercase;font-weight:600;letter-spacing:.02em}
+.ticket .hint{font-size:13px;color:var(--mute);margin-top:10px}
+.stages{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;counter-reset:s}
+.stages li{font-size:12px;color:var(--mute);text-align:center;position:relative;padding-top:36px;font-weight:500;line-height:1.25}
+.stages li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#e8e8ed;color:var(--mute);display:grid;place-items:center;font-weight:600;font-size:13px}
 .stages li.done{color:var(--ink)}
-.stages li.done::before{content:"✓";background:var(--g);border-color:var(--g);color:#06210f}
-.stages li.now{color:var(--y)}
-.stages li.now::before{background:var(--y);border-color:var(--y);color:#121417;box-shadow:0 0 0 6px rgba(255,194,26,.18)}
-.bar{height:6px;background:var(--panel2);border-radius:4px;margin:-8px 0 20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--y));transition:width .8s}
-.findings{display:grid;gap:10px}
-.find{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center;background:var(--panel2);border-radius:12px;padding:10px;border:1px solid var(--line)}
-.find .ph{height:66px;border-radius:8px;position:relative;overflow:hidden}
-.find .ph span{position:absolute;bottom:4px;left:6px;font:700 10px var(--mono);background:rgba(0,0,0,.6);padding:1px 5px;border-radius:3px}
-.find h4{margin:0;font-size:15px}
-.find p{margin:2px 0 0;font-size:13px;color:var(--mute)}
-.find .tag{font:700 11px var(--mono);padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:3px}
-.tag.now{background:rgba(255,77,94,.18);color:#ff8a95}.tag.soon{background:rgba(255,194,26,.15);color:var(--y)}.tag.ok{background:rgba(61,220,132,.15);color:var(--g)}
+.stages li.done::before{content:"✓";background:var(--ink);color:#fff}
+.stages li.now{color:var(--accent);font-weight:600}
+.stages li.now::before{background:var(--accent);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent)}
+.bar{height:4px;background:#e1e1e6;border-radius:4px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .8s var(--ease)}
+.findings{display:grid}
+.find{display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.find h4{font-size:17px;margin-top:4px}
+.find p{font-size:14px;color:var(--mute);margin-top:2px}
+.find .tag{font-size:12px;font-weight:600}
+.tag.now{color:var(--bad)}.tag.soon{color:var(--warn)}.tag.ok{color:var(--ok)}
 .yn{display:flex;gap:6px;align-items:center}
-.yn .amt{font-family:var(--mono);font-weight:700;min-width:62px;text-align:right}
-.yn button{font:700 13px Barlow,sans-serif;border-radius:8px;padding:8px 10px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:38px}
-.yn button[aria-pressed="true"].ok{background:var(--g);color:#06210f;border-color:var(--g)}
-.yn button[aria-pressed="true"].no{background:var(--panel);color:var(--mute);border-color:var(--mute)}
-.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-weight:700}
-.total b{font:700 26px var(--mono);color:var(--y)}
+.yn .amt{font-weight:600;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.yn button{font:500 14px/1 "Inter",sans-serif;border-radius:980px;padding:0 14px;min-height:40px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.yn button:hover{border-color:#86868b}
+.yn button[aria-pressed="true"].ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.yn button[aria-pressed="true"].no{color:var(--mute);border-color:var(--mute)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;font-weight:500}
+.total b{font:700 32px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.track{grid-template-columns:1fr}}
+@media(max-width:560px){.stages li{font-size:10.5px}.find{grid-template-columns:1fr}.yn{justify-content:flex-start}}
 /* prices */
-.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.ptabs button{font:700 14px var(--head);text-transform:uppercase;letter-spacing:.04em;background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:42px}
-.ptabs button[aria-selected="true"]{background:var(--ink);color:#121417;border-color:var(--ink)}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.pc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.pc h3{font-size:18px;text-transform:none;font-family:Barlow,sans-serif;font-weight:700;letter-spacing:0}
-.pc .amt{font:700 30px var(--mono);color:var(--y);margin:8px 0 10px}
-.pc .split{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:6px}
-.pc .split .p{background:var(--b)}.pc .split .l{background:var(--o)}
-.pc .legend{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
-.pc .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
-.pc .legend .lp::before{background:var(--b)}.pc .legend .ll::before{background:var(--o)}
-.pc p{margin:10px 0 0;font-size:14px;color:var(--mute)}
-.fine{font-size:13px;color:var(--mute);margin-top:14px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(20px,3vw,32px)}
+.pc .amt{font:700 clamp(40px,4.4vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:14px 0 18px}
+.pc .split{display:flex;height:8px;border-radius:6px;overflow:hidden;background:#e1e1e6}
+.pc .split .p{background:var(--ink)}.pc .split .l{background:#c7c7cc}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px}
+.legend .lp::before,.legend .ll::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--ink)}
+.legend .ll::before{background:#c7c7cc}
+.fine{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:900px){.prices{grid-template-columns:1fr}}
 /* winter */
-.winter{background:linear-gradient(160deg,#0f1b2b,#121417 60%)}
-.wgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center}
-.ring{width:min(260px,70vw);aspect-ratio:1;position:relative;margin:0 auto}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.ring{position:relative;width:180px;height:180px;margin-top:32px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#ringArc{transition:stroke-dashoffset .6s var(--ease),stroke .3s}
 .ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring .c b{font:700 54px var(--mono);display:block;line-height:1}
-.ring .c small{color:var(--mute)}
-#ringArc{transition:stroke-dashoffset .6s}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-.checks input{width:22px;height:22px;accent-color:var(--b);margin-top:2px;flex:none}
-.checks b{display:block}
-.checks span{font-size:14px;color:var(--mute)}
-.checks label:has(input:checked){border-color:var(--b);background:rgba(90,176,255,.08)}
+.ring b{font:700 40px/1 "Inter Tight",sans-serif;color:#f5f5f7;display:block}
+.ring small{color:#a1a1a6;font-size:13px}
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid #333336}
+.checks li{border-bottom:1px solid #333336}
+.checks label{display:flex;gap:14px;align-items:flex-start;padding:16px 0;cursor:pointer;font-weight:400;color:#f5f5f7;font-size:17px}
+.checks input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.checks b{display:block;font-weight:600}
+.checks span span{color:#a1a1a6;font-size:14px}
+.dark .btn{--accent:#2997ff}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}}
 /* booking */
-.book{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.days button,.slots button{font:600 14px Barlow,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 4px;cursor:pointer;min-height:56px}
-.days button b{display:block;font:700 18px var(--mono)}
-.days button[aria-pressed="true"],.slots button[aria-pressed="true"]{background:var(--y);color:#121417;border-color:var(--y)}
-.days button:disabled{opacity:.35;cursor:not-allowed}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.slots button{min-height:44px}
-.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
-.toggles{display:grid;gap:8px;margin-top:14px}
-.toggles label{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid var(--line)}
-.toggles input{width:20px;height:20px;accent-color:var(--y)}
-.field{margin-top:12px}
-.field label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:5px}
-.field input,.field select{width:100%;font:16px Barlow,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
-.field input:focus,.field select:focus{border-color:var(--y);outline:none}
-#bMsg{min-height:1.5em;font-weight:700;color:var(--g);margin-top:10px}
-/* reviews-free promise row */
-.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.promise div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;border-left:4px solid var(--y)}
-.promise h3{font-size:18px;margin-bottom:6px}
-.promise p{margin:0;color:var(--mute);font-size:15px}
-.owner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--panel);border:1px dashed var(--y);border-radius:14px;padding:20px 22px}
-.owner p{margin:0;color:var(--mute);max-width:62ch}
-footer{border-top:1px solid var(--line);padding:26px 0 30px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.sticky{position:fixed;left:10px;right:10px;bottom:10px;display:none;gap:8px;z-index:12}.sticky .btn{flex:1}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#121417;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:.25s;z-index:30;max-width:90vw;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){nav.main{display:none}.hero .wrap,.checker,.track,.wgrid,.book{grid-template-columns:1fr}.ticket{transform:none}}
-@media(max-width:640px){.gauge .read b{font-size:15px}.gauge .read div{padding:8px}.call{display:none}.sticky{display:flex}footer{padding-bottom:84px}.stages{grid-template-columns:repeat(3,1fr);row-gap:14px}.find{grid-template-columns:64px 1fr}.find .yn{grid-column:1/-1;justify-content:flex-end}.days{grid-template-columns:repeat(3,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-
-/* ---- Dec 9 redesign: "the shop's blueprint" — drafting navy, signal orange, Chakra Petch, a line-drawn 3D wheel turning behind the shop gauge ---- */
-:root{--bg:#0b1d33;--panel:#112840;--panel2:#16324f;--line:#24476b;--ink:#eef4fb;--mute:#9fb3c8;--y:#ff6a2b;--o:#ffb48f;
-  --head:"Chakra Petch",system-ui,sans-serif}
-body{font-family:"IBM Plex Sans",system-ui,sans-serif}
-h1,h2,h3{font-weight:600;letter-spacing:0}
-h1{font-size:clamp(40px,5vw,64px);line-height:1.02}
-.btn{font-family:"IBM Plex Sans";border-radius:3px;color:#0b1d33}
-.btn.ghost{color:var(--ink)}
-.demo{background:#ff6a2b;color:#0b1d33}
-.haz{height:6px;background:repeating-linear-gradient(-45deg,#ff6a2b 0 10px,#0b1d33 10px 20px)}
-header{background:rgba(11,29,51,.9)}
-.hero{background:linear-gradient(rgba(160,196,240,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(160,196,240,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(rgba(160,196,240,.1) 1px,transparent 1px) 0 0/160px 160px,linear-gradient(90deg,rgba(160,196,240,.1) 1px,transparent 1px) 0 0/160px 160px,var(--bg)}
-.hero .wrap{position:relative;z-index:1}
-.wheel3d{position:absolute;left:calc(50% + 40px);top:50%;width:min(760px,58vw);height:min(760px,58vw);transform:translateY(-50%);opacity:0;transition:opacity 1.2s;pointer-events:none}
-.wheel3d.on{opacity:1}
-.gauge{background:rgba(17,40,64,.55);backdrop-filter:blur(2px);margin-top:min(160px,14vw);border-radius:4px;border-color:rgba(160,196,240,.25)}
-.gauge::before,.gauge::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--y)}
-.gauge::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.gauge::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-.step,.result,.gauge .read div{border-radius:4px}
-.chips button{border-radius:3px}
-.promise div{border-radius:0;border-left:1px solid var(--line);border-top:3px solid var(--y)}
-.chips button[aria-pressed="true"]{color:#0b1d33}
-.kicker{color:var(--o)}
-.winter{background:linear-gradient(160deg,#10304f,#0b1d33 60%)}
-@media(max-width:900px){.wheel3d{display:none}}
-
-.ctas+.eyebrow{margin:16px 0 0}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);align-items:start}
+.book .lg{font:600 19px/1.3 "Inter Tight",sans-serif;margin:0 0 12px}
+.days,.slots{display:grid;gap:8px}
+.days{grid-template-columns:repeat(6,1fr)}
+.slots{grid-template-columns:repeat(4,1fr);margin-bottom:22px}
+.days button,.slots button{border:1px solid var(--line);background:#fff;border-radius:var(--r-s);min-height:48px;font:500 15px/1.2 "Inter",sans-serif;color:var(--ink);cursor:pointer;padding:6px 4px;transition:border-color .2s,box-shadow .2s}
+.days button b{display:block;font:600 20px/1.1 "Inter Tight",sans-serif}
+.days button:hover,.slots button:hover{border-color:#86868b}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.days button:disabled,.slots button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.toggles{display:grid;gap:4px}
+.toggles label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:400;font-size:16px;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.toggles input{width:20px;height:20px}
+.field{margin-bottom:14px}
+#bMsg{margin-top:12px;font-size:15px;color:var(--ink2);min-height:1.4em}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+@media(max-width:480px){.days{grid-template-columns:repeat(3,1fr)}.slots{grid-template-columns:repeat(3,1fr)}}
 </style>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("mo");setTimeout(function(){document.documentElement.classList.remove("mo")},3000)}</script>
-<link rel="stylesheet" href="../assets/motion.css">
-
-<link rel="stylesheet" href="../assets/emblem.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo" role="region" aria-label="About this example"><a class="home" href="../../">← Back to Nodefront</a><a class="home" href="../../examples/">All examples</a>Example site made by <a href="../../">Nodefront</a>. Torque &amp; Tread Auto Care is not a real business. <a href="dashboard/">See the owner dashboard →</a></div>
-<header><div class="wrap">
-  <a class="logo" href="#main"><img class="nf-seal" src="/demos/assets/emblems/mark-auto.png" width="40" height="40" alt="">Torque &amp; Tread</a>
-  <nav class="main" aria-label="Sections"><a href="#noise">Noise checker</a><a href="#track">Track my car</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
-  <a class="call" href="tel:+17735550129">(773) 555-0129</a>
+<div class="demo" role="region" aria-label="About this example"><div class="wrap"><a class="home" href="../../">← Back to Nodefront</a><a href="../../examples/">All examples</a><span class="note">Example site made by Nodefront. Torque &amp; Tread Auto Care is not a real business.</span><a href="dashboard/">Owner dashboard →</a></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#main">Torque &amp; Tread</a>
+  <nav class="links" aria-label="Sections"><a href="#noise">Noise checker</a><a href="#track">Track my car</a><a href="#prices">Prices</a><a href="#book">Book</a></nav>
+  <span class="open" id="openTag">Hours below</span>
+  <a class="btn sm" href="#book">Book</a>
 </div></header>
-<div class="haz" aria-hidden="true"></div>
+
 <main id="main">
-<div class="hero"><canvas class="wheel3d" aria-hidden="true"></canvas><div class="wrap">
-  <div>
-    <h1 data-words="load">We show you the problem before we fix it.</h1>
-    <p class="sub" data-enter>Repairs for Avondale and the Northwest Side. You get photos and a price after every inspection, and we don't start until you tap approve.</p>
-    <div class="ctas" data-enter><a class="btn" href="#book">Book a drop-off</a><a class="btn ghost" href="#noise">What's that noise?</a></div>
-    <span class="eyebrow" id="openTag"><i></i>Open · bays filling up</span>
-    <div class="trust"><span><b>12 mo / 12k mi</b> parts &amp; labor warranty</span><span><b>Photos</b> with every estimate</span><span><b>Same-day</b> oil &amp; brakes</span></div>
+<section class="show" data-show="../assets/seq/auto/" data-count="96" data-fit=".8" data-lift=".02" data-fit-m="1.15" data-lift-m=".04" style="--show-len:560vh;--show-len-m:440vh" aria-labelledby="h1">
+  <div class="show-stage">
+    <canvas aria-hidden="true"></canvas>
+    <img class="poster" src="../assets/seq/auto/poster.webp" width="1120" height="700" alt="Red sports car on a dark turntable in a white studio" loading="lazy">
+    <div class="beat top" data-beat="0,.12">
+      <span class="eyebrow">Avondale, Chicago</span>
+      <h1 id="h1">We show you the problem before we fix it.</h1>
+      <p>Photos and a price after every inspection. Nothing starts until you tap approve.</p>
+      <div class="ctas"><a class="btn" href="#book">Book a drop-off</a><a class="more" href="#noise">What's that noise?</a></div>
+    </div>
+    <div class="beat left" data-beat=".2,.4">
+      <h2>A full walk-around, every visit.</h2>
+      <p>Tires, lights, leaks and wipers get checked on every car that comes in, with a photo of anything we flag.</p>
+    </div>
+    <div class="beat right" data-beat=".46,.66">
+      <h2>Brakes and tires, same day.</h2>
+      <p>Front pads from $189. Four tires mounted and balanced for $96. Most jobs are done before 5.</p>
+    </div>
+    <div class="beat top" data-beat=".8,1">
+      <h2>12 months. 12,000 miles.</h2>
+      <p>Parts and labor warranty, printed on every receipt.</p>
+      <div class="ctas"><a class="btn" href="#book">Book a drop-off</a><a class="more" href="#prices">See prices</a></div>
+    </div>
   </div>
-  <div class="gauge" data-enter role="img" aria-labelledby="gTitle gDesc">
-    <h2 id="gTitle">Shop load right now</h2>
-    <svg viewBox="0 0 300 180" aria-hidden="true">
-      <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset=".55" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
-      <path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="#2f343c" stroke-width="18" stroke-linecap="round"/>
-      <path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="url(#arcG)" stroke-width="18" stroke-linecap="round" opacity=".9"/>
-      <g id="ticks"></g>
-      <g id="needle"><path d="M150 150L150 46" stroke="#eef0f3" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="11" fill="#eef0f3"/><circle cx="150" cy="150" r="4" fill="#121417"/></g>
-      <text x="30" y="176" fill="#9aa3ad" font-size="12" font-family="IBM Plex Mono">EMPTY</text><text x="270" y="176" fill="#9aa3ad" font-size="12" font-family="IBM Plex Mono" text-anchor="end">FULL</text>
-    </svg>
-    <p id="gDesc" class="sr" style="position:absolute;left:-9999px"></p>
-    <div class="read"><div><small>Open bays</small><b id="gBays">2 of 5</b></div><div><small>Oil change wait</small><b id="gWait">~35 min</b></div><div><small>Next drop-off</small><b id="gNext">Today</b></div></div>
+</section>
+
+<section class="alt" id="status"><div class="wrap">
+  <div class="head"><span class="eyebrow">Right now</span><h2>See how busy we are before you drive over.</h2></div>
+  <div class="now">
+    <div class="tile gauge" role="img" aria-labelledby="gTitle gDesc">
+      <h3 id="gTitle">Shop load right now</h3>
+      <svg viewBox="0 0 300 180" aria-hidden="true">
+        <path d="M30 150a120 120 0 0 1 240 0" fill="none" stroke="#e8e8ed" stroke-width="16" stroke-linecap="round"/>
+        <g id="ticks"></g>
+        <g id="needle"><path d="M150 150L150 48" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#1d1d1f"/><circle cx="150" cy="150" r="3.5" fill="#fff"/></g>
+        <text x="30" y="176" fill="#6e6e73" font-size="12" font-family="Inter,sans-serif">Empty</text><text x="270" y="176" fill="#6e6e73" font-size="12" font-family="Inter,sans-serif" text-anchor="end">Full</text>
+      </svg>
+      <p id="gDesc" class="sr"></p>
+      <div class="read"><div><small>Open bays</small><b id="gBays">2 of 5</b></div><div><small>Oil change wait</small><b id="gWait">~35 min</b></div><div><small>Next drop-off</small><b id="gNext">Today</b></div></div>
+    </div>
+    <div class="facts">
+      <div class="tile"><b>12 mo / 12k mi</b><p>Parts and labor warranty on every repair.</p></div>
+      <div class="tile"><b>Photos</b><p>With every estimate, so you see what we see.</p></div>
+      <div class="tile"><b>Same day</b><p>Oil changes and brakes, most weekdays.</p></div>
+    </div>
   </div>
-</div></div>
+</div></section>
 
 <section id="noise"><div class="wrap">
-  <h2>What's that noise?</h2>
-  <p class="lead">Tell us what you're hearing or seeing. You'll get the most likely causes, a ballpark price and how soon it needs a look. It's a starting point, not a diagnosis.</p>
+  <div class="head"><span class="eyebrow">Noise checker</span><h2>What's that noise?</h2><p class="lead">Tell us what you're hearing or seeing. You'll get the most likely causes, a ballpark price and how soon it needs a look. It's a starting point, not a diagnosis.</p></div>
   <div class="checker">
-    <div style="display:grid;gap:14px">
-      <div class="step"><h3>1 · What's going on?</h3><div class="chips" id="sym"></div></div>
-      <div class="step"><h3>2 · When does it happen?</h3><div class="chips" id="when"></div></div>
+    <div>
+      <p class="lg" id="symL">What's going on?</p><div class="chips" id="sym" role="group" aria-labelledby="symL"></div>
+      <p class="lg" id="whenL">When does it happen?</p><div class="chips" id="when" role="group" aria-labelledby="whenL"></div>
     </div>
     <div class="result" aria-live="polite" id="res"><div class="empty">Pick a symptom to see likely causes.</div></div>
   </div>
 </div></section>
 
-<section id="track"><div class="wrap">
-  <h2>Track your car like a package</h2>
-  <p class="lead">Every car gets a ticket number. Follow each step, see photos of what we found, and approve or skip each repair from your phone. Try it with the sample ticket.</p>
+<section class="alt" id="track"><div class="wrap">
+  <div class="head"><span class="eyebrow">Repair tracker</span><h2>Track your car like a package.</h2><p class="lead">Every car gets a ticket number. Follow each step, see what we found, and approve or skip each repair from your phone. Try it with the sample ticket.</p></div>
   <div class="track">
-    <div class="ticket">
-      <h3>REPAIR TICKET · T&amp;T AUTO</h3>
+    <div class="tile ticket">
+      <h3>Repair ticket</h3>
       <dl><dt>Ticket</dt><dd id="tNo">TT-1042</dd><dt>Vehicle</dt><dd>2015 Honda CR-V</dd><dt>Owner</dt><dd>Sample customer</dd><dt>Tech</dt><dd>Bay 3 · M. Ortiz</dd><dt>In at</dt><dd>8:12 AM</dd></dl>
-      <form id="tForm"><label class="sr" for="tIn" style="position:absolute;left:-9999px">Ticket number</label><input id="tIn" value="TT-1042" autocomplete="off"><button type="submit">TRACK</button></form>
+      <form id="tForm"><label class="sr" for="tIn">Ticket number</label><input id="tIn" type="text" value="TT-1042" autocomplete="off"><button class="btn" type="submit">Track</button></form>
       <p class="hint">Sample tickets: TT-1042, TT-1043, TT-1044</p>
     </div>
-    <div class="progress">
+    <div class="tile">
       <ol class="stages" id="stages"><li>Checked in</li><li>Inspected</li><li>You approve</li><li>In the bay</li><li>Road test</li><li>Ready</li></ol>
       <div class="bar"><i id="barI" style="width:0"></i></div>
       <div class="findings" id="finds"></div>
@@ -289,69 +220,63 @@ header{background:rgba(11,29,51,.9)}
 </div></section>
 
 <section id="prices"><div class="wrap">
-  <h2>What it usually costs</h2>
-  <p class="lead">Typical prices for common cars, split into parts and labor so you can see where the money goes.</p>
-  <div class="ptabs" role="tablist" aria-label="Price categories" id="ptabs"></div>
+  <div class="head"><span class="eyebrow">Prices</span><h2>What it usually costs.</h2><p class="lead">Typical prices for common cars, split into parts and labor so you can see where the money goes.</p></div>
+  <div class="seg" role="tablist" aria-label="Price categories" id="ptabs"></div>
   <div class="prices" id="plist" role="tabpanel"></div>
   <p class="fine">Example prices only. Trucks, European cars and hybrids can cost more. We always confirm before starting.</p>
 </div></section>
 
-<section class="shelf" id="shelf" style="--sh-ink:#0b1d33;--sh-paper:#eef4fb;--sh-accent:#b23a0a"><div class="wrap">
-  <figure class="shelf-seal"><canvas data-model="/demos/assets/emblems/plug.glb" data-ink="#0b1d33" data-paper="#eef4fb" data-yaw="0.5" aria-hidden="true"></canvas><img src="/demos/assets/emblems/e-auto.png" alt="" loading="lazy"><figcaption><b>Iridium spark plugs</b> · from $89 installed</figcaption></figure>
-  <div class="shelf-copy"><h2 data-words>Parts we keep on the shelf.</h2><p>These are in stock most days, so the job can start the same morning. Prices include the part and the labor.</p><ul class="shelf-items"><li><img src="/demos/assets/emblems/p-quart.png" alt="Quart of motor oil" loading="lazy" width="72" height="86"><h3>Full synthetic oil change</h3><b>$79</b><p>Up to 5 quarts, new filter, and a 20-point look-over.</p></li><li class="noimg"><h3>Wiper blades, pair</h3><b>$36</b><p>Winter blades, fitted in the lot while you wait.</p></li><li class="noimg"><h3>Battery test and swap</h3><b>from $189</b><p>Free test. New battery with 3-year warranty, installed.</p></li></ul></div>
-</div></section>
-<section class="winter" id="winter"><div class="wrap wgrid">
+<section class="dark" id="winter"><div class="wrap wgrid">
   <div>
-    <h2>Is your car ready for 10°F mornings?</h2>
-    <p class="lead">Tick what you've already done. Whatever's left, our $49 winter check covers it in about 40 minutes.</p>
-    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#23272e" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#5ab0ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="c" aria-live="polite"><div><b id="ringN">0/6</b><small id="ringT">winter-ready</small></div></div></div>
+    <div class="head" style="margin:0"><span class="eyebrow">Winter check</span><h2>Ready for 10°F mornings?</h2><p class="lead">Tick what you've already done. Whatever's left, our $49 winter check covers it in about 40 minutes.</p></div>
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#333336" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#2997ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="c" aria-live="polite"><div><b id="ringN">0/6</b><small id="ringT">winter-ready</small></div></div></div>
   </div>
   <div>
     <ul class="checks" id="checks"></ul>
-    <div style="margin-top:14px"><a class="btn" href="#book" id="winterGo">Book the $49 winter check</a></div>
+    <div style="margin-top:24px"><a class="btn" href="#book" id="winterGo">Book the $49 winter check</a></div>
   </div>
 </div></section>
 
-<section id="book"><div class="wrap">
-  <h2>Book a drop-off</h2>
-  <p class="lead">Pick a day and time to drop your car. We'll text you when it's inspected.</p>
+<section class="alt" id="book"><div class="wrap">
+  <div class="head"><span class="eyebrow">Book</span><h2>Book a drop-off.</h2><p class="lead">Pick a day and time to drop your car. We'll text you when it's inspected.</p></div>
   <form class="book" id="bForm" novalidate>
-    <div class="step">
-      <h3>Day</h3><div class="days" id="days"></div>
-      <h3 style="margin-top:16px">Drop-off time</h3><div class="slots" id="slots"></div>
+    <div class="tile">
+      <p class="lg">Day</p><div class="days" id="days"></div>
+      <p class="lg" style="margin-top:22px">Drop-off time</p><div class="slots" id="slots"></div>
       <div class="toggles">
         <label>Free shuttle within 3 miles <input type="checkbox" id="bShuttle"></label>
         <label>Wait in the lounge (oil, tires, brakes) <input type="checkbox" id="bWait"></label>
       </div>
     </div>
-    <div class="step">
-      <h3>Your car</h3>
+    <div class="tile">
+      <p class="lg">Your car</p>
       <div class="field"><label for="bSvc">What do you need?</label><select id="bSvc"><option>Not sure, need a diagnosis</option><option>Oil change</option><option>Brakes</option><option>Tires</option><option>Winter check ($49)</option><option>Check engine light</option><option>Something else</option></select></div>
-      <div class="field"><label for="bCar">Year, make and model</label><input id="bCar" placeholder="e.g. 2017 Toyota Camry"></div>
-      <div class="field"><label for="bName">Name</label><input id="bName" autocomplete="name"></div>
+      <div class="field"><label for="bCar">Year, make and model</label><input id="bCar" type="text" placeholder="e.g. 2017 Toyota Camry"></div>
+      <div class="field"><label for="bName">Name</label><input id="bName" type="text" autocomplete="name"></div>
       <div class="field"><label for="bPhone">Mobile number (for texts)</label><input id="bPhone" type="tel" autocomplete="tel"></div>
-      <button class="btn" type="submit" style="margin-top:16px;width:100%">Book my drop-off</button>
+      <button class="btn" type="submit" style="margin-top:8px;width:100%">Book my drop-off</button>
       <div id="bMsg" role="status"></div>
     </div>
   </form>
 </div></section>
 
 <section><div class="wrap">
-  <h2>The Torque &amp; Tread rules</h2>
-  <div class="promise">
-    <div><h3>No surprise bills</h3><p>If the price goes up by even a dollar, we call or text first.</p></div>
-    <div><h3>Old parts, back to you</h3><p>Ask and we'll hand you the parts we replaced, so you know the work was real.</p></div>
-    <div><h3>Fix it now or later</h3><p>We sort findings into "today", "soon" and "fine for now". You decide.</p></div>
-    <div><h3>Warranty in writing</h3><p>12 months or 12,000 miles on parts and labor, printed on every receipt.</p></div>
+  <div class="head"><span class="eyebrow">How we work</span><h2>The Torque &amp; Tread rules.</h2></div>
+  <div class="grid g4">
+    <div class="tile"><h3>No surprise bills</h3><p>If the price goes up by even a dollar, we call or text first.</p></div>
+    <div class="tile"><h3>Old parts, back to you</h3><p>Ask and we'll hand you the parts we replaced, so you know the work was real.</p></div>
+    <div class="tile"><h3>Fix it now or later</h3><p>We sort findings into "today", "soon" and "fine for now". You decide.</p></div>
+    <div class="tile"><h3>Warranty in writing</h3><p>12 months or 12,000 miles on parts and labor, printed on every receipt.</p></div>
   </div>
 </div></section>
 
-<section style="padding-top:0;border-top:0"><div class="wrap">
-  <div class="owner"><p><b style="color:var(--ink)">For shop owners:</b> a site like this can come with an owner dashboard: a live bay board, parts on order, approval rates, average ticket and service reminders that bring customers back.</p><a class="btn ghost" href="dashboard/">See the sample dashboard</a></div>
+<section class="alt"><div class="wrap owner">
+  <p><b>For shop owners:</b> a site like this can come with an owner dashboard: a live bay board, parts on order, approval rates, average ticket and service reminders that bring customers back.</p>
+  <a class="btn ghost" href="dashboard/">See the sample dashboard</a>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Torque &amp; Tread Auto Care is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff, tickets and prices are made up.</span><span class="mono">Mon–Fri 7:30–6 · Sat 8–2</span></div></footer>
-<nav class="sticky" aria-label="Quick actions"><a class="btn" href="tel:+17735550129">Call</a><a class="btn ghost" href="#book" style="background:#121417">Book</a><button class="btn ghost" type="button" id="mapGo" style="background:#121417;flex:.8">Map</button></nav>
+<footer><div class="wrap"><span>Torque &amp; Tread Auto Care is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff, tickets and prices are made up. Open Mon–Fri 7:30–6, Sat 8–2.</span><span>Car: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Repainted, logos removed and rendered by Nodefront.</span></div></footer>
+<nav class="sticky" aria-label="Quick actions"><a class="btn ghost" href="tel:+17735550129">Call</a><a class="btn" href="#book">Book</a><button class="btn ghost" type="button" id="mapGo">Map</button></nav>
 <div class="toast" role="status" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -361,9 +286,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 // ---------- hours + gauge (sample numbers that shift with the time of day) ----------
 const now=new Date(), d=now.getDay(), hr=now.getHours()+now.getMinutes()/60;
 const open = d>=1&&d<=5 ? hr>=7.5&&hr<18 : d===6 ? hr>=8&&hr<14 : false;
-$("openTag").innerHTML = open ? "<i></i>Open now · closes "+(d===6?"2 PM":"6 PM") : "<i style=\"background:#9aa3ad;box-shadow:none\"></i>Closed · drop-off box is open 24/7";
+$("openTag").textContent = open ? "Open now · closes "+(d===6?"2 PM":"6 PM") : "Closed · drop-off box open 24/7";
+if(open)$("openTag").classList.add("yes");
 const load = open ? Math.min(.92, .35 + Math.sin(Math.PI*Math.min(1,Math.max(0,(hr-7.5)/10.5)))*.5) : .12;
-const ticks=$("ticks");for(let i=0;i<=10;i++){const a=Math.PI*(1-i/10),r1=96,r2=i%5?102:108;const l=document.createElementNS("http://www.w3.org/2000/svg","line");l.setAttribute("x1",150+r1*Math.cos(a));l.setAttribute("y1",150-r1*Math.sin(a));l.setAttribute("x2",150+r2*Math.cos(a));l.setAttribute("y2",150-r2*Math.sin(a));l.setAttribute("stroke","#9aa3ad");l.setAttribute("stroke-width",i%5?1.5:2.5);ticks.append(l);}
+const ticks=$("ticks");for(let i=0;i<=10;i++){const a=Math.PI*(1-i/10),r1=98,r2=i%5?104:110;const l=document.createElementNS("http://www.w3.org/2000/svg","line");l.setAttribute("x1",150+r1*Math.cos(a));l.setAttribute("y1",150-r1*Math.sin(a));l.setAttribute("x2",150+r2*Math.cos(a));l.setAttribute("y2",150-r2*Math.sin(a));l.setAttribute("stroke","#c7c7cc");l.setAttribute("stroke-width",i%5?1.5:2.5);ticks.append(l);}
 $("needle").style.transform="rotate(-90deg)";
 requestAnimationFrame(()=>setTimeout(()=>$("needle").style.transform=`rotate(${-90+load*180}deg)`,250));
 const bays=Math.max(0,Math.round(5-load*5));
@@ -371,9 +297,7 @@ $("gBays").textContent=open?bays+" of 5":"Closed";$("gWait").textContent=open?"~
 $("gDesc").textContent=`Sample gauge: the shop is about ${Math.round(load*100)}% full, ${bays} of 5 bays open.`;
 
 // ---------- noise checker ----------
-const SYM=[
-  {k:"squeal",ico:"🔊",t:"Squeal or squeak"},{k:"grind",ico:"⚙️",t:"Grinding"},{k:"clunk",ico:"🔨",t:"Clunk or knock"},
-  {k:"cel",ico:"⚠️",t:"Check engine light"},{k:"start",ico:"🔋",t:"Slow or no start"},{k:"heat",ico:"❄️",t:"Heat blows cold"}];
+const SYM=[{k:"squeal",t:"Squeal or squeak"},{k:"grind",t:"Grinding"},{k:"clunk",t:"Clunk or knock"},{k:"cel",t:"Check engine light"},{k:"start",t:"Slow or no start"},{k:"heat",t:"Heat blows cold"}];
 const WHEN=[{k:"brake",t:"When braking"},{k:"turn",t:"When turning"},{k:"bump",t:"Over bumps"},{k:"cold",t:"Cold mornings"},{k:"always",t:"All the time"}];
 const CAUSES={
   squeal:{brake:[["Worn brake pads",88,"$160–$240","The wear sensor squeals to warn you pads are thin.",3],["Glazed rotors",40,"$90–$180 extra","Shiny, hardened rotors can squeal even with new pads.",2]],
@@ -393,29 +317,28 @@ const CAUSES={
   heat:{cold:[["Low coolant",70,"$40–$140","Often a small leak. We pressure-test the system.",2],["Thermostat stuck open",60,"$180–$300","Engine never fully warms up.",2]],
         _:[["Heater core clogged",45,"$120–$900","Flush first; replacement is the big job.",2],["Blend door actuator",40,"$180–$350","A clicking behind the dash is the clue.",1]]}};
 let sym=null,when=null;
-function chips(host,list,cb){host.innerHTML=list.map(x=>`<button type="button" aria-pressed="false" data-k="${x.k}">${x.ico?`<span class="ico" aria-hidden="true">${x.ico}</span>`:""}${x.t}</button>`).join("");
+function chips(host,list,cb){host.innerHTML=list.map(x=>`<button type="button" aria-pressed="false" data-k="${x.k}">${x.t}</button>`).join("");
   host.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;host.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.k);});}
 chips($("sym"),SYM,k=>{sym=k;showCauses();});chips($("when"),WHEN,k=>{when=k;showCauses();});
 function showCauses(){
   if(!sym)return;const set=CAUSES[sym], list=(when&&set[when])||set._||Object.values(set)[0];
   const top=Math.max(...list.map(c=>c[4])), U={3:["u3","Get it checked this week"],2:["u2","Book within a month"],1:["u1","Fine to wait"]}[top];
   const s=SYM.find(x=>x.k===sym).t, w=when?WHEN.find(x=>x.k===when).t.toLowerCase():"";
-  $("res").innerHTML=`<span class="urg ${U[0]}">${U[1]}</span><h3 style="font-size:22px;margin:6px 0 4px">${esc(s)}${w?" · "+esc(w):""}</h3><p style="color:var(--mute);margin:0 0 6px;font-size:14px">Most likely causes, based on what we see most at the shop:</p>`+
+  $("res").innerHTML=`<span class="urg ${U[0]}">${U[1]}</span><h3>${esc(s)}${w?" · "+esc(w):""}</h3><p class="sub">Most likely causes, based on what we see most at the shop:</p>`+
    list.map(c=>`<div class="cause"><div class="top"><h4>${esc(c[0])}</h4><span class="price">${c[2]}</span></div><p>${esc(c[3])}</p><div class="likely" role="img" aria-label="How likely: about ${c[1]} out of 100"><i style="width:0" data-w="${c[1]}"></i></div></div>`).join("")+
-   `<a class="btn sm" href="#book" style="margin-top:12px" id="causeGo">Book a $39 diagnosis (free if we do the repair)</a>`;
+   `<a class="btn" href="#book" id="causeGo">Book a $39 diagnosis (free if we do the repair)</a>`;
   requestAnimationFrame(()=>$("res").querySelectorAll(".likely i").forEach(i=>i.style.width=i.dataset.w+"%"));
   $("causeGo").onclick=()=>{$("bSvc").value="Not sure, need a diagnosis";};
 }
 
 // ---------- repair tracker (sample tickets) ----------
-const PH=(a,b)=>`background:linear-gradient(135deg,${a},${b})`;
 const TICKETS={
   "TT-1042":{stage:2,car:"2015 Honda CR-V",items:[
-    ["Front brake pads at 2 mm","now","Below the 3 mm safety line. Rotors are OK.",240,PH("#5b3a29","#2b1d16"),"PAD 2MM"],
-    ["Cabin air filter clogged","soon","Leaves and dust. Helps the heat and defrost.",45,PH("#6b6a4b","#2f2e20"),"FILTER"],
-    ["Rear tires at 5/32\"","ok","Good for this winter. We'll re-check in spring.",0,PH("#2c2f36","#15171b"),"TREAD"]]},
-  "TT-1043":{stage:4,car:"2012 Ford Escape",items:[["Battery tested at 41%","now","Will likely fail on the first cold week.",210,PH("#2b3c5a","#141b29"),"BATTERY"],["Coolant mix at -12°F","soon","Should be -34°F for Chicago winters.",89,PH("#2f5a4a","#132620"),"COOLANT"]]},
-  "TT-1044":{stage:5,car:"2019 Toyota Camry",items:[["Oil and filter change","now","Synthetic 0W-20, 5 quarts.",79,PH("#4a3b17","#1f190a"),"OIL"],["Wiper blades streaking","soon","Winter blades installed.",38,PH("#2c3e50","#121a22"),"WIPERS"]]}};
+    ["Front brake pads at 2 mm","now","Below the 3 mm safety line. Rotors are OK.",240],
+    ["Cabin air filter clogged","soon","Leaves and dust. Helps the heat and defrost.",45],
+    ["Rear tires at 5/32\"","ok","Good for this winter. We'll re-check in spring.",0]]},
+  "TT-1043":{stage:4,car:"2012 Ford Escape",items:[["Battery tested at 41%","now","Will likely fail on the first cold week.",210],["Coolant mix at -12°F","soon","Should be -34°F for Chicago winters.",89]]},
+  "TT-1044":{stage:5,car:"2019 Toyota Camry",items:[["Oil and filter change","now","Synthetic 0W-20, 5 quarts.",79],["Wiper blades streaking","soon","Winter blades installed.",38]]}};
 let appr={};
 function track(no){
   const t=TICKETS[no.toUpperCase().trim()];
@@ -424,8 +347,8 @@ function track(no){
   appr={};t.items.forEach((it,i)=>appr[i]=t.stage>2?it[3]>0:null);
   [...$("stages").children].forEach((li,i)=>{li.className=i<t.stage?"done":i===t.stage?"now":"";li.setAttribute("aria-current",i===t.stage?"step":"false");});
   $("barI").style.width=(t.stage/5*100)+"%";
-  $("finds").innerHTML=t.items.map((it,i)=>`<div class="find"><div class="ph" style="${it[4]}" role="img" aria-label="Inspection photo placeholder: ${esc(it[0])}"><span>${it[5]}</span></div><div><span class="tag ${it[1]}">${{now:"FIX TODAY",soon:"FIX SOON",ok:"FINE FOR NOW"}[it[1]]}</span><h4>${esc(it[0])}</h4><p>${esc(it[2])}</p></div>`+
-    (it[3]>0?`<div class="yn"><span class="amt">$${it[3]}</span>${t.stage===2?`<button type="button" class="ok" data-i="${i}" data-v="1" aria-pressed="false">Approve</button><button type="button" class="no" data-i="${i}" data-v="0" aria-pressed="false">Skip</button>`:`<span class="tag ok">APPROVED</span>`}</div>`:`<div class="yn"><span class="amt" style="color:var(--mute)">$0</span></div>`)+`</div>`).join("");
+  $("finds").innerHTML=t.items.map((it,i)=>`<div class="find"><div><span class="tag ${it[1]}">${{now:"Fix today",soon:"Fix soon",ok:"Fine for now"}[it[1]]}</span><h4>${esc(it[0])}</h4><p>${esc(it[2])}</p></div>`+
+    (it[3]>0?`<div class="yn"><span class="amt">$${it[3]}</span>${t.stage===2?`<button type="button" class="ok" data-i="${i}" data-v="1" aria-pressed="false">Approve</button><button type="button" class="no" data-i="${i}" data-v="0" aria-pressed="false">Skip</button>`:`<span class="tag ok">Approved</span>`}</div>`:`<div class="yn"><span class="amt" style="color:var(--mute)">$0</span></div>`)+`</div>`).join("");
   total(t);
 }
 function total(t){const sum=t.items.reduce((a,it,i)=>a+(appr[i]?it[3]:0),0);$("tTotal").textContent="$"+sum;}
@@ -440,15 +363,15 @@ const PRICES={Brakes:[["Front pads",189,.38,"Ceramic pads, hardware, and a road 
   "Oil & fluids":[["Synthetic oil change",79,.6,"Up to 5 quarts, filter and a 30-point check."],["Coolant flush",129,.45,"Protected to -34°F."],["Transmission service",189,.5,"Drain and fill, not a risky power flush."]],
   Tires:[["Mount + balance (4)",96,.1,"Bring your own tires or buy from us."],["Seasonal swap (on rims)",59,0,"Snow tires on, summer tires stored."],["Alignment",119,.05,"Recommended after big pothole hits."]],
   Diagnostics:[["Check engine scan",39,0,"Free if we do the repair."],["Electrical diagnosis",129,0,"Battery drains, lights, windows."],["Pre-purchase inspection",99,0,"Before you buy a used car."]]};
-const pt=$("ptabs");Object.keys(PRICES).forEach((k,i)=>{const b=document.createElement("button");b.type="button";b.role="tab";b.textContent=k;b.setAttribute("aria-selected",i===0);b.onclick=()=>{pt.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));plist(k);};pt.append(b);});
-function plist(k){$("plist").innerHTML=PRICES[k].map(([n,p,parts,desc])=>`<div class="pc"><h3>${n}</h3><div class="amt">$${p}</div><div class="split" role="img" aria-label="About ${Math.round(parts*100)}% parts, ${100-Math.round(parts*100)}% labor"><div class="p" style="flex:${parts}"></div><div class="l" style="flex:${1-parts}"></div></div><div class="legend"><span class="lp">Parts $${Math.round(p*parts)}</span><span class="ll">Labor $${p-Math.round(p*parts)}</span></div><p>${desc}</p></div>`).join("");}
+const pt=$("ptabs");Object.keys(PRICES).forEach((k,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=k;b.setAttribute("aria-selected",i===0);b.onclick=()=>{pt.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));plist(k);};pt.append(b);});
+function plist(k){$("plist").innerHTML=PRICES[k].map(([n,p,parts,desc])=>`<div class="tile pc"><h3>${n}</h3><div class="amt">$${p}</div><div class="split" role="img" aria-label="About ${Math.round(parts*100)}% parts, ${100-Math.round(parts*100)}% labor"><div class="p" style="flex:${parts}"></div><div class="l" style="flex:${1-parts}"></div></div><div class="legend"><span class="lp">Parts $${Math.round(p*parts)}</span><span class="ll">Labor $${p-Math.round(p*parts)}</span></div><p>${desc}</p></div>`).join("");}
 plist("Brakes");
 
 // ---------- winter checklist ----------
 const CK=[["Battery tested this year","Cold weather kills weak batteries first."],["Snow or all-weather tires","At least 6/32\" of tread for slush."],["Winter wiper blades","Rubber-covered blades don't ice up."],["Coolant good to -34°F","Protects the engine block."],["Washer fluid rated -20°F","Summer fluid freezes on the glass."],["Emergency kit in the trunk","Scraper, blanket, jumper cables, flashlight."]];
 $("checks").innerHTML=CK.map(([a,b],i)=>`<li><label><input type="checkbox" data-i="${i}"><span><b>${a}</b><span>${b}</span></span></label></li>`).join("");
 function ring(){const n=$("checks").querySelectorAll("input:checked").length;$("ringN").textContent=n+"/6";$("ringArc").style.strokeDashoffset=326.7*(1-n/6);
-  $("ringT").textContent=n===6?"Ready for winter!":n>=4?"Almost ready":"winter-ready";$("ringArc").style.stroke=n===6?"#3ddc84":"#5ab0ff";}
+  $("ringT").textContent=n===6?"Ready for winter":n>=4?"Almost ready":"winter-ready";$("ringArc").style.stroke=n===6?"#30d158":"#2997ff";}
 $("checks").addEventListener("change",ring);
 $("winterGo").onclick=()=>{$("bSvc").value="Winter check ($49)";};
 
@@ -462,19 +385,12 @@ function slots(b){const sat=b.dataset.sat==="1",list=sat?["8:00","9:00","10:00",
 $("slots").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;$("slots").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));slot=b.textContent;});
 (dd.querySelector("button:not([disabled])")).click();
 $("bForm").addEventListener("submit",e=>{e.preventDefault();const m=$("bMsg");m.style.color="";
-  if(!slot){m.style.color="var(--y)";m.textContent="Pick a drop-off time.";return;}
-  if(!$("bName").value.trim()||!$("bPhone").value.trim()){m.style.color="var(--y)";m.textContent="Add your name and mobile number so we can text you.";($("bName").value.trim()?$("bPhone"):$("bName")).focus();return;}
+  if(!slot){m.style.color="var(--bad)";m.textContent="Pick a drop-off time.";return;}
+  if(!$("bName").value.trim()||!$("bPhone").value.trim()){m.style.color="var(--bad)";m.textContent="Add your name and mobile number so we can text you.";($("bName").value.trim()?$("bPhone"):$("bName")).focus();return;}
   m.textContent=`Booked (example only): ${day.textContent.replace(/(\d+)$/," $1")} at ${slot}${$("bShuttle").checked?", shuttle requested":""}. Your ticket would be texted to you. Nothing was sent.`;$("bForm").reset();});
 
 $("mapGo").onclick=()=>toast("Example site: on a real site this opens Google Maps directions to the shop.");
 </script>
-<script src="../assets/gsap.min.js" defer></script><script src="../assets/ScrollTrigger.min.js" defer></script><script src="../assets/motion.js" defer></script><script src="../assets/emblem.js" defer></script>
-<script type="module">
-const c=document.querySelector(".wheel3d"),n=navigator.connection;
-if(matchMedia("(min-width:900px)").matches&&!(n&&n.saveData)&&document.createElement("canvas").getContext("webgl2")){
-  const go=()=>import("../assets/wheel3d.js").then(m=>m.start(c,{still:matchMedia("(prefers-reduced-motion: reduce)").matches}));
-  "requestIdleCallback" in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,600);
-}
-</script>
+<script src="../assets/show.js" defer></script>
 </body>
 </html>
