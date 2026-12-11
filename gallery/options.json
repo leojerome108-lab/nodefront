@@ -74,24 +74,6 @@
       "source": "demo"
     },
     {
-      "id": "lawn-site",
-      "name": "Ravenswood Lawn & Snow",
-      "type": "site",
-      "date": "2026-12-05",
-      "preview": "/demos/lawn/",
-      "dashboard": "/demos/lawn/dashboard/",
-      "description": "A full home-service site that repaints itself for summer or winter, with plans, a before/after slider and an instant estimate.",
-      "fits": [
-        "Home services",
-        "Cleaning",
-        "Painting or repairs"
-      ],
-      "niches": [
-        "home"
-      ],
-      "source": "demo"
-    },
-    {
       "id": "auto-dashboard",
       "name": "Owner dashboard: live bay board",
       "type": "dashboard",
@@ -124,22 +106,6 @@
       "source": "demo"
     },
     {
-      "id": "lawn-dashboard",
-      "name": "Owner dashboard: quotes and crew routes",
-      "type": "dashboard",
-      "date": "2026-12-05",
-      "preview": "/demos/lawn/dashboard/",
-      "description": "Quote requests, how many turn into jobs, and the day's crew routes in one place.",
-      "fits": [
-        "Home services",
-        "Cleaning"
-      ],
-      "niches": [
-        "home"
-      ],
-      "source": "demo"
-    },
-    {
       "id": "barber-booking",
       "name": "Step-by-step booking",
       "type": "feature",
@@ -154,23 +120,6 @@
       "source": "demo",
       "niches": [
         "beauty"
-      ]
-    },
-    {
-      "id": "lawn-estimator",
-      "name": "Instant price estimate",
-      "type": "feature",
-      "date": "2026-12-05",
-      "preview": "/demos/lawn/",
-      "description": "Visitors pick yard size and services and see a ballpark price before they ask for a quote. Includes a summer/winter switch.",
-      "fits": [
-        "Home services",
-        "Cleaning",
-        "Auto repair"
-      ],
-      "source": "demo",
-      "niches": [
-        "home"
       ]
     },
     {
