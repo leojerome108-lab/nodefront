@@ -11,6 +11,7 @@ Installed Dec 11, 2026 with `npx -y skills add <repo> -a claude-code -y`, then t
 | gsap-* (6) | Scroll Animator | greensock/gsap-skills (React parts left out) |
 | emil-design-eng, review-animations, animation-performance | Smooth Feel Coach | emilkowalski/skills (core 3 of 20) |
 | threejs-* (6) | 3D Builder | cloudai-x/threejs-skills (core 6 of 11) |
+| high-end-site | High-End Site Process | Nodefront's own: intake to launch, step by step |
 
 Left out: ThreeUI (MengTo/threeui no longer installs: no valid SKILL.md, and it needs React) and Meng To's Skills (~250 recipes).
 
