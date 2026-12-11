@@ -1,7 +1,0 @@
-/* Shared by demo sites: masked words + button press feel. */
-.mo [data-words]{visibility:hidden}
-[data-words] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
-[data-words] .wi{display:inline-block}
-.btn,.press{transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s,color .2s,box-shadow .2s}
-.btn:active,.press:active{transform:scale(.97)}
-[hidden]{display:none!important}
