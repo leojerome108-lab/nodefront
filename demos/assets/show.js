@@ -25,7 +25,7 @@
       fitM = +(sec.dataset.fitM || 1), // phones: image width as a share of the stage
       lift = +(sec.dataset.lift || 0), // desktop: move the image down (+) or up (-), share of stage height
       liftM = +(sec.dataset.liftM || 0),
-      imgs = new Array(n), ok = new Uint8Array(n), bounds = null,
+      imgs = new Array(n), ok = new Uint8Array(n), bounds = null, cut = null,
       beats = [].map.call(sec.querySelectorAll("[data-beat]"), function (el) {
         var r = el.dataset.beat.split(","), side = el.className.match(/\b(left|right)\b/);
         return { el: el, a: +r[0], b: +r[1], o: 0, side: side && side[1] };
@@ -38,7 +38,7 @@
     sec.classList.add("live");
     function url(i) { return base + String(i + 1).padStart(3, "0") + ".webp"; }
     fetch(sec.dataset.show + "bounds.json").then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { bounds = j; cur = -1; kick(); }, function () {});
+      .then(function (j) { bounds = j; cut = j && cuts(j); cur = -1; kick(); }, function () {});
 
     // coarse-to-fine load order, so scrubbing works before every frame has arrived
     // a framed preview (the Nodefront homepage cards) never scrolls, so it only needs the first frame;
@@ -97,14 +97,29 @@
       cur = -1; kick();
     }
 
-    function rect(im) {
+    // per frame and side (top, bottom, left, right): 1 where the frame edge cuts the object (a close-up), eased over nearby frames
+    function cuts(b) {
+      var raw = b.map(function (o) {
+        return [o[0], 1 - o[1], o[2], 1 - o[3]].map(function (m) { return Math.max(0, Math.min(1, (0.012 - m) / 0.012)); });
+      });
+      return raw.map(function (_, k) {
+        return [0, 1, 2, 3].map(function (j) {
+          var s = 0, c = 0;
+          for (var d = -3; d <= 3; d++) if (raw[k + d]) { s += raw[k + d][j]; c++; }
+          return s / c;
+        });
+      });
+    }
+
+    // g: how much of a close-up this frame is (cut on two or more sides); close-ups grow to fill the stage
+    function rect(im, g) {
       var r = im.naturalWidth / im.naturalHeight, w, h, y;
       if (W >= 761) {
-        h = H * fit; w = h * r;
+        h = H * Math.max(fit, fit + (1 - fit) * g); w = h * r;
         if (w > W) { w = W; h = w / r; }
-        y = (H - h) / 2 + lift * H;
+        y = (H - h) / 2 + lift * H * (1 - g);
       } else {
-        w = W * fitM; h = w / r;
+        w = W * Math.max(fitM, fitM + (1 - fitM) * g); h = w / r;
         if (h > H) { h = H; w = h * r; }
         y = (H - h) / 2 + liftM * H;
       }
@@ -141,12 +156,15 @@
       return r;
     }
 
-    function feather(x, y, w, h) {
-      var f = Math.min(w, h) * (W < 761 ? 0.035 : 0.06), g; // softer edge on computers, where close-ups get shrunk beside text; phones keep more of the object
-      g = cx.createLinearGradient(x, 0, x + f, 0); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x - 1, y, f + 1, h);
-      g = cx.createLinearGradient(x + w, 0, x + w - f, 0); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x + w - f, y, f + 1, h);
-      g = cx.createLinearGradient(0, y, 0, y + f); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x, y - 1, w, f + 1);
-      g = cx.createLinearGradient(0, y + h, 0, y + h - f); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x, y + h - f, w, f + 1);
+    function feather(x, y, w, h, q) {
+      var f = Math.min(w, h) * (W < 761 ? 0.035 : 0.06), wide = Math.min(w, h) * 0.2, g; // softer edge on computers, where close-ups get shrunk beside text; phones keep more of the object
+      // a side where the frame cuts the object dissolves into the page, unless that side already sits at the stage edge
+      function e(j, room) { return q ? f + (wide - f) * q[j] * Math.max(0, Math.min(1, room / wide)) : f; }
+      var ft = e(0, y), fb = e(1, H - y - h), fl = e(2, x), fr = e(3, W - x - w);
+      g = cx.createLinearGradient(x, 0, x + fl, 0); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x - 1, y, fl + 1, h);
+      g = cx.createLinearGradient(x + w, 0, x + w - fr, 0); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x + w - fr, y, fr + 1, h);
+      g = cx.createLinearGradient(0, y, 0, y + ft); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x, y - 1, w, ft + 1);
+      g = cx.createLinearGradient(0, y + h, 0, y + h - fb); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x, y + h - fb, w, fb + 1);
     }
 
     function draw() {
@@ -158,11 +176,12 @@
       var f = cur * (n - 1), i0 = Math.floor(f), t = f - i0, i1 = Math.min(n - 1, i0 + 1);
       var a = nearest(i0);
       if (a < 0) return;
-      var r = place(rect(imgs[a]), a);
+      var q = cut && cut[a], g = q ? q.slice().sort(function (u, v) { return v - u; })[1] : 0;
+      var r = place(rect(imgs[a], g), a);
       cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
       cx.drawImage(imgs[a], r[0], r[1], r[2], r[3]);
       if (a === i0 && t > 0.02 && ok[i1]) { cx.globalAlpha = t; cx.drawImage(imgs[i1], r[0], r[1], r[2], r[3]); cx.globalAlpha = 1; }
-      feather(r[0], r[1], r[2], r[3]);
+      feather(r[0], r[1], r[2], r[3], q);
     }
 
     function text(p) {
