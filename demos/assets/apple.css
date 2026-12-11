@@ -75,13 +75,14 @@ img{max-width:100%;display:block}
 .beat.side p{color:var(--mute)}
 /* live mode (JS on, motion allowed): pinned stage, text beats fade in and out over the frames */
 .show.live{height:var(--show-len,480vh)}
-.show.live .show-stage{position:sticky;top:0;height:100vh;height:100svh}
+/* the stage pins just under the sticky nav, so nothing in the show sits behind it */
+.show.live .show-stage{position:sticky;top:56px;height:calc(100vh - 56px);height:calc(100svh - 56px)}
 .show.live canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .show.live .poster{display:none}
 .show.live .beat{position:absolute;margin:0;opacity:0;will-change:opacity,transform;pointer-events:none}
 .show.live .beat.on{pointer-events:auto}
 .show.live .beat:focus-within{opacity:1!important}
-.show.live .beat.top{left:0;right:0;top:clamp(76px,11vh,120px);margin:0 auto}
+.show.live .beat.top{left:0;right:0;top:clamp(20px,5vh,64px);margin:0 auto}
 .show.live .beat.bottom{left:0;right:0;bottom:clamp(28px,7vh,72px);margin:0 auto}
 .show.live .beat.left,.show.live .beat.right{left:0;right:0;bottom:clamp(28px,7vh,72px);margin:0 auto}
 @media (min-width:1000px){
@@ -93,7 +94,7 @@ img{max-width:100%;display:block}
 }
 @media(max-width:760px){
   .show.live{height:var(--show-len-m,400vh)}
-  .show.live .beat.top{top:clamp(60px,8vh,90px)}
+  .show.live .beat.top{top:clamp(8px,2.5vh,30px)}
   .show.live .beat.bottom,.show.live .beat.left,.show.live .beat.right{bottom:0;padding-bottom:calc(84px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92) 34%)}
   .beat h1{font-size:clamp(38px,10.5vw,56px)}
   .beat h2{font-size:clamp(30px,8.6vw,44px)}

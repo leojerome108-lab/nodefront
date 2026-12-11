@@ -113,7 +113,7 @@
 
     // move (and if needed shrink) the image so the object in this frame (box o) clears one text block
     function clearOf(r, o, b) {
-      var bx = b.box, nav = 72, m = 16, g = b.kind === "left" || b.kind === "right" ? 48 : 8, s = 1, span, room;
+      var bx = b.box, nav = 16, m = 16, g = b.kind === "left" || b.kind === "right" ? 48 : 8, s = 1, span, room;
       if (b.kind === "top" || b.kind === "bottom") {
         span = (o[1] - o[0]) * r[3];
         room = b.kind === "top" ? H - m - bx[1] - g : bx[0] - g - nav;
@@ -142,7 +142,7 @@
     }
 
     function feather(x, y, w, h) {
-      var f = Math.min(w, h) * 0.035, g;
+      var f = Math.min(w, h) * (W < 761 ? 0.035 : 0.06), g; // softer edge on computers, where close-ups get shrunk beside text; phones keep more of the object
       g = cx.createLinearGradient(x, 0, x + f, 0); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x - 1, y, f + 1, h);
       g = cx.createLinearGradient(x + w, 0, x + w - f, 0); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x + w - f, y, f + 1, h);
       g = cx.createLinearGradient(0, y, 0, y + f); g.addColorStop(0, bg); g.addColorStop(1, clear); cx.fillStyle = g; cx.fillRect(x, y - 1, w, f + 1);
@@ -177,8 +177,8 @@
 
     function kick() { if (!raf) raf = requestAnimationFrame(draw); }
     function measure() {
-      var total = sec.offsetHeight - stage.offsetHeight;
-      var p = total > 0 ? -sec.getBoundingClientRect().top / total : 0;
+      var total = sec.offsetHeight - stage.offsetHeight, pin = parseFloat(getComputedStyle(stage).top) || 0; // stage pins under the nav
+      var p = total > 0 ? (pin - sec.getBoundingClientRect().top) / total : 0;
       target = p < 0 ? 0 : p > 1 ? 1 : p;
       kick();
     }
