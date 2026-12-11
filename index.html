@@ -108,9 +108,9 @@
 .dash-band .btn.ghost{color:#fff}
 .dash-band .btn.ghost:hover{background:#fff;color:#000}
 .dash-band a:not(.btn){color:#fff;text-decoration:underline}
-.dash-band .shot{position:relative;min-height:320px;background:#f5f5f7;overflow:hidden}
-.dash-band .shot iframe{position:absolute;top:0;left:0;width:1280px;height:1700px;border:0;transform:scale(.42);transform-origin:0 0;pointer-events:none}
-@media(max-width:900px){.dash-band{grid-template-columns:1fr}.dash-band .list{columns:1}}
+.dash-band .shot{position:relative;min-height:320px;overflow:hidden}
+.dash-band .shot img{position:absolute;left:clamp(20px,3vw,40px);top:clamp(20px,3vw,40px);width:1120px;max-width:none;height:auto;border-radius:14px 0 0 0;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:900px){.dash-band{grid-template-columns:1fr}.dash-band .list{columns:1}.dash-band .shot{min-height:300px}.dash-band .shot img{width:760px}}
 
 /* about + the L map */
 .about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:clamp(36px,5vw,80px);align-items:center}
@@ -197,7 +197,7 @@
 </div></header>
 
 <main id="main">
-<section class="show" id="top" data-show="assets/seq/logo/" data-count="120" data-fit=".82" data-lift=".02" data-fit-m="1" data-lift-m=".04" style="--show-len:440vh;--show-len-m:360vh" aria-labelledby="h1">
+<section class="show" id="top" data-show="assets/seq/logo/" data-count="120" data-stops="0,.21,.44,.6,.81,1" data-speed=".16" data-fit=".82" data-lift=".02" data-fit-m="1" data-lift-m=".04" style="--show-len:440vh;--show-len-m:360vh" aria-labelledby="h1">
   <div class="show-stage">
     <canvas aria-hidden="true"></canvas>
     <img class="poster" src="assets/seq/logo/poster.webp" width="960" height="960" alt="The Nodefront logo as a green metal object: three round nodes joined by three links" loading="lazy">
@@ -313,7 +313,7 @@
       <p class="note" style="margin-top:18px">Want something like this for your business? Ask and I'll tell you what's possible with the tools you already use.</p>
       <p class="note" style="margin-top:6px">More dashboards, layouts and color schemes: <a href="examples/?kind=dashboard">browse all examples</a>.</p>
     </div>
-    <div class="shot" aria-hidden="true" inert><iframe src="demos/auto/dashboard/" title="Preview of the sample auto shop dashboard" loading="lazy" tabindex="-1"></iframe></div>
+    <div class="shot"><img src="assets/shots/dash-auto.webp" width="2560" height="1600" alt="The sample auto shop dashboard: cars in the shop, jobs waiting on approval, and a live board of every repair bay" loading="lazy"></div>
   </div>
 </div></section>
 
@@ -402,8 +402,7 @@ biz.addEventListener("input",()=>{ sign.textContent=biz.value.trim()||"Your Busi
 
 // scale the example-site previews to fit their cards
 // Each preview shows a tall slice of the site; hovering a card glides down through it (see .frame CSS).
-function fitFrames(){document.querySelectorAll(".frame").forEach(f=>{const i=f.querySelector("iframe"),k=f.clientWidth/1280,H=2400;i.style.setProperty("--k",k);i.style.height=H+"px";f.style.setProperty("--shift",-Math.max(0,H*k-f.clientHeight)+"px");});
-  document.querySelectorAll(".dash-band .shot").forEach(s=>{const i=s.querySelector("iframe"),k=Math.max(.42,s.clientWidth/1280);i.style.transform="scale("+k+")";});}
+function fitFrames(){document.querySelectorAll(".frame").forEach(f=>{const i=f.querySelector("iframe"),k=f.clientWidth/1280,H=2400;i.style.setProperty("--k",k);i.style.height=H+"px";f.style.setProperty("--shift",-Math.max(0,H*k-f.clientHeight)+"px");});}
 fitFrames(); addEventListener("resize",fitFrames);
 
 // From the design gallery: /?ask=<option name>#contact puts the option in the request

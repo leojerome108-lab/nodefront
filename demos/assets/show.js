@@ -25,11 +25,19 @@
       fitM = +(sec.dataset.fitM || 1), // phones: image width as a share of the stage
       lift = +(sec.dataset.lift || 0), // desktop: move the image down (+) or up (-), share of stage height
       liftM = +(sec.dataset.liftM || 0),
-      imgs = new Array(n), ok = new Uint8Array(n), bounds = null, cut = null,
+      imgs = new Array(n + 64), ok = new Uint8Array(n + 64), bounds = null, cut = null,
       framed = self !== top,
       intro = +(sec.dataset.intro || 0), // share of the frames that play by themselves when the page opens; scroll takes over after
       introN = Math.round(intro * (n - 1)), // last frame of that entrance
       ia = intro && !framed ? 0 : 1, playing = false, introLoaded = 0, // how far the entrance has played
+      // set-speed playback, so the object moves at its own pace however fast people scroll:
+      // data-stops: scroll picks the nearest stop and the frames run to it at data-speed (show progress per second)
+      // data-loop: after the entrance the frames after it turn forever, one turn in data-loop seconds; data-blend
+      // extra frames at the end repeat the turn's first angles with the steam carrying on, to cross-fade each wrap
+      stops = !framed && sec.dataset.stops ? sec.dataset.stops.split(",").map(Number) : null,
+      speed = +(sec.dataset.speed || 0.16), pp = -1, vel = 0,
+      loopSec = framed ? 0 : +(sec.dataset.loop || 0), blendN = loopSec ? +(sec.dataset.blend || 0) : 0,
+      lq = -1, cycle = 0, last = 0, vis = true, all = n + blendN,
       beats = [].map.call(sec.querySelectorAll("[data-beat]"), function (el) {
         var r = el.dataset.beat.split(","), side = el.className.match(/\b(left|right)\b/);
         return { el: el, a: +r[0], b: +r[1], o: 0, side: side && side[1] };
@@ -55,6 +63,7 @@
     for (var step = 32; step >= 1; step >>= 1)
       for (var i = 0; i < n; i += step) if (!seen[i]) { seen[i] = 1; order.push(i); }
     if (!seen[n - 1]) order.push(n - 1);
+    for (var x = n; x < all; x++) order.push(x);
     function pump() {
       while (busy < 6 && next < order.length && (next === 0 || more || (!framed && next <= introN))) {
         var k = order[next++];
@@ -200,19 +209,39 @@
     if (ia < 1) setTimeout(play, 3000);
     function pos() { return ia * (intro + (1 - intro) * Math.max(cur, 0)); }
 
-    function draw() {
+    function draw(now) {
       raf = 0;
       var prev = cur;
       cur = cur < 0 ? target : cur + (target - cur) * 0.22;
       if (Math.abs(target - cur) < 0.0004) cur = target; else kick();
       if (prev !== cur) text(cur);
-      var f = pos() * (n - 1), i0 = Math.floor(f), t = f - i0, i1 = Math.min(n - 1, i0 + 1);
+      var dt = last && now ? Math.min(0.1, (now - last) / 1000) : 0, f, mix = 0, mixI = -1;
+      last = now || 0;
+      if (stops) {
+        var goal = stops[0];
+        for (var s = 1; s < stops.length; s++) if (cur >= (stops[s - 1] + stops[s]) / 2) goal = stops[s];
+        if (pp < 0) pp = goal;
+        var d = goal - pp, want = (d < 0 ? -1 : 1) * Math.min(speed, Math.sqrt(2 * speed * 2.5 * Math.abs(d)));
+        vel += (want - vel) * Math.min(1, dt * 5);
+        pp += vel * dt;
+        if ((goal - pp) * d <= 0 || Math.abs(goal - pp) < 0.0004) { pp = goal; vel = 0; } else kick();
+        f = pp * (n - 1);
+      } else if (loopSec && ia >= 1) {
+        var L = n - 1 - introN;
+        if (vis) { lq += dt * L / loopSec; kick(); }
+        if (lq >= L) { lq -= L; cycle++; }
+        f = introN + 1 + lq;
+        if (cycle && lq < blendN) { mixI = Math.floor(lq); mix = lq / blendN; f = n + mixI; } // steam cross-fade
+      } else f = loopSec ? ia * introN : pos() * (n - 1);
+      var i0 = Math.floor(f), t = mixI < 0 ? f - i0 : 0, i1 = Math.min(n - 1, i0 + 1);
+      if (mixI >= 0 && !ok[i0]) { i0 = introN + 1 + mixI; mixI = -1; } // blend frames not in yet: plain turn
       var a = nearest(i0);
       if (a < 0) return;
       var q = cut && cut[a], g = q ? q.slice().sort(function (u, v) { return v - u; })[1] : 0;
       var r = place(rect(imgs[a], g), a);
       cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
       cx.drawImage(imgs[a], r[0], r[1], r[2], r[3]);
+      if (mixI >= 0 && ok[introN + 1 + mixI]) i1 = introN + 1 + mixI, t = mix;
       if (a === i0 && t > 0.02 && ok[i1]) { cx.globalAlpha = t; cx.drawImage(imgs[i1], r[0], r[1], r[2], r[3]); cx.globalAlpha = 1; }
       feather(r[0], r[1], r[2], r[3], q);
     }
@@ -229,8 +258,9 @@
 
     function kick() { if (!raf) raf = requestAnimationFrame(draw); }
     function measure() {
-      var total = sec.offsetHeight - stage.offsetHeight, pin = parseFloat(getComputedStyle(stage).top) || 0; // stage pins under the nav
-      var p = total > 0 ? (pin - sec.getBoundingClientRect().top) / total : 0;
+      var total = sec.offsetHeight - stage.offsetHeight, pin = parseFloat(getComputedStyle(stage).top) || 0, // stage pins under the nav
+        rc = sec.getBoundingClientRect(), p = total > 0 ? (pin - rc.top) / total : 0;
+      vis = rc.top < innerHeight && rc.bottom > 0;
       target = p < 0 ? 0 : p > 1 ? 1 : p;
       kick();
     }
