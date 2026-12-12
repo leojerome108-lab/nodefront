@@ -119,20 +119,20 @@
 .mc span{display:block;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
 .mc b{display:block;font:600 19px/1.25 "Inter Tight",sans-serif;letter-spacing:-.015em;margin-top:4px}
 @media(max-width:820px){.lib-grid{grid-template-columns:1fr}.lib-grid .mini-card:nth-child(n+3){display:none}}
-.dash-band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:var(--r-l);overflow:hidden;background:#000;color:#f5f5f7;margin-top:clamp(64px,8vw,104px)}
+.dash-band{display:grid;grid-template-columns:1fr;border-radius:var(--r-l);overflow:hidden;background:#000;color:#f5f5f7;margin-top:clamp(64px,8vw,104px)}
 .dash-band .txt{padding:clamp(28px,4vw,56px)}
 .dash-band h3{color:#f5f5f7;font-size:clamp(28px,3vw,40px);margin-top:14px}
 .dash-band p{color:#a1a1a6;margin-top:12px}
 .dash-band .pill{background:rgba(255,255,255,.12);color:#f5f5f7}
-.dash-band .list{margin:18px 0 26px;columns:2;column-gap:28px}
+.dash-band .list{margin:18px 0 26px;columns:3;column-gap:28px}
 .dash-band .list li{color:#d2d2d7;border-color:rgba(255,255,255,.12);break-inside:avoid;font-size:15px}
 .dash-band .list li::before{border-color:#30d158}
 .dash-band .btn.ghost{color:#fff}
 .dash-band .btn.ghost:hover{background:#fff;color:#000}
 .dash-band a:not(.btn){color:#fff;text-decoration:underline}
-.dash-band .shot{position:relative;min-height:320px;overflow:hidden}
-.dash-band .shot img{position:absolute;left:clamp(20px,3vw,40px);top:clamp(20px,3vw,40px);width:1120px;max-width:none;height:auto;border-radius:14px 0 0 0;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
-@media(max-width:900px){.dash-band{grid-template-columns:1fr}.dash-band .list{columns:1}.dash-band .shot{min-height:300px}.dash-band .shot img{width:760px}}
+.dash-band .shot{padding:0 clamp(16px,4vw,56px) clamp(16px,4vw,56px)}
+.dash-band .shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:900px){.dash-band{grid-template-columns:1fr}.dash-band .list{columns:1}}
 
 /* about + the L map */
 .about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:clamp(36px,5vw,80px);align-items:center}
@@ -301,7 +301,7 @@
   <div class="head"><span class="eyebrow">Example sites</span><h2>See what yours could look like.</h2><p class="lead">Four sample sites for made-up Chicago businesses. Open them on your phone too. Features like booking connect to the tools you already use, such as Square, Booksy or Calendly.</p></div>
   <div class="grid g2">
     <a class="ex" href="demos/barber/"><div class="shot"><img src="assets/shots/barber.webp" width="1280" height="800" alt="The Northbound Barber Co. example site" loading="lazy"></div><div class="meta"><h3>Northbound Barber Co.</h3><p>A barbershop site with a price board, live "open now" hours, the team's chairs and a step-by-step booking flow.</p><span class="more">Open example</span></div></a>
-    <a class="ex" href="demos/diner/"><div class="shot"><img src="assets/shots/diner.webp" width="1280" height="800" alt="The Sheffield Corner Diner example site" loading="lazy"></div><div class="meta"><h3>Sheffield Corner Diner</h3><p>A restaurant site with a daily specials board, a filterable menu, order-ahead buttons and a catering request form.</p><span class="more">Open example</span></div></a>
+    <a class="ex" href="demos/diner/"><div class="shot"><img src="assets/shots/diner.webp" width="1280" height="800" alt="The Sheffield Corner Diner example site" loading="lazy"></div><div class="meta"><h3>Sheffield Corner Diner</h3><p>A restaurant site with a coffee cup that turns as you scroll, a daily specials board, a filterable menu, order-ahead buttons and a catering request form.</p><span class="more">Open example</span></div></a>
     <a class="ex" href="demos/taqueria/"><div class="shot"><img src="assets/shots/taqueria.webp" width="1280" height="800" alt="The Taquería Cielo Rojo example site" loading="lazy"></div><div class="meta"><h3>Taquería Cielo Rojo <span class="pill">New</span></h3><p>A late-night taquería with a build-your-own taco tool, order-ahead pickup, a weekly specials strip and a party tray calculator.</p><span class="more">Open example</span></div></a>
     <a class="ex" href="demos/auto/"><div class="shot"><img src="assets/shots/auto.webp" width="1280" height="800" alt="The Torque and Tread Auto Care example site" loading="lazy"></div><div class="meta"><h3>Torque &amp; Tread Auto Care <span class="pill">New</span></h3><p>An auto shop site with a "what's that noise?" checker, a live repair tracker where customers approve work from their phone, and a winter-ready checklist.</p><span class="more">Open example</span></div></a>
   </div>
