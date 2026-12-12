@@ -264,7 +264,8 @@
       if (panel) {
         var ti = 0, now = performance.now();
         for (var k = 1; k < beats.length; k++) if (p >= beats[k].a) ti = k;
-        if (ti !== bi && now - since >= 2000) { bi += ti > bi ? 1 : -1; since = now; }
+        // forward only, one block at a time; scrolling back up never replays them, only the very top brings the first back
+        if (ti > bi && now - since >= 2000) { bi++; since = now; } else if (ti === 0 && bi > 0) { bi = 0; since = now; }
         if (ia < 0.85) since = now; // the first block's 2 s start once it shows
         for (var m = 0; m < beats.length; m++) beats[m].el.classList.toggle("on", m === bi && ia >= 0.85);
         return;
