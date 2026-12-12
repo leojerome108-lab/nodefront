@@ -102,28 +102,36 @@ img{max-width:100%;display:block}
   .show.live .beat.left h2,.show.live .beat.right h2{font-size:clamp(30px,2.8vw,44px)}
   .show.live .beat.left .ctas,.show.live .beat.right .ctas{justify-content:flex-start}
 }
-/* data-panel: the object stays on one side, the text takes turns on the other (show.js holds each block 2 s) */
-.show.panel.live .beat{transition:opacity .25s ease,transform .25s ease;transform:translateY(16px)}
-.show.panel.live .beat.on{opacity:1;transform:none;transition:opacity .5s ease .25s,transform .7s cubic-bezier(.2,.7,.1,1) .25s}
-@media (min-width:761px){
-  .show.panel.live .beat,.show.panel.live .beat.top,.show.panel.live .beat.left,.show.panel.live .beat.right{top:50%;bottom:auto;left:auto;translate:0 -50%;right:max(var(--pad),calc((100% - var(--wrap)) / 2 + var(--pad)));width:40%;max-width:540px;padding:0;margin:0;text-align:left}
-  .show.panel.live .beat h1{font-size:clamp(40px,4.6vw,72px)}
-  .show.panel.live .beat h2{font-size:clamp(30px,3.2vw,52px)}
-  .show.panel.live .beat .ctas{justify-content:flex-start}
-}
-@media (max-width:760px){
-  .show.panel.live .beat,.show.panel.live .beat.top,.show.panel.live .beat.left,.show.panel.live .beat.right{top:30%;bottom:auto;padding:4px var(--pad) calc(var(--cover,0px) + 16px)}
-  .show.panel.live .beat h1{font-size:clamp(30px,8.4vw,40px)}
-  .show.panel.live .beat h2{font-size:clamp(28px,8vw,38px)}
-  .show.panel.live .beat p{margin-top:10px;font-size:16px}
-  .show.panel.live .beat .ctas{margin-top:16px}
-}
 @media(max-width:760px){
   .show.live{height:var(--show-len-m,400vh)}
   .show.live .beat.top{top:clamp(8px,2.5vh,30px)}
   .show.live .beat.bottom,.show.live .beat.left,.show.live .beat.right{bottom:0;padding-bottom:calc(84px + env(safe-area-inset-bottom));background:linear-gradient(rgba(var(--veil,255,255,255),0),rgba(var(--veil,255,255,255),.92) 34%)}
   .beat h1{font-size:clamp(38px,10.5vw,56px)}
   .beat h2{font-size:clamp(30px,8.6vw,44px)}
+}
+/* data-panel: one screen, no scroll-through. The object plays its entrance once and turns on one side
+   (above the text on phones), the text sits still beside it, and the page scrolls normally */
+.show.panel.live{height:auto}
+.show.panel.live .show-stage{position:relative;top:0;height:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:0 clamp(16px,3vw,48px);min-height:calc(100svh - 56px);padding:0 max(var(--pad),calc((100% - var(--wrap)) / 2 + var(--pad)))}
+.show.panel.live canvas{position:relative;inset:auto;width:100%;height:calc(100svh - 56px);max-height:900px}
+.show.panel.live .show-copy{padding:clamp(24px,4vh,48px) 0}
+.show.panel.live .beat{position:relative;inset:auto;translate:none;width:auto;max-width:none;margin:0;padding:0;text-align:left;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
+.show.panel.live .beat.on{opacity:1;transform:none}
+.show.panel.live .beat:nth-child(2){transition-delay:.12s}.show.panel.live .beat:nth-child(3){transition-delay:.24s}.show.panel.live .beat:nth-child(4){transition-delay:.36s}
+.show.panel.live .beat h1{font-size:clamp(38px,4.4vw,68px)}
+.show.panel.live .beat .ctas{justify-content:flex-start}
+.show.panel.live .beat+.beat{margin-top:clamp(14px,2.2vh,22px);padding-top:clamp(14px,2.2vh,22px);border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.show.panel.live .beat+.beat h2{font-size:clamp(18px,1.5vw,22px);letter-spacing:-.015em;line-height:1.2}
+.show.panel.live .beat+.beat p{font-size:clamp(15px,1.1vw,17px);margin-top:4px}
+.show.panel.live .beat+.beat .ctas{display:none}
+.show:not(.live) .show-copy{display:contents}
+@media (max-width:760px){
+  .show.panel.live .show-stage{grid-template-columns:minmax(0,1fr);min-height:0;padding:0 var(--pad) calc(var(--cover,0px) + 24px)}
+  .show.panel.live canvas{height:min(76vw,34svh);margin:0 calc(-1 * var(--pad));width:calc(100% + 2 * var(--pad))}
+  .show.panel.live .show-copy{padding:4px 0 0;text-align:center}
+  .show.panel.live .beat{text-align:center}
+  .show.panel.live .beat .ctas{justify-content:center}
+  .show.panel.live .beat h1{font-size:clamp(32px,9vw,44px)}
 }
 /* ---------- sections ---------- */
 main>section:not(.show){padding:var(--sec) 0}
