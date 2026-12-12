@@ -11,6 +11,7 @@
   var shows = document.querySelectorAll(".show[data-show]");
   for (var s = 0; s < shows.length; s++) start(shows[s]);
 
+  function store(k, v) { try { return v ? sessionStorage.setItem(k, v) : sessionStorage.getItem(k); } catch (e) { return null; } }
   function ss(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
 
   function start(sec) {
@@ -30,7 +31,11 @@
       intro = +(sec.dataset.intro || 0), // share of the frames that play by themselves when the page opens; scroll takes over after
       introN = Math.round(intro * (n - 1)), // last frame of that entrance
       introFps = +(sec.dataset.introFps || 0), // set: the entrance plays at this frame rate, evenly, so it hands over to the loop without a jolt
-      ia = intro && !framed ? 0 : 1, playing = false, introLoaded = 0, // how far the entrance has played
+      seenKey = "nf-show:" + sec.dataset.show, // the entrance plays once a visit: back on this page, the object is already turning
+      ia = intro && !framed && !store(seenKey) ? 0 : 1, playing = false, introLoaded = 0, // how far the entrance has played
+      // data-panel: the object stays put on one side (computers: left, phones: top) and the text takes turns on the
+      // other, each block held at least 2 s before scrolling brings the next
+      panel = sec.hasAttribute("data-panel"), bi = 0, since = 0,
       // set-speed playback, so the object moves at its own pace however fast people scroll:
       // data-stops: scroll picks the nearest stop and the frames run to it at data-speed (show progress per second)
       // data-loop: after the entrance the frames after it turn forever, one turn in data-loop seconds; data-blend
@@ -116,6 +121,7 @@
       // the stage still below the fold until the page scrolls (the demo banner pushes it down)
       var bar = document.querySelector(".sticky"), t0 = sec.getBoundingClientRect().top + scrollY;
       cover = bar && bar.offsetHeight ? Math.max(0, innerHeight - bar.getBoundingClientRect().top) : 0;
+      sec.style.setProperty("--cover", cover + "px");
       drop = t0 < innerHeight && W >= 761 ? Math.max(0, t0 + H - innerHeight) : 0; // phones: the object may start low and rise into view
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -141,6 +147,13 @@
     // g: how much of a close-up this frame is (cut on two or more sides); close-ups grow to fill the stage
     function rect(im, g) {
       var r = im.naturalWidth / im.naturalHeight, w, h, y;
+      if (panel) { // left half of a computer screen, top 30% of a phone; never moves
+        var aw = W >= 761 ? W * 0.5 : W, ah = W >= 761 ? H : H * 0.3;
+        h = W >= 761 ? H * fit : W * fitM / r; w = h * r;
+        if (w > aw) { w = aw; h = w / r; }
+        if (h > ah) { h = ah; w = h * r; }
+        return [(aw - w) / 2 + (W >= 761 ? W * 0.02 : 0), (ah - h) / 2 + (W >= 761 ? lift * H : liftM * H), w, h];
+      }
       if (W >= 761) {
         h = H * Math.max(fit, fit + (1 - fit) * g); w = h * r;
         if (w > W) { w = W; h = w / r; }
@@ -204,7 +217,7 @@
         var x = Math.min(1, (now - t0) / (introFps ? (introN + 1) * 1000 / introFps : 2200));
         ia = introFps ? x : x < 0.5 ? 2 * x * x : 1 - Math.pow(2 - 2 * x, 2) / 2;
         text(Math.max(cur, 0)); kick();
-        if (x < 1) requestAnimationFrame(step);
+        if (x < 1) requestAnimationFrame(step); else store(seenKey, 1);
       });
     }
     if (ia < 1) setTimeout(play, 3000);
@@ -215,7 +228,7 @@
       var prev = cur;
       cur = cur < 0 ? target : cur + (target - cur) * 0.22;
       if (Math.abs(target - cur) < 0.0004) cur = target; else kick();
-      if (prev !== cur) text(cur);
+      if (prev !== cur || panel) text(cur);
       var dt = last && now ? Math.min(0.1, (now - last) / 1000) : 0, f, mix = 0, mixI = -1;
       last = now || 0;
       if (stops) {
@@ -239,7 +252,7 @@
       var a = nearest(i0);
       if (a < 0) return;
       var q = cut && cut[a], g = q ? q.slice().sort(function (u, v) { return v - u; })[1] : 0;
-      var r = place(rect(imgs[a], g), a);
+      var r = panel ? rect(imgs[a], 0) : place(rect(imgs[a], g), a);
       cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
       cx.drawImage(imgs[a], r[0], r[1], r[2], r[3]);
       if (mixI >= 0 && ok[introN + 1 + mixI]) i1 = introN + 1 + mixI, t = mix;
@@ -248,6 +261,14 @@
     }
 
     function text(p) {
+      if (panel) {
+        var ti = 0, now = performance.now();
+        for (var k = 1; k < beats.length; k++) if (p >= beats[k].a) ti = k;
+        if (ti !== bi && now - since >= 2000) { bi += ti > bi ? 1 : -1; since = now; }
+        if (ia < 0.85) since = now; // the first block's 2 s start once it shows
+        for (var m = 0; m < beats.length; m++) beats[m].el.classList.toggle("on", m === bi && ia >= 0.85);
+        return;
+      }
       for (var j = 0; j < beats.length; j++) {
         var b = beats[j], fin = b.a <= 0 ? ss((ia - 0.7) / 0.3) : ss((p - b.a) / 0.05), fout = b.b >= 1 ? 1 : ss((b.b - p) / 0.05); // opening text waits for the entrance
         b.o = Math.min(fin, fout);
