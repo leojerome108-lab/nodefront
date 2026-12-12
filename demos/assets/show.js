@@ -33,9 +33,9 @@
       introFps = +(sec.dataset.introFps || 0), // set: the entrance plays at this frame rate, evenly, so it hands over to the loop without a jolt
       seenKey = "nf-show:" + sec.dataset.show, // the entrance plays once a visit: back on this page, the object is already turning
       ia = intro && !framed && !store(seenKey) ? 0 : 1, playing = false, introLoaded = 0, // how far the entrance has played
-      // data-panel: the object stays put on one side (computers: left, phones: top) and the text takes turns on the
-      // other, each block held at least 2 s before scrolling brings the next
-      panel = sec.hasAttribute("data-panel"), bi = 0, since = 0,
+      // data-panel: one screen, no scroll-through: the object sits in its own canvas beside the text (above it on
+      // phones) and only plays and turns; the page scrolls normally
+      panel = sec.hasAttribute("data-panel"),
       // set-speed playback, so the object moves at its own pace however fast people scroll:
       // data-stops: scroll picks the nearest stop and the frames run to it at data-speed (show progress per second)
       // data-loop: after the entrance the frames after it turn forever, one turn in data-loop seconds; data-blend
@@ -113,7 +113,7 @@
     }
 
     function size() {
-      var w = stage.clientWidth, h = stage.clientHeight;
+      var w = (panel ? cv : stage).clientWidth, h = (panel ? cv : stage).clientHeight;
       // phone URL bars resize the viewport while scrolling: ignore small height changes
       if (w === W && Math.abs(h - H) < 90) return;
       W = w; H = h;
@@ -147,12 +147,10 @@
     // g: how much of a close-up this frame is (cut on two or more sides); close-ups grow to fill the stage
     function rect(im, g) {
       var r = im.naturalWidth / im.naturalHeight, w, h, y;
-      if (panel) { // left half of a computer screen, top 30% of a phone; never moves
-        var aw = W >= 761 ? W * 0.5 : W, ah = W >= 761 ? H : H * 0.3;
-        h = W >= 761 ? H * fit : W * fitM / r; w = h * r;
-        if (w > aw) { w = aw; h = w / r; }
-        if (h > ah) { h = ah; w = h * r; }
-        return [(aw - w) / 2 + (W >= 761 ? W * 0.02 : 0), (ah - h) / 2 + (W >= 761 ? lift * H : liftM * H), w, h];
+      if (panel) { // fills its own canvas and never moves
+        h = H * (innerWidth >= 761 ? fit : fitM); w = h * r;
+        if (w > W) { w = W; h = w / r; }
+        return [(W - w) / 2, (H - h) / 2 + (innerWidth >= 761 ? lift : liftM) * H, w, h];
       }
       if (W >= 761) {
         h = H * Math.max(fit, fit + (1 - fit) * g); w = h * r;
@@ -228,7 +226,7 @@
       var prev = cur;
       cur = cur < 0 ? target : cur + (target - cur) * 0.22;
       if (Math.abs(target - cur) < 0.0004) cur = target; else kick();
-      if (prev !== cur || panel) text(cur);
+      if (prev !== cur) text(cur);
       var dt = last && now ? Math.min(0.1, (now - last) / 1000) : 0, f, mix = 0, mixI = -1;
       last = now || 0;
       if (stops) {
@@ -261,13 +259,8 @@
     }
 
     function text(p) {
-      if (panel) {
-        var ti = 0, now = performance.now();
-        for (var k = 1; k < beats.length; k++) if (p >= beats[k].a) ti = k;
-        // forward only, one block at a time; scrolling back up never replays them, only the very top brings the first back
-        if (ti > bi && now - since >= 2000) { bi++; since = now; } else if (ti === 0 && bi > 0) { bi = 0; since = now; }
-        if (ia < 0.85) since = now; // the first block's 2 s start once it shows
-        for (var m = 0; m < beats.length; m++) beats[m].el.classList.toggle("on", m === bi && ia >= 0.85);
+      if (panel) { // the text comes in once, as the entrance ends, and then stays
+        for (var m = 0; m < beats.length; m++) beats[m].el.classList.toggle("on", ia >= 0.85);
         return;
       }
       for (var j = 0; j < beats.length; j++) {
