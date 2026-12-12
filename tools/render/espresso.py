@@ -15,7 +15,9 @@ import rig
 from coffee import lathe, foam_mat
 import coffee_steam as CS
 
-I, L, X, FPS = 40, 192, 24, 24
+I, L, X, FPS = 56, 192, 24, 24
+G_HIT = 26                     # frame index where a drop lands in the cup during the entrance
+HIT = (0.0045, 0.0025)          # where it lands (m from the cup's centre)
 V1 = 2 * math.pi / L
 SAUCER_TOP = 0.0030            # the cup stands in the saucer's well at this height
 LEVEL = SAUCER_TOP + 0.0455    # coffee surface (world z)
@@ -71,8 +73,8 @@ class Crema:
             d = np.hypot(self.x - rr * math.cos(a), self.y - rr * math.sin(a)) / s
             self.bub = np.maximum(self.bub, np.clip(1 - d * d, 0, 1) ** 0.5)
 
-    def frame(self, phase, path_c, path_h):
-        """phase in [0,1): one closed cycle per turn."""
+    def frame(self, phase, path_c, path_h, age=None, R=0.029):
+        """phase in [0,1): one closed cycle per turn. age: seconds since the drop landed (entrance only)."""
         c, s = math.cos(2 * math.pi * phase), math.sin(2 * math.pi * phase)
         k = 0.9 + 0.25 * s                                  # the swirl winds and unwinds a little
         tw = k * self.r ** 1.4 + 0.05 * c
@@ -88,13 +90,22 @@ class Crema:
         T -= 0.40 * np.clip((fl - 0.6) / 1.1, 0, 1)        # dark tiger flecks
         T -= 0.30 * np.clip((self.r - 0.78) / 0.19, 0, 1) ** 1.6   # darker ring against the porcelain
         T += 0.18 * self.bub
+        hole = ring = 0
+        if age is not None and age >= 0:   # the drop parts the crema, darker coffee shows, then it closes again
+            d = np.hypot(self.x - HIT[0] / R, self.y - HIT[1] / R)
+            rh = 0.08 + 0.30 * ss(0, 0.4, age); k = 1 - ss(0.2, 1.1, age)
+            hole = k * np.exp(-(d / rh) ** 2); ring = k * np.exp(-((d - rh * 1.15) / 0.05) ** 2)
+            # the rings running out from it show in the crema as light and dark bands
+            dm = d * R; front = np.clip((0.06 * age + 0.002 - dm) / 0.003, 0, 1)
+            wav = np.sin(2 * math.pi / 0.0085 * (dm - 0.06 * age)) * front / (1 + dm / 0.012) * math.exp(-age / 0.45) * (1 - ss(0.9, 1.25, age))
+            T = T - 0.5 * hole + 0.18 * ring + 0.20 * wav
         T = np.clip(T, 0, 1)
         dark = np.array((0.060, 0.026, 0.010)); midc = np.array((0.33, 0.165, 0.060)); light = np.array((0.66, 0.42, 0.19))
         u = T[..., None]
         col = np.where(u < 0.5, dark + (midc - dark) * (u / 0.5), midc + (light - midc) * ((u - 0.5) / 0.5))
         srgb = np.where(col <= 0.0031308, col * 12.92, 1.055 * np.power(col, 1 / 2.4) - 0.055)
         Image.fromarray((np.clip(srgb, 0, 1) * 255 + 0.5).astype(np.uint8)).save(path_c)
-        h = 0.5 + 0.10 * mid + 0.12 * np.clip(fl, -2, 2) / 2 + 0.35 * self.bub
+        h = 0.5 + 0.10 * mid + 0.12 * np.clip(fl, -2, 2) / 2 + 0.35 * self.bub - 0.2 * hole + 0.1 * ring
         Image.fromarray((np.clip(h, 0, 1) * 65535).astype(np.uint16)).save(path_h)
 
 
@@ -120,8 +131,10 @@ def coffee_mat(img_c, img_h):
     m = bpy.data.materials.new('Crema'); m.use_nodes = True
     nt = m.node_tree; N = nt.nodes; L = nt.links
     b = N['Principled BSDF']
-    b.inputs['Roughness'].default_value = 0.30
-    b.inputs['Specular IOR Level'].default_value = 0.35
+    b.inputs['Roughness'].default_value = 0.18
+    b.inputs['Specular IOR Level'].default_value = 0.5
+    b.inputs['Coat Weight'].default_value = 0.3
+    b.inputs['Coat Roughness'].default_value = 0.05
     tc = N.new('ShaderNodeTexCoord')
     mp = N.new('ShaderNodeMapping')
     R = inner_r(LEVEL - SAUCER_TOP)
@@ -210,7 +223,7 @@ def handle(mat):
     return o
 
 
-def liquid_disc(level, R, segs=160, rings=60):
+def liquid_disc(level, R, segs=200, rings=96):
     verts = [(0.0, 0.0, level)]; faces = []
     for k in range(1, rings + 1):
         rr = R * (k / rings) ** 0.7
@@ -253,6 +266,19 @@ class Scene:
         self.img_c = bpy.data.images.load(self.pc); self.img_h = bpy.data.images.load(self.ph)
         R = inner_r(LEVEL - SAUCER_TOP) + 0.0004
         disc = liquid_disc(LEVEL, R); disc.data.materials.append(coffee_mat(self.img_c, self.img_h))
+        self.disc, self.R = disc, R
+        co = np.zeros(len(disc.data.vertices) * 3); disc.data.vertices.foreach_get('co', co)
+        self.base = co.reshape(-1, 3).copy()
+        # the drop and the little jet that bounces back up: plain coffee, dark and glossy
+        lq = bpy.data.materials.new('Liquid'); lq.use_nodes = True
+        lb = lq.node_tree.nodes['Principled BSDF']
+        lb.inputs['Base Color'].default_value = (0.11, 0.045, 0.014, 1); lb.inputs['Roughness'].default_value = 0.02
+        lb.inputs['Transmission Weight'].default_value = 0.35
+        lb.inputs['IOR'].default_value = 1.34; lb.inputs['Coat Weight'].default_value = 0.6
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0)
+        self.drop = bpy.context.object; self.drop.data.materials.append(lq); self.drop.data.shade_smooth()
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0)
+        self.jet = bpy.context.object; self.jet.data.materials.append(lq); self.jet.data.shade_smooth()
         # a few glossy bubbles where the crema meets the wall
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=1.0)
         bub = bpy.context.object.data; bub.materials.append(foam_mat()); bpy.data.objects.remove(bpy.context.object)
@@ -308,12 +334,49 @@ class Scene:
             a = V1 * I / 2 + V1 * (g - I)
         self.spin.rotation_euler.z = math.radians(-30) + a
         phase = ((g - I) / L) % 1.0 if g > I else 0.0
-        self.cr.frame(phase, self.pc, self.ph)
+        age = (g - G_HIT) / FPS if G_HIT <= g < I else None
+        self.cr.frame(phase, self.pc, self.ph, age, self.R)
+        self.liquid(g, phase)
         self.img_c.reload(); self.img_h.reload()
         sec = (g if steam_g is None else steam_g) / FPS + 6.0     # steam already well up at the first frame
         n = self.stm.node_tree.nodes
         n['steamnoise'].inputs['W'].default_value = sec * 0.22
         n['steammap'].inputs['Location'].default_value = (0, 0, -sec * RISE / 0.20 * 0.42)
+
+
+def _liquid(self, g, phase):
+    """The coffee surface: a drop falls in during the entrance (ripples ring out and are gone before the loop),
+    then a faint slosh that repeats exactly once a turn."""
+    b = self.base; x, y = b[:, 0], b[:, 1]
+    r0 = np.hypot(x, y); th = np.arctan2(y, x); R = self.R
+    z = b[:, 2] + 0.00010 * np.sin(2 * math.pi * 3 * phase + 2 * th) * (r0 / R) ** 2 \
+        + 0.00007 * np.sin(2 * math.pi * 2 * phase - 3 * th) * (r0 / R) ** 3
+    dz, dr = 0.0034, 0.0034
+    g0 = G_HIT - 10
+    self.drop.hide_render = not (g0 <= g < G_HIT)
+    if g0 <= g < G_HIT:
+        u = (g - g0) / (G_HIT - g0)
+        self.drop.location = (HIT[0], HIT[1], LEVEL + dz + 0.09 * (1 - u * u))
+        self.drop.scale = (dr * 0.92, dr * 0.92, dz * 1.25)
+    self.jet.hide_render = not (G_HIT < g <= G_HIT + 9)
+    if G_HIT < g <= G_HIT + 9:
+        h = 0.017 * math.sin(math.pi * (g - G_HIT) / 10)
+        w = 0.0027 * (1 - 0.35 * (g - G_HIT) / 10)
+        self.jet.location = (HIT[0], HIT[1], LEVEL + h / 2 - 0.0005)
+        self.jet.scale = (w, w, h / 2 + w)
+    if G_HIT <= g < I:
+        age = (g - G_HIT) / FPS
+        r = np.hypot(x - HIT[0], y - HIT[1])
+        k, c = 2 * math.pi / 0.0085, 0.06
+        front = np.clip((c * age + 0.002 - r) / 0.003, 0, 1)
+        A = 0.0012 * math.exp(-age / 0.45) * (1 - ss(I - 14, I - 1, g))
+        z = z + A * np.sin(k * (r - c * age)) * front / (1 + r / 0.012)
+        z = z - 0.0024 * np.exp(-(r / 0.0055) ** 2) * max(0.0, 1 - age / 0.15)   # the dent where it landed
+    co = b.copy(); co[:, 2] = z
+    self.disc.data.vertices.foreach_set('co', co.ravel()); self.disc.data.update()
+
+
+Scene.liquid = _liquid
 
 
 if __name__ == '__main__':
