@@ -45,19 +45,12 @@ Pick: one accent colour from their sign/logo, one hero object, one headline.
   Never stock "people smiling at laptop" or AI-generated people or food.
 - No clip art, no icon packs as decoration. Icons only where they help scanning (hours, phone).
 
-## 5. The hero moment (3D or motion), only when it fits
-Use the proven Nodefront method from the demo redesign, not live WebGL:
-- Model or buy a realistic object (Blender, or a CC0/CC-BY model; credit CC-BY in the footer).
-- Render a frame sequence in Blender: desktop `d/` and phone `m/` folders, `001.webp`...,
-  plus `poster.webp` and `bounds.json` (object box per frame). Opaque render on a flat
-  colour if there is smoke/steam (transparent film makes volumes grainy).
-- Use enough frames that scrubbing looks smooth (the diner uses 216). Renders take hours on
-  the cloud box; queue them by frame list so a reboot can resume.
-- Drop in `demos/assets/show.js` and a `<section class="show" data-show=".../seq/NAME/"
-  data-count=N data-fit data-lift data-fit-m data-lift-m>` with text beats
-  `<div class="beat top|left|right" data-beat="start,end">`. Optional `data-intro=".22"` plays
-  the opening frames on load. Copy the markup from `demos/diner/index.html`.
-- Reduced motion or no JS must show the poster plus stacked text. Preload frame 001 only.
+## 5. The hero: type first, no 3D
+Leo (Dec 14): the rendered 3D/animated heroes looked bad. Don't chase realism. Default hero is
+the demo pattern in `demos/assets/apple.css` (`.hero`): eyebrow, big headline in the site's
+own display font (`--display`, `--display-w`), one-line lead, two CTAs, a white quick-facts
+card (`.glance`, 4 rows: prices, hours, address) and three short points (`.hero-facts`).
+Copy the markup from `demos/diner/index.html`. Use a real client photo only if they have a good one.
 - Everything else on the page: small fades/rises on scroll at most, 200 to 400ms, ease-out.
   No bouncing, no typing effects, no cursor followers, no parallax on text.
   Check motion with the emil-design-eng and animation-performance skills.
