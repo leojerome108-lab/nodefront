@@ -12,11 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/apple.css">
-<link rel="preload" as="image" href="../assets/seq/auto/d/001.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="../assets/seq/auto/m/001.webp" media="(max-width:760px)">
 <style>
-/* Torque & Tread: white showroom, Apple blue, a real car on a turntable as the hero object. */
-:root{--accent:#0066cc;--accent-2:#0066cc;--ok:#1d7a3a;--warn:#b25000;--bad:#c4161c}
+/* Torque & Tread: white and blue, plain and precise. */
+:root{--accent:#0066cc;--display:"Inter Tight","Inter",sans-serif;--display-w:700;--accent-2:#0066cc;--ok:#1d7a3a;--warn:#b25000;--bad:#c4161c}
 /* right now: gauge + facts */
 .now{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,2vw,24px)}
 .gauge svg{width:100%;max-width:420px;height:auto;display:block;margin:8px auto 0}
@@ -142,33 +140,16 @@
 </div></header>
 
 <main id="main">
-<section data-panel class="show panel" data-show="../assets/seq/auto/" data-intro="1" data-intro-fps="24" data-count="96" data-fit=".8" data-lift=".02" data-fit-m="1.15" data-lift-m=".04" aria-labelledby="h1">
-  <div class="show-stage">
-    <canvas aria-hidden="true"></canvas>
-    <img class="poster" src="../assets/seq/auto/poster.webp" width="1200" height="750" alt="Red sports car on a dark turntable in a white studio" loading="lazy">
-    <div class="show-copy">
-    <div class="beat top" data-beat="0,.12">
-      <span class="eyebrow">Avondale, Chicago</span>
-      <h1 id="h1">We show you the problem before we fix it.</h1>
-      <p>Photos and a price after every inspection. Nothing starts until you tap approve.</p>
-      <div class="ctas"><a class="btn" href="#book">Book a drop-off</a><a class="more" href="#noise">What's that noise?</a></div>
-    </div>
-    <div class="beat left" data-beat=".2,.4">
-      <h2>A full walk-around, every visit.</h2>
-      <p>Tires, lights, leaks and wipers get checked on every car that comes in, with a photo of anything we flag.</p>
-    </div>
-    <div class="beat right" data-beat=".46,.66">
-      <h2>Brakes and tires, same day.</h2>
-      <p>Front pads from $189. Four tires mounted and balanced for $96. Most jobs are done before 5.</p>
-    </div>
-    <div class="beat top" data-beat=".8,1">
-      <h2>12 months. 12,000 miles.</h2>
-      <p>Parts and labor warranty, printed on every receipt.</p>
-      <div class="ctas"><a class="btn" href="#book">Book a drop-off</a><a class="more" href="#prices">See prices</a></div>
-    </div>
-    </div>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div class="hero-copy">
+    <span class="eyebrow">Avondale, Chicago</span>
+    <h1 id="h1">We show you the problem before we fix it.</h1>
+    <p class="lead">Photos and a price after every inspection. Nothing starts until you tap approve.</p>
+    <div class="ctas"><a class="btn" href="#book">Book a drop-off</a><a class="more" href="#noise">What's that noise?</a></div>
   </div>
-</section>
+  <aside class="glance" aria-label="Common jobs"><h2>Common jobs</h2><dl><div><dt>Front brake pads</dt><dd>From $189</dd></div><div><dt>4 tires, mounted</dt><dd>$96</dd></div><div><dt>Warranty</dt><dd>12 mo / 12,000 mi</dd></div><div><dt>Hours</dt><dd>Mon–Fri 7:30–6, Sat 8–2</dd></div></dl></aside>
+  <ul class="hero-facts"><li><b>A full walk-around.</b><span>Tires, lights, leaks and wipers, every visit.</span></li><li><b>Same-day brakes and tires.</b><span>Most jobs are done before 5.</span></li><li><b>Approve from your phone.</b><span>A photo and a price for anything we flag.</span></li></ul>
+</div></section>
 
 <section class="alt" id="status"><div class="wrap">
   <div class="head"><span class="eyebrow">Right now</span><h2>See how busy we are before you drive over.</h2></div>
@@ -277,7 +258,7 @@
   <a class="btn ghost" href="dashboard/">See the sample dashboard</a>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Torque &amp; Tread Auto Care is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff, tickets and prices are made up. Open Mon–Fri 7:30–6, Sat 8–2.</span><span>Car: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Repainted, logos removed and rendered by Nodefront.</span></div></footer>
+<footer><div class="wrap"><span>Torque &amp; Tread Auto Care is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff, tickets and prices are made up. Open Mon–Fri 7:30–6, Sat 8–2.</span></div></footer>
 <nav class="sticky" aria-label="Quick actions"><a class="btn ghost" href="tel:+17735550129">Call</a><a class="btn" href="#book">Book</a><button class="btn ghost" type="button" id="mapGo">Map</button></nav>
 <div class="toast" role="status" id="toast"></div>
 <script>
@@ -393,6 +374,5 @@ $("bForm").addEventListener("submit",e=>{e.preventDefault();const m=$("bMsg");m.
 
 $("mapGo").onclick=()=>toast("Example site: on a real site this opens Google Maps directions to the shop.");
 </script>
-<script src="../assets/show.js" defer></script>
 </body>
 </html>

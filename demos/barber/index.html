@@ -10,13 +10,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M10 22l12-12M10 10l12 12' stroke='%23d9b46a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/apple.css">
-<link rel="preload" as="image" href="../assets/seq/barber/d/001.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="../assets/seq/barber/m/001.webp" media="(max-width:760px)">
 <style>
-/* Northbound: graphite and oxblood, steel shears as the hero object. */
-:root{--accent:#7d1d2c;--accent-2:#7d1d2c}
+/* Northbound: graphite and oxblood, serif headlines. */
+.hero h1,.head h2{letter-spacing:-.012em;line-height:1}
+:root{--accent:#7d1d2c;--display:"Instrument Serif",Georgia,serif;--display-w:400;--accent-2:#7d1d2c}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
 .facts li{font-size:14px;font-weight:500;padding:8px 14px;border-radius:980px;background:#fff;color:var(--ink2)}
 .prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px)}
@@ -60,33 +59,16 @@
 </div></header>
 
 <main id="main">
-<section data-panel class="show panel" data-show="../assets/seq/barber/" data-intro="1" data-intro-fps="24" data-count="120" data-fit=".84" data-lift=".07" data-fit-m=".96" data-lift-m=".1" aria-labelledby="h1">
-  <div class="show-stage">
-    <canvas aria-hidden="true"></canvas>
-    <img class="poster" src="../assets/seq/barber/poster.webp" width="960" height="960" alt="Polished steel barber shears with a brass tension dial" loading="lazy">
-    <div class="show-copy">
-    <div class="beat top" data-beat="0,.14">
-      <span class="eyebrow">Lincoln Square, Chicago</span>
-      <h1 id="h1">Clean cuts on Lincoln Ave.</h1>
-      <p>Walk in, or book a chair ahead. Fades, scissor cuts, beards and hot-towel shaves.</p>
-      <div class="ctas"><a class="btn" href="#booker">Book a chair</a><a class="more" href="#prices">See prices</a></div>
-    </div>
-    <div class="beat left" data-beat=".18,.38">
-      <h2>Shears honed every Monday.</h2>
-      <p>Dull steel pushes hair around instead of cutting it. Ours go to the sharpener before the week starts.</p>
-    </div>
-    <div class="beat right" data-beat=".44,.62">
-      <h2>Tension set by hand, every morning.</h2>
-      <p>Too loose and the blades fold hair. Too tight and they drag. Each pair gets checked before the first chair fills.</p>
-    </div>
-    <div class="beat top" data-beat=".9,1">
-      <h2>Three chairs. Six days a week.</h2>
-      <p>Walk-ins welcome. Most cuts take 30 to 45 minutes.</p>
-      <div class="ctas"><a class="btn" href="#booker">Book a chair</a><a class="more" href="#visit">Hours and directions</a></div>
-    </div>
-    </div>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div class="hero-copy">
+    <span class="eyebrow">Lincoln Square, Chicago</span>
+    <h1 id="h1">Clean cuts on Lincoln Ave.</h1>
+    <p class="lead">Walk in, or book a chair ahead. Fades, scissor cuts, beards and hot-towel shaves.</p>
+    <div class="ctas"><a class="btn" href="#booker">Book a chair</a><a class="more" href="#prices">See prices</a></div>
   </div>
-</section>
+  <aside class="glance" aria-label="Prices"><h2>Prices</h2><dl><div><dt>Haircut</dt><dd>$32</dd></div><div><dt>Skin fade</dt><dd>$36</dd></div><div><dt>Cut + beard</dt><dd>$45</dd></div><div><dt>Hot-towel shave</dt><dd>$38</dd></div></dl></aside>
+  <ul class="hero-facts"><li><b>Three chairs.</b><span>Six days a week, walk-ins welcome.</span></li><li><b>30 to 45 minutes.</b><span>For most cuts, start to finish.</span></li><li><b>No upsell.</b><span>Every cut ends with a hot towel and neck shave.</span></li></ul>
+</div></section>
 
 <section class="alt" id="prices"><div class="wrap">
   <div class="head"><span class="eyebrow">Prices</span><h2>One price board. No upsell.</h2><p class="lead">Every cut includes a hot-towel finish and a neck shave. Tips are welcome, never expected.</p></div>
@@ -159,7 +141,7 @@
   <a class="btn ghost" href="dashboard/">See the sample dashboard</a>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Northbound Barber Co. is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff and prices are made up.</span><span>Shears rendered in Blender by Nodefront.</span></div></footer>
+<footer><div class="wrap"><span>Northbound Barber Co. is an example business made by <a href="../../">Nodefront</a>. Address, phone, staff and prices are made up.</span></div></footer>
 <nav class="sticky" aria-label="Quick actions"><a class="btn ghost" href="tel:+13125550142">Call</a><a class="btn" href="#booker">Book</a><a class="btn ghost" href="#visit">Map</a></nav>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -251,6 +233,5 @@ $("back").addEventListener("click",()=>go(st.step-1));
 $("again").addEventListener("click",()=>{Object.assign(st,{svc:null,barb:"Anyone",day:null,time:null});$("bk").reset();document.querySelector('input[name=barb][value="Anyone"]').checked=true;go(1);});
 summary();
 </script>
-<script src="../assets/show.js" defer></script>
 </body>
 </html>

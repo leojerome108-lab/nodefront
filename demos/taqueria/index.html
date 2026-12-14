@@ -6,17 +6,15 @@
 <title>Taquería Cielo Rojo (example site by Nodefront)</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Example taquería website built by Nodefront. Taquería Cielo Rojo is a made-up business.">
-<meta name="theme-color" content="#35251a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23157347'/%3E%3Cpath d='M7 21a9 9 0 0 1 18 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..800&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/apple.css">
-<link rel="preload" as="image" href="../assets/seq/taqueria/d/001.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="../assets/seq/taqueria/m/001.webp" media="(max-width:760px)">
 <style>
-/* Cielo Rojo: white and cilantro green, chicken searing on cast iron as the hero object. */
-:root{--accent:#157347;--accent-2:#157347}
+/* Cielo Rojo: white and cilantro green, Bricolage headlines. */
+:root{--accent:#157347;--display:"Bricolage Grotesque","Inter Tight",sans-serif;--display-w:750;--accent-2:#157347}
 .cartbtn .n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:980px;background:rgba(255,255,255,.22);font-size:12px;font-variant-numeric:tabular-nums}
 /* the week, as a spec sheet */
 .week{border-top:1px solid var(--line)}
@@ -106,33 +104,16 @@ body.cart-open .drawer{transform:none;visibility:visible;transition:transform .3
 </div></header>
 
 <main id="main">
-<section data-panel class="show dark panel" data-show="../assets/seq/taqueria/" data-count="176" data-intro=".1771" data-intro-fps="24" data-loop="6" data-blend="24" data-fit=".96" data-lift="0" data-fit-m="1" data-lift-m="0" style="--stage:#35251a;--veil:53,37,26" aria-labelledby="h1">
-  <div class="show-stage">
-    <canvas aria-hidden="true"></canvas>
-    <img class="poster" src="../assets/seq/taqueria/poster.webp" width="960" height="960" alt="Adobo chicken thighs grilling on cast-iron bars over glowing charcoal, smoke rising" loading="lazy">
-    <div class="show-copy">
-    <div class="beat top" data-beat="0,.12">
-      <span class="eyebrow">Logan Square, Chicago</span>
-      <h1 id="h1">Tacos till 2&nbsp;AM.</h1>
-      <p>Pollo asado off a hot grill, al pastor carved off the trompo, and handmade corn tortillas. Build your own and skip the line.</p>
-      <div class="ctas"><a class="btn" href="#build">Build your tacos</a><a class="more" href="#menu">See the menu</a></div>
-    </div>
-    <div class="beat left" data-beat=".2,.4">
-      <h2>Marinated overnight.</h2>
-      <p>Citrus, chile and garlic. The chicken sits in it a full night before it goes anywhere near the grill.</p>
-    </div>
-    <div class="beat right" data-beat=".46,.58">
-      <h2>Seared hot. Charred right.</h2>
-      <p>Thighs go on a ripping-hot cast-iron grill, so the edges crisp up and the middle stays juicy.</p>
-    </div>
-    <div class="beat top" data-beat=".9,1">
-      <h2>Chopped to order.</h2>
-      <p>Pollo asado tacos are $3.50 each. On Tuesdays, every taco is $2.</p>
-      <div class="ctas"><a class="btn" href="#build">Build your tacos</a><a class="more" href="#visit">Hours and directions</a></div>
-    </div>
-    </div>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div class="hero-copy">
+    <span class="eyebrow">Logan Square, Chicago</span>
+    <h1 id="h1">Tacos till 2&nbsp;AM.</h1>
+    <p class="lead">Pollo asado off the grill, al pastor off the trompo, and corn tortillas pressed by hand. Build your own and skip the line.</p>
+    <div class="ctas"><a class="btn" href="#build">Build your tacos</a><a class="more" href="#menu">See the menu</a></div>
   </div>
-</section>
+  <aside class="glance" aria-label="Good to know"><h2>Good to know</h2><dl><div><dt>Tacos</dt><dd>From $3.50</dd></div><div><dt>Taco Tuesday</dt><dd>Every taco $2</dd></div><div><dt>Late window</dt><dd>Till 2 AM Fri and Sat</dd></div><div><dt>Address</dt><dd>2519 N Milwaukee Ave</dd></div></dl></aside>
+  <ul class="hero-facts"><li><b>Marinated overnight.</b><span>Citrus, chile and garlic, a full night before the grill.</span></li><li><b>Tortillas pressed daily.</b><span>Corn masa, made in the back every morning.</span></li><li><b>Order ahead.</b><span>Tuesdays get busy after 6.</span></li></ul>
+</div></section>
 
 <section class="alt" id="week"><div class="wrap">
   <div class="head"><span class="eyebrow">This week</span><h2>Every day has a thing.</h2><p class="lead">Starting today. Tuesdays get busy after 6, so order ahead if you can.</p></div>
@@ -201,7 +182,7 @@ body.cart-open .drawer{transform:none;visibility:visible;transition:transform .3
   <a class="btn ghost" href="dashboard/">See the sample dashboard</a>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Taquería Cielo Rojo is an example business made by <a href="../../">Nodefront</a>. Address, phone, menu and prices are made up.</span><span>Chicken rendered in Blender by Nodefront.</span></div></footer>
+<footer><div class="wrap"><span>Taquería Cielo Rojo is an example business made by <a href="../../">Nodefront</a>. Address, phone, menu and prices are made up.</span></div></footer>
 <nav class="sticky" aria-label="Quick actions"><a class="btn ghost" href="tel:+17735550174">Call</a><button class="btn" type="button" id="stickyCart">Order (<span id="cartN2">0</span>)</button><a class="btn ghost" href="#visit">Map</a></nav>
 
 <div class="scrim" id="scrim"></div>
@@ -316,6 +297,5 @@ function tray(){const g=+$("guests").value;$("gN").textContent=g;
 $("guests").oninput=tray;tray();
 $("trayGo").onclick=e=>{e.preventDefault();toast("Example site: on a real site this opens a catering request with "+$("gN").textContent+" guests filled in.");};
 </script>
-<script src="../assets/show.js" defer></script>
 </body>
 </html>
